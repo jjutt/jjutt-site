@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jjutt.com wireframe v3</title>
+<meta name="claude:search" content="A reactive portfolio website prototype for a motion designer and art director. A giant name whose letters stretch and thicken under the cursor, a glowing light that follows the mouse, a scrolling client marquee, a filterable grid of project covers that reveal on scroll and play video loops on hover, and a type switcher to compare display fonts. Dark warm palette with film grain, like a contemporary studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Archivo:wdth,wght@62..125,100..900&family=Unbounded:wght@200..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171212;--bg2:#211919;--ink:#F3EEE6;--soft:#A89C92;--rule:rgba(243,238,230,.14);--accent:#FF5B24;--sun:#FFB36B;--disp:'Unbounded';--mx:50vw;--my:40vh}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.disp{font-family:var(--disp),system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.cur{position:fixed;left:0;top:0;z-index:100;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);pointer-events:none;mix-blend-mode:difference;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s;font:500 11px 'Inter';color:#000;letter-spacing:.04em;white-space:nowrap}
+.cur.big{width:92px;height:92px;margin:-46px 0 0 -46px}
+.cur span{opacity:0;transition:opacity .2s}.cur.big span{opacity:1}
+@media (hover:none){.cur{display:none}}
+header{position:fixed;inset:0 0 auto;z-index:60;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;mix-blend-mode:difference;color:#fff}
+.logo{font:600 22px/1 var(--disp);letter-spacing:-.01em}
+nav{display:flex;gap:22px;font-size:14px}nav a{position:relative}nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .35s}nav a:hover::after{right:0}
+.types{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(23,18,18,.8);backdrop-filter:blur(10px);border:1px solid var(--rule);font-size:12px}
+.types b{padding:6px 10px;color:var(--soft);font-weight:500}
+.types button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;color:var(--ink);min-height:32px;display:grid;place-items:center}
+.types button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.types button:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:600px){.types b{display:none}.types{left:12px;right:12px;justify-content:center;flex-wrap:wrap}}
+</style>
+<div class="cur" aria-hidden="true"><span></span></div>
+<header><a class="logo" href="#top">Joaquín Jutt</a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<div class="types" role="group" aria-label="Display typeface"><b>Type test</b><button data-f="Unbounded" aria-pressed="true">Unbounded</button><button data-f="Anybody">Anybody</button><button data-f="Archivo">Archivo</button><button data-f="Instrument Serif">Instrument</button></div>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 40px;overflow:hidden;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42;filter:saturate(1.1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,179,107,.55),rgba(255,91,36,.18) 18%,transparent 42%),linear-gradient(180deg,rgba(23,18,18,.2),var(--bg) 92%)}
+.eyebrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-bottom:14px}
+.name{display:inline-block;align-self:flex-start;font:800 120px/.86 var(--disp);letter-spacing:-.03em;white-space:nowrap;user-select:none}
+.name span{display:inline-block;transition:font-variation-settings .15s,transform .15s}
+.tag{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}
+.tag p{font:400 clamp(20px,2.6vw,34px)/1.15 var(--disp);max-width:720px}
+.tag p em{font-style:normal;color:var(--sun)}
+.cue{font-size:13px;color:var(--soft);white-space:nowrap}
+@media(max-width:700px){.hero{padding:0 20px 34px}.tag{flex-direction:column;align-items:flex-start}}
+</style>
+<section class="hero" id="top">
+<video src="media/mumbi/loop.mp4" poster="media/mumbi/cover.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<div class="eyebrow"><span>Animation · Motion · Design · Edit</span><span>Santiago, Chile ↗ Worldwide</span></div>
+<h1 class="name" aria-label="Joaquín Jutt">Joaquín Jutt</h1>
+<div class="tag"><p>Motion, design &amp; video editing for <em>cultural makers.</em></p><span class="cue">Scroll ↓</span></div>
+</section>
+
+<style>
+.marq{border-block:1px solid var(--rule);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marq .track{display:flex;gap:48px;width:max-content;will-change:transform}
+.marq span{font:500 clamp(22px,3vw,40px)/1 var(--disp);white-space:nowrap;color:var(--soft)}
+.marq span i{font-style:normal;color:var(--accent);margin-left:48px}
+</style>
+<div class="marq" aria-label="Clients"><div class="track" id="track"></div></div>
+
+<style>
+.work{padding:90px 28px 60px}
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.whead h2{font:700 clamp(40px,7vw,104px)/.9 var(--disp);letter-spacing:-.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{all:unset;cursor:pointer;padding:9px 16px;border:1px solid var(--rule);border-radius:999px;font-size:14px;min-height:24px;transition:background .25s,color .25s,border-color .25s}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 20px;align-items:start}
+.tile,.award{grid-column:span 12}
+.tile{display:block}
+.media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0c0a0a;border-radius:4px;clip-path:inset(0 0 0 0 round 4px);transition:clip-path .5s cubic-bezier(.2,.7,.2,1),border-radius .5s}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media img{transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.media video{opacity:0;transition:opacity .35s}
+.tile.on .media video{opacity:1}.tile.fit .media video{object-fit:contain;background:#0c0a0a}
+.tile:hover .media{clip-path:inset(10px 10px 10px 10px round 14px)}
+.rv .media{clip-path:inset(100% 0 0 0 round 4px)}
+.rv.in .media{clip-path:inset(0 0 0 0 round 4px)}.rv.in .media img{transform:scale(1)}
+.rv.in:hover .media{clip-path:inset(10px 10px 10px 10px round 14px)}
+.lab{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);font-size:11px;padding:4px 8px;border-radius:999px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:12px;align-items:baseline}
+.num{font-size:12px;color:var(--accent);grid-row:span 2;font-variant-numeric:tabular-nums}
+.ttl{font-size:22px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.role{font-size:13px;color:var(--soft);line-height:1.4}
+.award{background:linear-gradient(160deg,#2A1D1A,#120E0E);border:1px solid var(--rule);color:var(--ink);padding:26px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.award.in{opacity:1;transform:none}
+.atag{font-size:12px;color:var(--sun)}
+.award h3{font-size:clamp(28px,2.8vw,42px);line-height:1;font-weight:700;letter-spacing:-.02em}
+.award p{color:var(--soft);font-size:14px;margin-top:10px}
+@media(min-width:760px){
+.tile.sz-wide{grid-column:span 12}.tile.sz-wide .media{aspect-ratio:21/9}
+.tile.sz-large{grid-column:span 8}.tile.sz-large .media{aspect-ratio:16/10}
+.tile.sz-medium{grid-column:span 6}.tile.sz-medium .media{aspect-ratio:4/3}
+.tile.sz-small,.award.sz-small{grid-column:span 4}
+.grid.filtered .tile{grid-column:span 4}.grid.filtered .tile .media{aspect-ratio:4/5}
+}
+.grid.filtered .award,.tile.hide{display:none}
+@media(max-width:759px){.work{padding:64px 0 40px}.whead{padding:0 20px}.grid{gap:34px}.media,.rv.in .media{border-radius:0;clip-path:none}.tile:hover .media{clip-path:none}.meta{padding:0 20px}.award{margin:0 20px;aspect-ratio:auto;min-height:220px}.tile.sz-wide .media{aspect-ratio:16/10}}
+</style>
+<section class="work" id="work">
+<div class="whead"><h2 class="disp">Selected<br>work · 21</h2>
+<div class="chips" role="group" aria-label="Filter work"><button data-c="all" aria-pressed="true">All</button><button data-c="anim">Animation</button><button data-c="motion">Motion</button><button data-c="design">Design</button><button data-c="edit">Editing</button><button data-c="art">Art</button></div></div>
+<div class="grid" id="grid">
+<a class="tile sz-wide rv" href="#mumbi" data-cat="anim" data-title="MUMBI" data-loop="media/mumbi/loop.mp4"><div class="media"><img src="media/mumbi/cover.jpg" alt="MUMBI" loading="lazy"></div><div class="meta"><span class="num">01</span><span class="ttl disp">MUMBI</span><span class="role">Director of animation &amp; VFX · Wangechi Mutu · Venice Biennale 2026</span></div></a>
+<a class="tile sz-large rv" href="#my-cave-call" data-cat="anim" data-title="My Cave Call" data-loop="media/my-cave-call/loop.mp4"><div class="media"><img src="media/my-cave-call/cover.jpg" alt="My Cave Call" loading="lazy"></div><div class="meta"><span class="num">02</span><span class="ttl disp">My Cave Call</span><span class="role">Animator / Concept artist · Wangechi Mutu</span></div></a>
+<a class="tile sz-small rv" href="#atiim" data-cat="design motion" data-title="Atiim Boykin for Portland" data-loop="media/atiim/loop.mp4"><div class="media"><img src="media/atiim/cover.jpg" alt="Atiim Boykin for Portland" loading="lazy"></div><div class="meta"><span class="num">03</span><span class="ttl disp">Atiim Boykin for Portland</span><span class="role">Campaign design / 3D</span></div></a>
+<a class="tile sz-small rv" href="#african-giant" data-cat="design" data-title="African Giant" data-loop="media/african-giant/loop.mp4"><div class="media"><img src="media/african-giant/cover.jpg" alt="African Giant" loading="lazy"></div><div class="meta"><span class="num">04</span><span class="ttl disp">African Giant</span><span class="role">Album art · Burna Boy</span></div></a>
+<div class="award sz-small rv"><span class="atag">Recognition</span><div><h3 class="disp">Grammy nomination</h3><p>African Giant · Burna Boy</p></div></div>
+<a class="tile sz-small rv" href="#no-limit" data-cat="design anim" data-title="No Limit Forever" data-loop="media/no-limit/loop.mp4"><div class="media"><img src="media/no-limit/cover.jpg" alt="No Limit Forever" loading="lazy"></div><div class="meta"><span class="num">05</span><span class="ttl disp">No Limit Forever</span><span class="role">Key art / Animation · BET</span></div></a>
+<a class="tile sz-wide fit rv" href="#weapons-of-mass-distraction" data-cat="art motion" data-title="Weapons of Mass Distraction" data-loop="media/weapons-of-mass-distraction/loop.mp4"><div class="media"><img src="media/weapons-of-mass-distraction/cover.jpg" alt="Weapons of Mass Distraction" loading="lazy"></div><div class="meta"><span class="num">06</span><span class="ttl disp">Weapons of Mass Distraction</span><span class="role">Artist · For Freedoms · Boston</span></div></a>
+<a class="tile sz-large rv" href="#the-franchise" data-cat="anim" data-title="The Franchise" data-loop="media/the-franchise/loop.mp4"><div class="media"><img src="media/the-franchise/cover.jpg" alt="The Franchise" loading="lazy"></div><div class="meta"><span class="num">07</span><span class="ttl disp">The Franchise</span><span class="role">Animation · Prison Boom</span></div></a>
+<a class="tile sz-small rv" href="#flex" data-cat="edit motion" data-title="FLEX" data-loop="media/flex/loop.mp4"><div class="media"><img src="media/flex/cover.jpg" alt="FLEX" loading="lazy"></div><div class="meta"><span class="num">08</span><span class="ttl disp">FLEX</span><span class="role">Promo · Lincoln Center Theater</span></div></a>
+<a class="tile sz-medium rv" href="#end-of-eating-everything" data-cat="anim" data-title="The End of Eating Everything" data-loop="media/end-of-eating-everything/loop.mp4"><div class="media"><img src="media/end-of-eating-everything/cover.jpg" alt="The End of Eating Everything" loading="lazy"></div><div class="meta"><span class="num">09</span><span class="ttl disp">The End of Eating Everything</span><span class="role">VFX artist · Wangechi Mutu</span></div></a>
+<a class="tile sz-medium rv" href="#destiny-manifest" data-cat="anim design" data-title="Destiny Manifest" data-loop="media/destiny-manifest/loop.mp4"><div class="media"><img src="media/destiny-manifest/cover.jpg" alt="Destiny Manifest" loading="lazy"></div><div class="meta"><span class="num">10</span><span class="ttl disp">Destiny Manifest</span><span class="role">Art director / Animation · Kennedy Center</span></div></a>
+<a class="tile sz-large rv" href="#union-of-the-senses" data-cat="edit anim" data-title="ONE: Union of the Senses" data-loop="media/union-of-the-senses/loop.mp4"><div class="media"><img src="media/union-of-the-senses/cover.jpg" alt="ONE: Union of the Senses" loading="lazy"></div><div class="meta"><span class="num">11</span><span class="ttl disp">ONE: Union of the Senses</span><span class="role">Assistant editor / Title animation · José Parlá · BAM</span></div></a>
+<div class="award sz-small rv"><span class="atag">Recognition</span><div><h3 class="disp">Sundance selection</h3><p>The End of Eating Everything</p></div></div>
+<a class="tile sz-small rv" href="#ff-skoll-quilt" data-cat="art design" data-title="Digital quilt"><div class="media"><img src="media/ff-skoll-quilt/cover.jpg" alt="Digital quilt" loading="lazy"></div><div class="meta"><span class="num">12</span><span class="ttl disp">Digital quilt</span><span class="role">For Freedoms x Skoll World Forum</span></div></a>
+<a class="tile sz-small rv" href="#e-bom-sonhar" data-cat="design" data-title="É Bom Sonhar"><div class="media"><img src="media/e-bom-sonhar/cover.jpg" alt="É Bom Sonhar" loading="lazy"></div><div class="meta"><span class="num">13</span><span class="ttl disp">É Bom Sonhar</span><span class="role">Single art · Roberto Menescal</span></div></a>
+<div class="award sz-small rv"><span class="atag">Recognition</span><div><h3 class="disp">Emmy nomination</h3><p>Flight/Risk · motion graphics contribution</p></div></div>
+<a class="tile sz-large rv" href="#lot-bo" data-cat="motion" data-title="Lot Bó" data-loop="media/lot-bo/loop.mp4"><div class="media"><img src="media/lot-bo/cover.jpg" alt="Lot Bó" loading="lazy"></div><div class="meta"><span class="num">14</span><span class="ttl disp">Lot Bó</span><span class="role">Lyric video · Jonathan Michel</span></div></a>
+<a class="tile sz-medium rv" href="#frozen" data-cat="motion" data-title="Frozen" data-loop="media/frozen/loop.mp4"><div class="media"><img src="media/frozen/cover.jpg" alt="Frozen" loading="lazy"></div><div class="meta"><span class="num">15</span><span class="ttl disp">Frozen</span><span class="role">Motion graphics · I Self Devine x José Parlá</span></div></a>
+<a class="tile sz-medium rv" href="#in-your-dreams-kid" data-cat="edit motion" data-title="In Your Dreams, Kid" data-loop="media/in-your-dreams-kid/loop.mp4"><div class="media"><img src="media/in-your-dreams-kid/cover.jpg" alt="In Your Dreams, Kid" loading="lazy"></div><div class="meta"><span class="num">16</span><span class="ttl disp">In Your Dreams, Kid</span><span class="role">Video editor / GFX · The Roots</span></div></a>
+<a class="tile sz-large rv" href="#seed-people" data-cat="anim edit" data-title="Seed People" data-loop="media/seed-people/loop.mp4"><div class="media"><img src="media/seed-people/cover.jpg" alt="Seed People" loading="lazy"></div><div class="meta"><span class="num">17</span><span class="ttl disp">Seed People</span><span class="role">Animation / Edit</span></div></a>
+<a class="tile sz-small rv" href="#othello" data-cat="design" data-title="Othello"><div class="media"><img src="media/othello/cover.jpg" alt="Othello" loading="lazy"><span class="lab">Digital rendering</span></div><div class="meta"><span class="num">18</span><span class="ttl disp">Othello</span><span class="role">Emblem design</span></div></a>
+<a class="tile sz-medium rv" href="#pivot" data-cat="design motion" data-title="PIVOT" data-loop="media/pivot/loop.mp4"><div class="media"><img src="media/pivot/cover.jpg" alt="PIVOT" loading="lazy"></div><div class="meta"><span class="num">19</span><span class="ttl disp">PIVOT</span><span class="role">Design / Animation · Vox Media</span></div></a>
+<a class="tile sz-medium rv" href="#ignabu" data-cat="anim" data-title="IGNABU" data-loop="media/ignabu/loop.mp4"><div class="media"><img src="media/ignabu/cover.jpg" alt="IGNABU" loading="lazy"></div><div class="meta"><span class="num">20</span><span class="ttl disp">IGNABU</span><span class="role">3D animation · Music</span></div></a>
+<a class="tile sz-large rv" href="#canopi" data-cat="motion" data-title="Canopi by INDI" data-loop="media/canopi/loop.mp4"><div class="media"><img src="media/canopi/cover.jpg" alt="Canopi by INDI" loading="lazy"></div><div class="meta"><span class="num">21</span><span class="ttl disp">Canopi by INDI</span><span class="role">Motion / Type animation</span></div></a>
+
+</div>
+</section>
+
+<style>
+.arch{padding:40px 28px 80px}
+.arch h2{font:700 clamp(32px,5vw,64px)/1 var(--disp);margin-bottom:24px;letter-spacing:-.02em}
+.arch ul{list-style:none;border-top:1px solid var(--rule)}
+.arch li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule);transition:padding .3s,color .3s}
+.arch li:hover{padding-left:14px;color:var(--sun)}
+.arch .ttl{font-size:clamp(20px,2.4vw,30px)}
+.arch .role{text-align:right}.arch em{font-style:normal;color:var(--accent)}
+.peek{position:fixed;left:0;top:0;z-index:50;width:220px;aspect-ratio:1;border-radius:6px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s;background:#000 center/cover}
+.peek.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(max-width:700px){.arch{padding:30px 20px 60px}.arch li{flex-direction:column;gap:2px}.arch .role{text-align:left}.peek{display:none}}
+</style>
+<section class="arch"><h2 class="disp">Archive</h2><ul id="arch">
+<li data-img="media/thumbs/betatron.jpg"><span class="ttl disp">Betatron</span><span class="role">Motion graphics </span></li>
+<li data-img="media/thumbs/praise-this.jpg"><span class="ttl disp">Praise This + Pa&#x27;lante</span><span class="role">Video editor · Peacock + HBO </span></li>
+<li data-img="media/thumbs/act-so.jpg"><span class="ttl disp">NAACP ACT-SO</span><span class="role">Motion graphics </span></li>
+<li data-img="media/thumbs/cuny.jpg"><span class="ttl disp">CUNY</span><span class="role">Animation </span></li>
+<li data-img="media/thumbs/flyscapes.jpg"><span class="ttl disp">Flyscapes</span><span class="role">Album art / Animation </span></li>
+<li data-img="media/thumbs/no-ice.jpg"><span class="ttl disp">NO ICE</span><span class="role">3D / AR · Sajjad Musa </span></li>
+<li data-img="media/thumbs/mundo-feliz.jpg"><span class="ttl disp">Mundo Feliz</span><span class="role">Logo animation </span></li>
+<li data-img="media/thumbs/philadelphia-unsolved.jpg"><span class="ttl disp">Philadelphia Unsolved</span><span class="role">Poster design </span></li>
+<li data-img="media/thumbs/velvet.jpg"><span class="ttl disp">Velvet</span><span class="role">Art direction · Louis York · style frames </span></li>
+<li data-img="media/thumbs/didier.jpg"><span class="ttl disp">Didier masterclass</span><span class="role">Motion graphics </span></li>
+<li data-img="media/thumbs/go-car.jpg"><span class="ttl disp">GO Car Insurance</span><span class="role">Motion graphics </span></li>
+<li data-img="media/thumbs/locos-lucas.jpg"><span class="ttl disp">Suéltalo flyer</span><span class="role">Flyer / Animation · Locos Lucas </span></li>
+<li data-img="media/thumbs/snarky-elephant.jpg"><span class="ttl disp">Snarky Elephant Productions</span><span class="role">Logo animation </span></li>
+<li data-img="media/thumbs/great-circle.jpg"><span class="ttl disp">Great Circle</span><span class="role">Logo design </span></li>
+<li><span class="ttl disp">Flight/Risk</span><span class="role">Audio graphics + captions · Amazon Studios <em>media to come</em></span></li>
+<li><span class="ttl disp">Missy Elliott tribute · VMAs</span><span class="role">Design / Animation, a few shots · MTV <em>media to come</em></span></li>
+<li><span class="ttl disp">Future People</span><span class="role">Animator / Editor · Derrick Adams · Stony Island Arts Bank <em>media to come</em></span></li>
+<li><span class="ttl disp">The End of Carrying All</span><span class="role">Art director · Wangechi Mutu · Venice Biennale 2015 <em>media to come</em></span></li>
+<li><span class="ttl disp">NGUVA</span><span class="role">Animator / Editor · Wangechi Mutu <em>media to come</em></span></li>
+<li><span class="ttl disp">Roots</span><span class="role">96-page art book · José Parlá <em>media to come</em></span></li>
+<li><span class="ttl disp">Power 20</span><span class="role">App design / Animation · 500,000+ downloads <em>media to come</em></span></li>
+<li><span class="ttl disp">Wide Awakes</span><span class="role">Motion / Editing · José Parlá <em>media to come</em></span></li>
+
+</ul></section>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<style>
+.bio{padding:120px 28px 100px;background:var(--bg2);border-top:1px solid var(--rule)}
+.bio .k{font-size:13px;color:var(--soft);margin-bottom:28px}
+.bio h2{font:500 clamp(30px,4.6vw,68px)/1.08 var(--disp);letter-spacing:-.02em;max-width:1200px}
+.bio h2 .w{opacity:.16;transition:opacity .4s}.bio h2 .w.lit{opacity:1}
+.bio h2 em{font-style:normal;color:var(--sun)}
+.bio p{max-width:760px;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:var(--soft);margin-top:30px}
+.bio strong{color:var(--ink);font-weight:500}
+.draft{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px}
+@media(max-width:700px){.bio{padding:80px 20px}}
+</style>
+<section class="bio" id="about">
+<div class="k">About <span class="draft">Draft, yours to rewrite</span></div>
+<h2 id="bioh">Joaquín Jutt is a Chilean-American <em>visual designer, motion designer &amp; video editor</em> from San Francisco, to New York City, to Santiago, Chile.</h2>
+<p>For 15+ years he has helped <strong>artists, institutions and brands</strong> turn complex ideas into clear, expressive visual systems, across motion graphics, animation, video editing, design and 3D.</p>
+<p>His work on films by <strong>Wangechi Mutu, José Parlá and Derrick Adams</strong> has shown at the Venice Biennale, Sundance Film Festival, Brooklyn Museum, Nasher Museum, MoMA and the Legion of Honor. He designed the album art for Burna Boy's <strong>Grammy-nominated</strong> <em>African Giant</em>, contributed motion graphics to the <strong>Emmy-nominated</strong> documentary <em>Flight/Risk</em>, and made broadcast graphics for the MTV VMAs Missy Elliott tribute. Bilingual in English &amp; Spanish.</p>
+</section>
+
+<style>
+.contact{padding:110px 28px 60px;text-align:center}
+.contact .k{font-size:13px;color:var(--soft)}
+.mail{display:inline-block;margin:18px 0 40px;font:700 clamp(30px,7vw,110px)/1 var(--disp);letter-spacing:-.03em;transition:color .3s;overflow-wrap:anywhere}
+.mail:hover{color:var(--sun)}
+.soc{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:16px}.soc a{color:var(--soft)}.soc a:hover{color:var(--ink)}
+footer{display:flex;justify-content:space-between;gap:12px;padding:24px 28px 90px;font-size:13px;color:var(--soft);border-top:1px solid var(--rule)}
+@media(max-width:700px){.contact{padding:80px 20px 50px}footer{padding:20px 20px 110px}}
+</style>
+<section class="contact" id="contact">
+<div class="k">Let's make something</div>
+<a class="mail" id="mail" href="mailto:jjutt87@gmail.com">jjutt87@gmail.com</a>
+<div class="soc"><a href="https://instagram.com/j.jutt">Instagram @j.jutt</a><a href="https://linkedin.com/in/jjutt">LinkedIn</a><a href="https://vimeo.com/jjutt">Vimeo</a></div>
+</section>
+<footer><span>© Joaquín Esteban Jutt · 2026</span><span>Wireframe v3</span></footer>
+
+<script>
+{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(hover: none)').matches;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+
+// split name into letters
+const nameEl=$('.name');
+nameEl.innerHTML=[...nameEl.textContent].map(c=>c===' '?'<span>&nbsp;</span>':`<span aria-hidden="true">${c}</span>`).join('');
+const letters=$$('span',nameEl);
+
+// font config: axes per family
+const F={'Anybody':{w:[300,900],d:[60,150]},'Archivo':{w:[200,900],d:[62,125]},'Unbounded':{w:[200,900]},'Instrument Serif':{}};
+let fam='Unbounded';
+const setFont=f=>{fam=f;root.style.setProperty('--disp',`'${f}'`);$$('.types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));nameEl.style.fontWeight=f==='Instrument Serif'?'400':'';try{localStorage.setItem('jj-font2',f)}catch(e){}fit();if(document.fonts)document.fonts.ready.then(fit)};
+$$('.types button').forEach(b=>b.addEventListener('click',()=>setFont(b.dataset.f)));
+
+// reactive letters
+function shape(x,y){
+  const c=F[fam];
+  letters.forEach(l=>{
+    const r=l.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const t=Math.max(0,1-Math.hypot(x-cx,y-cy)/420);
+    if(c.w){const w=c.w[0]+(c.w[1]-c.w[0])*(.35+.65*t);const d=c.d?c.d[0]+(c.d[1]-c.d[0])*(.25+.75*t):null;l.style.fontVariationSettings=`'wght' ${w.toFixed(0)}`+(d?`, 'wdth' ${d.toFixed(0)}`:'');l.style.transform=''}
+    else{l.style.fontVariationSettings='';l.style.transform=`translateY(${(-t*14).toFixed(1)}px) skewX(${(-t*10).toFixed(1)}deg)`;l.style.fontStyle=t>.5?'italic':'normal'}
+  });
+}
+function fit(){const c=F[fam];letters.forEach(l=>{l.style.transform='';l.style.fontVariationSettings=c.w?`'wght' ${c.w[1]}`+(c.d?`, 'wdth' ${c.d[1]}`:''):''});nameEl.style.fontSize='100px';const w=nameEl.getBoundingClientRect().width,avail=nameEl.parentElement.clientWidth-(innerWidth<700?40:56);nameEl.style.fontSize=Math.min(320,Math.floor(100*avail/w))+'px';shape(-9999,-9999)}
+addEventListener('resize',fit);
+let sv='Unbounded';try{sv=localStorage.getItem('jj-font2')||'Unbounded'}catch(e){}
+setFont(F[sv]?sv:'Unbounded');
+
+// cursor + glow
+const cur=$('.cur'),curT=$('span',cur);let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;root.style.setProperty('--mx',mx+'px');root.style.setProperty('--my',my+'px');if(!R)shape(mx,my)},{passive:true});
+if(R)shape(innerWidth/2,innerHeight*.7);
+function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loopCur)}
+if(!touch)loopCur();
+// touch: gentle auto wave
+if(touch&&!R){let t0=0;const wave=ts=>{const r=nameEl.getBoundingClientRect();shape(r.left+(Math.sin(ts/1400)*.5+.5)*r.width,r.top+r.height/2);requestAnimationFrame(wave)};requestAnimationFrame(wave)}
+
+// marquee reacting to scroll velocity
+const names=['Wangechi Mutu','José Parlá','Burna Boy','The Roots','Kennedy Center','For Freedoms','Derrick Adams','BET','MTV','HBO','Peacock','Vox Media','Netflix','Amazon Studios','Lincoln Center Theater'];
+const track=$('#track');const one=names.map(n=>`<span>${n}<i>✺</i></span>`).join('');track.innerHTML=one+one;
+let mpos=0,vel=0,lastY=scrollY;
+function marq(){const dy=scrollY-lastY;lastY=scrollY;vel+=(dy*.25-vel)*.1;mpos-=(R?0:.6+Math.abs(vel));const half=track.scrollWidth/2;if(-mpos>half)mpos+=half;track.style.transform=`translateX(${mpos}px)`;requestAnimationFrame(marq)}
+marq();
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+// tiles: hover loops (desktop), in-view loops (touch)
+const tiles=$$('.tile');
+const vid=t=>{let v=$('video',t);if(!v&&t.dataset.loop){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.src=t.dataset.loop;$('.media',t).appendChild(v)}return v};
+const on=t=>{if(R)return;const v=vid(t);if(v){const p=v.play();if(p&&p.catch)p.catch(()=>{});t.classList.add('on')}};
+const off=t=>{t.classList.remove('on');const v=$('video',t);if(v)v.pause()};
+if(touch){const io2=new IntersectionObserver(es=>es.forEach(e=>e.intersectionRatio>.6?on(e.target):off(e.target)),{threshold:[0,.6]});tiles.forEach(t=>io2.observe(t))}
+tiles.forEach(t=>{
+  t.addEventListener('mouseenter',()=>{on(t);cur.classList.add('big');curT.textContent=t.dataset.loop?'Play':'View'});
+  t.addEventListener('mouseleave',()=>{off(t);cur.classList.remove('big')});
+  t.addEventListener('click',e=>e.preventDefault());
+});
+
+// filters
+const grid=$('#grid');
+$$('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  const c=b.dataset.c;$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  grid.classList.toggle('filtered',c!=='all');
+  tiles.forEach(t=>{t.classList.toggle('hide',c!=='all'&&!t.dataset.cat.split(' ').includes(c));t.classList.add('in')});
+}));
+
+// archive peek
+const peek=$('#peek');
+$$('#arch li').forEach(li=>{
+  li.addEventListener('mouseenter',()=>{if(li.dataset.img){peek.style.backgroundImage=`url("${li.dataset.img}")`;peek.classList.add('show')}});
+  li.addEventListener('mouseleave',()=>peek.classList.remove('show'));
+});
+addEventListener('pointermove',e=>{peek.style.left=e.clientX+'px';peek.style.top=e.clientY+'px'},{passive:true});
+
+// bio word reveal tied to scroll
+const bh=$('#bioh');
+const wrap=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(/^\s+$/.test(p)||!p)f.append(p);else{const s=document.createElement('span');s.className='w';s.textContent=p;f.append(s)}});n.replaceWith(f)}else wrap(n)})};
+wrap(bh);const words=$$('.w',bh);
+function lit(){const r=bh.getBoundingClientRect();const p=R?1:Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const k=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<k))}
+addEventListener('scroll',lit,{passive:true});lit();
+
+// magnetic email
+const mail=$('#mail');
+if(!touch&&!R){mail.addEventListener('pointermove',e=>{const r=mail.getBoundingClientRect();mail.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.25}px)`});mail.addEventListener('pointerleave',()=>{mail.style.transform=''});mail.style.transition='transform .25s,color .3s'}
+}
+</script>
+</body>
+</html>
