@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jjutt.com/sitemap.xml
