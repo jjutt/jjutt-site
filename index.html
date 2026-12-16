@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://jjutt.com/media/mumbi/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171212">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Joaquín Esteban Jutt","alternateName":"Joaquín Jutt","url":"https://jjutt.com","email":"mailto:jjutt87@gmail.com","jobTitle":"Motion designer, animator, art director","homeLocation":{"@type":"Place","name":"Santiago, Chile"},"sameAs":["https://instagram.com/j.jutt","https://linkedin.com/in/jjutt","https://vimeo.com/jjutt"]}</script>
 <meta name="claude:search" content="A reactive portfolio website prototype for a motion designer and art director. A giant name whose letters stretch and thicken under the cursor, a glowing light that follows the mouse, a scrolling client marquee, a filterable grid of project covers that reveal on scroll and play video loops on hover, a reel player, project pages, testimonials and an availability line. Dark warm palette with film grain, like a contemporary studio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -344,7 +345,7 @@ function renderProject(p){
 function close(){[reelov,projov].forEach(o=>o.classList.remove('open'));rf.innerHTML='';const v=$('video',projov);if(v)v.pause();document.body.classList.remove('lock');if(lastFocus)lastFocus.focus({preventScroll:true})}
 function route(){
   const h=location.hash.slice(1);
-  if(h==='reel'){projov.classList.remove('open');if(!rf.firstChild)rf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/B3EpBK-uqWo?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Joaquín Jutt demo reel 2024" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';reelov.classList.add('open');document.body.classList.add('lock');$('.x',reelov).focus({preventScroll:true});return}
+  if(h==='reel'){projov.classList.remove('open');if(!rf.firstChild)rf.innerHTML='<iframe src="https://www.youtube.com/embed/B3EpBK-uqWo?autoplay=1&rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" title="Joaquín Jutt demo reel 2024" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';reelov.classList.add('open');document.body.classList.add('lock');$('.x',reelov).focus({preventScroll:true});return}
   if(h.startsWith('p/')&&bySlug[h.slice(2)]){reelov.classList.remove('open');rf.innerHTML='';renderProject(bySlug[h.slice(2)]);projov.classList.add('open');document.body.classList.add('lock');$('.x',projov).focus({preventScroll:true});cur.classList.remove('big');return}
   close();
 }
