@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#171212">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Joaquín Esteban Jutt","alternateName":"Joaquín Jutt","url":"https://jjutt.com","email":"mailto:jjutt87@gmail.com","jobTitle":"Creative Director, animator, art director","homeLocation":{"@type":"Place","name":"Santiago, Chile"},"sameAs":["https://instagram.com/j.jutt","https://linkedin.com/in/jjutt","https://vimeo.com/jjutt"]}</script>
-<meta name="claude:search" content="A reactive portfolio website prototype for a motion designer and art director. A giant name whose letters stretch and thicken under the cursor, a glowing light that follows the mouse, a scrolling client marquee, a filterable grid of project covers that reveal on scroll and play video loops on hover, a reel player, project pages, testimonials and an availability line. Dark warm palette with film grain, like a contemporary studio site.">
+<meta name="claude:search" content="A reactive portfolio website prototype for a motion designer and art director. A giant name whose letters stretch and thicken under the cursor, a scrolling client marquee, a filterable grid of project covers that reveal on scroll and play video loops on hover, a reel player, project pages, testimonials and an availability line. Dark warm palette with film grain, like a contemporary studio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +50,6 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 .hero{position:relative;min-height:max(70svh,440px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 40px;overflow:hidden;isolation:isolate}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42;filter:saturate(1.1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,18,18,.2),var(--bg) 92%)}
-.hero .glow{position:absolute;left:0;top:0;z-index:-1;width:1100px;height:1100px;margin:-550px 0 0 -550px;pointer-events:none;background:radial-gradient(circle closest-side,rgba(255,179,107,.55),rgba(255,91,36,.18) 43%,transparent);transform:translate3d(50vw,40vh,0);will-change:transform}
 .eyebrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-bottom:14px}
 .name{display:inline-block;align-self:flex-start;font:800 120px/.86 var(--disp);letter-spacing:-.03em;white-space:nowrap;user-select:none}
 .name span{display:inline-block;transition:font-variation-settings .15s,transform .15s}
@@ -63,7 +62,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 @media(max-width:700px){.hero{padding:0 20px 34px}.tag{flex-direction:column;align-items:flex-start}}
 </style>
 <section class="hero" id="top">
-<video poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"><source src="media/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media/hero.mp4" type="video/mp4"></video><i class="glow" aria-hidden="true"></i><i class="nz hz"></i>
+<video poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"><source src="media/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media/hero.mp4" type="video/mp4"></video><i class="nz hz"></i>
 <div class="eyebrow"><span>Creative Director · Animation &amp; Motion</span><span>NYC/Chile ↗ Worldwide</span></div>
 <h1 class="name" aria-label="Joaquín Jutt">Joaquín Jutt</h1>
 <div class="tag"><p>Creative direction, animation &amp; motion for <em>artists, institutions, and the cultural brands that back them.</em></p><a class="play reelbtn" href="#reel"><span class="tri" aria-hidden="true"></span>Watch reel <small>2024</small></a></div>
@@ -282,11 +281,6 @@ header nav{flex-direction:column;align-items:flex-end;gap:0;font-size:clamp(12px
 .nr{display:flex;align-items:center;gap:clamp(10px,3.4vw,14px);height:calc(var(--lf)*1.12)}
 header nav a.cvbtn{display:none}}
 :root{--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.65,0,.35,1);--e-scroll:cubic-bezier(.4,.35,.3,1)}
-/* 5) tilt + light */
-@media (hover:hover) and (min-width:760px){
-.tile .media{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:clip-path .5s var(--e-out),border-radius .5s,transform .7s var(--e-out)}
-.tile .media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(520px circle at var(--px,50%) var(--py,50%),rgba(255,236,214,.13),transparent 45%);opacity:0;transition:opacity .5s var(--e-out)}
-.tile:hover .media::after{opacity:1}}
 /* 2) reveal wipes in at the angle of the accent mark, driven by scroll */
 
 .tile{--sl:86%}.tile.sz-wide{--sl:30%}.tile.sz-large{--sl:43%}.tile.sz-medium{--sl:52%}.grid.filtered .tile{--sl:86%}
@@ -328,13 +322,6 @@ html.vt .ov{transition:none!important}
 /* hover vignette: soft, edges 30% darker */
 .vg{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.11) 62%,rgba(0,0,0,.3) 100%);opacity:0;transition:opacity .6s var(--e-out)}
 @media(hover:hover){.tile:hover .vg,.tile:focus-visible .vg{opacity:1}}
-/* cursor punches a hole in the grain, in the cursor's own shape */
-@media(hover:hover){.tile .nz.hole{--hs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='36.4,0 100,0 60.5,100 0,100'/%3E%3C/svg%3E");
--webkit-mask-image:linear-gradient(#000 0 0),var(--hs);mask-image:linear-gradient(#000 0 0),var(--hs);
--webkit-mask-size:100% 100%,var(--cw,0) var(--ch,0);mask-size:100% 100%,var(--cw,0) var(--ch,0);
--webkit-mask-position:0 0,calc(var(--cx,-999px) - var(--cw,0px)/2) calc(var(--cy,-999px) - var(--ch,0px)/2);mask-position:0 0,calc(var(--cx,-999px) - var(--cw,0px)/2) calc(var(--cy,-999px) - var(--ch,0px)/2);
--webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-composite:exclude}}
-.cur{will-change:transform}
 /* film grain: animates only while scrolling */
 .nz{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(media/noise.png) 0 0/128px 128px;mix-blend-mode:soft-light;opacity:.45;transition:opacity .35s var(--e-out)}
 @media(min-resolution:2dppx){.nz{background-size:64px 64px}}@media(min-resolution:3dppx){.nz{background-size:43px 43px}}
@@ -382,14 +369,11 @@ fit();if(document.fonts)document.fonts.ready.then(fit);
 
 // cursor + glow
 const cur=$('.cur'),curT=$('span',cur);let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-const glow=$('.hero .glow'),heroEl=$('.hero');let gq=0;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(heroVis&&!gq)gq=requestAnimationFrame(()=>{gq=0;glow.style.transform=`translate3d(${mx}px,${Math.round(my-heroEl.getBoundingClientRect().top)}px,0)`});if(!R)shape(mx,my);if(!curRun&&!touch){curRun=true;requestAnimationFrame(loopCur)}},{passive:true});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!R)shape(mx,my);if(!curRun&&!touch){curRun=true;requestAnimationFrame(loopCur)}},{passive:true});
 if(R)shape(innerWidth/2,innerHeight*.7);
 document.addEventListener('mouseover',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')){cur.classList.add('link')}});
 document.addEventListener('mouseout',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')&&!(e.relatedTarget&&a.contains(e.relatedTarget))){cur.classList.remove('link')}});
-let hz=null;document.addEventListener('mouseover',e=>{const n=e.target.closest('.tile')?.querySelector('.nz')||null;if(n!==hz){hz&&hz.classList.remove('hole');hz=n;hz&&hz.classList.add('hole')}});
-function hole(){if(!hz)return;const r=hz.getBoundingClientRect(),s=hz.style;s.setProperty('--cx',(Math.round(cx)-r.left)+'px');s.setProperty('--cy',(Math.round(cy)-r.top)+'px');s.setProperty('--cw',Math.max(0,cur.offsetWidth-4)+'px');s.setProperty('--ch',Math.max(0,cur.offsetHeight-4)+'px')}
-let curRun=false,curW=0;function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate3d(${Math.round(cx)}px,${Math.round(cy)}px,0)`;hole();const w=cur.offsetWidth;if(Math.abs(mx-cx)>.4||Math.abs(my-cy)>.4||w!==curW){curW=w;requestAnimationFrame(loopCur)}else curRun=false}
+let curRun=false,curW=0;function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate3d(${Math.round(cx)}px,${Math.round(cy)}px,0)`;const w=cur.offsetWidth;if(Math.abs(mx-cx)>.4||Math.abs(my-cy)>.4||w!==curW){curW=w;requestAnimationFrame(loopCur)}else curRun=false}
 if(!touch){curRun=true;loopCur()}
 // touch: gentle auto wave
 if(touch&&!R){const wave=ts=>{if(heroVis){const r=nameEl.getBoundingClientRect();shape(r.left+(Math.sin(ts/1400)*.5+.5)*r.width,r.top+r.height/2)}requestAnimationFrame(wave)};requestAnimationFrame(wave)}
@@ -490,32 +474,6 @@ function closeAll(){
 }
 $$('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();closeAll()},true));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&projov.classList.contains('open')){e.stopImmediatePropagation();closeAll()}},true);
-
-// 6) kind words: letters are drawn toward the cursor with a feathered radial falloff
-if(!touch&&!R){const wsec=$('.words');if(wsec){
-  $$('.q blockquote',wsec).forEach(bq=>{const txt=bq.textContent;bq.setAttribute('aria-label',txt);
-    bq.innerHTML=txt.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="w" aria-hidden="true">${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join('')});
-  const els=$$('.q blockquote i',wsec),P=els.map(()=>({x:0,y:0,cx:0,cy:0}));let qx=-1e4,qy=-1e4,qrun=false;
-  const measure=()=>els.forEach((e,i)=>{const o=e.offsetParent;if(!o)return;const r=o.getBoundingClientRect();P[i].x=r.left+scrollX+e.offsetLeft+e.offsetWidth/2;P[i].y=r.top+scrollY+e.offsetTop+e.offsetHeight/2});
-  measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
-  const RAD=282,PUSH=7.4;
-  function qtick(){let moving=false;
-    for(let i=0;i<els.length;i++){const p=P[i];let tx=0,ty=0;const dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);
-      if(d<RAD&&d>.01){let f=1-d/RAD;f=f*f*(3-2*f);const m=Math.min(f*PUSH,d*.45);tx=-dx/d*m;ty=-dy/d*m}
-      const nx=p.cx+(tx-p.cx)*.14,ny=p.cy+(ty-p.cy)*.14;
-      if(Math.abs(nx-p.cx)>.02||Math.abs(ny-p.cy)>.02){p.cx=nx;p.cy=ny;moving=true;els[i].style.transform=`translate(${nx.toFixed(2)}px,${ny.toFixed(2)}px)`}}
-    if(moving)requestAnimationFrame(qtick);else qrun=false}
-  const qgo=()=>{if(!qrun){qrun=true;requestAnimationFrame(qtick)}};
-  wsec.addEventListener('pointermove',e=>{qx=e.pageX;qy=e.pageY;qgo()},{passive:true});
-  wsec.addEventListener('pointerleave',()=>{qx=qy=-1e4;qgo()});
-}}
-
-// 5) gentle 3D tilt + light on work tiles (mouse only)
-if(!touch&&!R)tiles.forEach(t=>{const m=$('.media',t);if(!m)return;let raf=0,ev=null;
-  t.addEventListener('pointermove',e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=m.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
-    m.style.setProperty('--ry',((x-.5)*5).toFixed(2)+'deg');m.style.setProperty('--rx',((.5-y)*4).toFixed(2)+'deg');m.style.setProperty('--px',(x*100).toFixed(1)+'%');m.style.setProperty('--py',(y*100).toFixed(1)+'%')})});
-  t.addEventListener('pointerleave',()=>{m.style.setProperty('--rx','0deg');m.style.setProperty('--ry','0deg')});
-});
 
 // filters
 const grid=$('#grid');
