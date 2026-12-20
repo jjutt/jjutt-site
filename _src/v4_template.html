@@ -42,7 +42,7 @@ header{position:fixed;inset:0 0 auto;z-index:60;padding:18px 28px;display:flex;j
 nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:inline-flex;gap:5px;align-items:baseline;font:inherit;letter-spacing:.04em}.lang i{font-style:normal;opacity:.4}.lang span{opacity:.45;transition:opacity .25s}.lang span.on{opacity:1;text-decoration:underline;text-underline-offset:4px}.lang{white-space:nowrap}@media(max-width:420px){header nav a.reelbtn{display:none}nav{gap:11px;font-size:13px}}.lang-ov{position:fixed;top:24px;right:150px;z-index:85;color:var(--ink);font-size:14px}.lang:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}@media(max-width:480px){header{padding:16px 18px}nav{gap:14px;font-size:13px}.logo{font-size:17px;white-space:nowrap}}nav a{position:relative}nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .35s}nav a:hover::after{right:0}
 </style>
 <div class="cur" aria-hidden="true"><span></span></div>
-<header><a class="logo" href="#top">Joaquín Jutt</a><nav><a href="#reel" class="reelbtn">Reel</a><a href="#work">Work</a><a href="#archive">Archive</a><a href="#about">About</a><a href="#contact">Contact</a><a href="media/Joaquin-Jutt-CV-2027.pdf" target="_blank" rel="noopener" class="cvbtn">CV</a><button class="lang" type="button" aria-label="Ver en español"><span data-l="en">ENG</span><i>/</i><span data-l="es">ESP</span></button></nav></header>
+<header><a class="logo" href="#top">Joaquín Jutt</a><nav><a href="#reel" class="reelbtn">Reel</a><a href="#work">Work</a><a href="#archive">Archive</a><a href="#about">About</a><a href="#contact">Contact</a><a href="media/Joaquin-Jutt-CV-2027.pdf" target="_blank" rel="noopener" class="cvbtn" data-cv>CV</a><button class="lang" type="button" aria-label="Ver en español"><span data-l="en">ENG</span><i>/</i><span data-l="es">ESP</span></button></nav></header>
 
 <style>
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 40px;overflow:hidden;isolation:isolate}
@@ -68,7 +68,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 
 <style>
 .marq{border-block:1px solid var(--rule);overflow:hidden;padding:18px 0;background:var(--bg2)}
-.marq .track{display:flex;gap:48px;width:max-content;will-change:transform}
+.marq .track{display:flex;gap:48px;width:max-content;will-change:transform}.marq .track span{font-style:italic}
 .marq span{font:500 clamp(22px,3vw,40px)/1 var(--disp);white-space:nowrap;color:var(--soft)}
 .marq span i{font-style:normal;color:var(--accent);margin-left:48px}
 </style>
@@ -203,9 +203,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:24px 28px 40p
 </style>
 <section class="contact" id="contact">
 <p class="avail"><span class="dot" aria-hidden="true"></span>Available now, freelance or full-time</p>
-<p class="where">Based in Santiago, Chile, working remote worldwide, open to NYC for the right role.</p>
+<p class="where">New York City • Chile • Worldwide</p>
 <a class="mail" id="mail" href="mailto:jjutt87@gmail.com">jjutt87@gmail.com</a>
-<div class="soc"><a href="media/Joaquin-Jutt-CV-2027.pdf" target="_blank" rel="noopener">CV 2027 (PDF) ↓</a><a href="https://instagram.com/j.jutt">Instagram @j.jutt</a><a href="https://linkedin.com/in/jjutt">LinkedIn</a><a href="https://vimeo.com/jjutt">Vimeo</a></div>
+<div class="soc"><a href="media/Joaquin-Jutt-CV-2027.pdf" target="_blank" rel="noopener" data-cv>CV 2027 (PDF) ↓</a><a href="https://instagram.com/j.jutt">Instagram @j.jutt</a><a href="https://linkedin.com/in/jjutt">LinkedIn</a><a href="https://vimeo.com/jjutt">Vimeo</a></div>
 </section>
 <footer><span>© <span id="yr">2026</span> Joaquín Esteban Jutt</span><a href="#top">Back to top ↑</a></footer>
 
@@ -407,7 +407,7 @@ const I18=JSON.parse($('#i18n').textContent),MAP=I18.map;
 const orig=new WeakMap();
 function walk(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,.name,.bio,.lang,blockquote,.marq,.cur'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});let n;while((n=tw.nextNode())){if(!orig.has(n))orig.set(n,n.nodeValue);const en=orig.get(n);n.nodeValue=lang==='es'?tr(en):en}}
 const TITLE_EN=document.title;
-function setLang(l,save){lang=l;document.documentElement.lang=l;document.title=l==='es'?'Joaquín Jutt · Animación, motion, diseño y edición':TITLE_EN;
+function setLang(l,save){lang=l;document.documentElement.lang=l;document.title=l==='es'?'Joaquín Jutt · Director creativo, animación y motion':TITLE_EN;document.querySelectorAll('a[data-cv]').forEach(a=>{a.href=l==='es'?'media/Joaquin-Jutt-CV-2027-ES.pdf':'media/Joaquin-Jutt-CV-2027.pdf'});
   walk(document.body);
   const bio=$('.bio');bio.innerHTML=l==='es'?I18.bio:BIO_EN;rewrap();lit();
   $$('.lang span').forEach(s=>s.classList.toggle('on',s.dataset.l===l));$$('.lang').forEach(b=>b.setAttribute('aria-label',l==='es'?'View in English':'Ver en español'));

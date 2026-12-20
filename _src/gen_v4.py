@@ -253,6 +253,19 @@ for k in _MOVE:
         im=_Im.open(f"/home/claude/site/v4/media/{slug}/cover.jpg").convert('RGB'); w,h=im.size; m=min(w,h)
         im.crop(((w-m)//2,(h-m)//2,(w-m)//2+m,(h-m)//2+m)).resize((440,440)).save(th,quality=82)
     A.append((year,title,html.unescape(role)+' · '+client,slug))
+AP["life-a-cosmic-story"]=dict(title="LIFE: A Cosmic Story",role="3D modeling, texturing + render wrangling",client="California Academy of Sciences",year="2010",shape="campaign",nohero=True,
+ summary="LIFE: A Cosmic Story, the California Academy of Sciences' planetarium film written and directed by Ryan Wyatt, projected by six projectors across the dome of the Morrison Planetarium, then the largest all-digital planetarium in the world.",
+ roletext="Four months as a digital artist in the Academy's Viz Studio: 3D modeling, texturing and render wrangling on LIFE, plus animation and compositing for a winter holiday short made for the Academy's smaller indoor dome.",
+ gallery=[["clip1.mp4","The redwood canopy","wide"],["clip2.mp4","Excerpt","half"],["clip3.mp4","Earth's deep history","half"],["clip4.mp4","The tree of life","wide"]],
+ credits=[["Written and directed","Ryan Wyatt"],["Producer","Tom Kennedy"],["Senior technical director","Jeroen Lapre"],["Lead digital artist","Michael Schmitt"],["Sound design","Christopher Hedge"],["Digital artist","Joaquín Esteban Jutt"]])
+AP["the-conspirator"]=dict(title="The Conspirator",role="Junior VFX artist",client="Slash FX / Reliance MediaWorks",year="2010",shape="campaign",nohero=True,
+ summary="Robert Redford's The Conspirator, the story of Mary Surratt and the trial that followed Lincoln's assassination. I worked on it as a junior VFX artist at Slash FX in San Francisco, and was on set with Redford for reshoots.",
+ roletext="Rotoscoping and speck and dust removal, the invisible work that keeps every other layer of an effect believable. On the same team I also worked on Percy Jackson & the Olympians: The Lightning Thief.",
+ gallery=[["reel.mp4","VFX reel","wide"]],
+ credits=[["Director","Robert Redford"],["VFX","Slash FX / Reliance MediaWorks"],["Junior VFX artist","Joaquín Esteban Jutt"]])
+A+= [("2010","LIFE: A Cosmic Story","3D modeling, texturing + render wrangling · California Academy of Sciences","life-a-cosmic-story"),
+     ("2010","The Conspirator","Junior VFX artist · Slash FX · dir. Robert Redford","the-conspirator"),
+     ("2010","Percy Jackson & the Lightning Thief","Junior VFX artist · Slash FX","")]
 A.sort(key=lambda a:(-(int(a[0][:4]) if a[0] else 0)))
 AP_BY_TITLE={v["title"]:k for k,v in AP.items()}
 tiles=""; n=0; data=[]
