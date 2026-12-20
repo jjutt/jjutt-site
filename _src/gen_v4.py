@@ -221,7 +221,7 @@ X={
  still=False,
  heroimg="g-cover.jpg",
  gallery=[["g-inner-panel.jpg","Inner panel","wide"],["vimeo:396212197","Burna Boy x Spotify, illustrated and designed with Sajjad Musa","wide"],["g-cd.jpg","CD label, print file","half"],["g-booklet.jpg","Booklet, credits spread","half"],["g-vinyl-back.jpg","Vinyl, back cover","half"],["g-anybody.jpg","Anybody, single art","half"],["g-pull-up.jpg","Pull Up, single art","half"],["g-dangote.jpg","Dangote, single art","half"],["g-emblem.jpg","Detail, gorilla emblem","half"],["g-truck.jpg","Pull Up, illustration in progress","sm"],["g-car.jpg","Pull Up, illustration detail","sm"]],
- outcome=["Grammy nomination, Best World Music Album, 62nd Annual Grammy Awards","Album of the Year, 2019 All Africa Music Awards","Debuted at No. 16 in the UK, the highest-ranking African album on that chart at the time, later certified gold","Debuted at No. 104 on the Billboard 200"],
+ outcome=["Grammy nomination, Best World Music Album, 62nd Annual Grammy Awards","Album of the Year, 2019 All Africa Music Awards","Debuted at No. 16 in the UK, the highest-ranking African album on that chart at the time, later certified gold","Debuted at No. 104 on the Billboard 200","Over 1 billion Spotify streams, the first African album of the 2010s to reach that mark (December 2024)"],
  credits=[["Artist","Burna Boy"],["Art direction","Sajjad Musa (STOP 1), Ronami Ogulu"],["Illustration + graphic design","Joaquín Esteban Jutt"]],
  next="no-limit"),
 }
@@ -280,9 +280,9 @@ for p in P:
     dl=f' data-loop="media/{slug}/loop.mp4"' if loop else ""
     labh=f'<span class="lab">{E(lab)}</span>' if lab else ""
     if slug=="netflix":
-        tiles+=f'<div class="tile priv sz-{size} rv" data-cat="{cats}" tabindex="0" aria-label="Netflix, private internal work"><div class="media"><img src="media/{slug}/cover.jpg" alt="" loading="lazy"><span class="privtag">Private · internal</span></div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)} · {year}</span></div></div>\n'
+        tiles+=f'<div class="tile priv sz-{size} rv" data-cat="{cats}" tabindex="0" aria-label="Netflix, private internal work"><div class="media"><img src="media/{slug}/cover.jpg" alt="" loading="lazy"><span class="privtag">Private · internal</span><i class="nz"></i></div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)} · {year}</span></div></div>\n'
         continue
-    tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="cas" style="--ci:url(media/{slug}/cover.jpg)"><i class="ca g"></i><i class="ca r"></i><i class="ca b"></i></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
+    tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="cas" style="--ci:url(media/{slug}/cover.jpg)"><i class="ca g"></i><i class="ca r"></i><i class="ca b"></i></i><i class="nz"></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
     d=dict(slug=slug,title=title,role=html.unescape(role),client=client,year=year,ctx=ctx,loop=loop,still=st,label=lab);d.update(X.get(slug,{}));data.append(d)
 rows="".join(f'<li{(" data-img=\"media/thumbs/"+t+".jpg\"") if t else ""}{(" data-page=\""+AP_BY_TITLE[ti]+"\" role=\"button\" tabindex=\"0\"") if ti in AP_BY_TITLE else ""}><span class="yr">{y}</span><span class="ttl disp">{E(ti)}</span><span class="role">{E(r)}{" <em class=\"pg\">View ↗</em>" if ti in AP_BY_TITLE else ""}</span></li>\n' for y,ti,r,t in A)
 for slug,ap in AP.items():
@@ -315,7 +315,7 @@ for a in ART:
     if a['sec']=='sk' and a['slug'] not in SERIES_SKIP: a['title']=a['title']+' Series'
 def _tile(a):
     if a.get('nsfw'): im=f'<div class="im ns" style="aspect-ratio:{a["w"]}/{a["h"]}"><span>+18</span></div>'
-    else: im=f'<div class="im"><img src="media/art/{a["slug"]}/{a["cover"]}" alt="{_html.escape(a["title"])}" width="{a["w"]}" height="{a["h"]}" loading="lazy"></div>'
+    else: im=f'<div class="im"><img src="media/art/{a["slug"]}/{a["cover"]}" alt="{_html.escape(a["title"])}" width="{a["w"]}" height="{a["h"]}" loading="lazy"><i class="nz"></i></div>'
     return f'<a href="#i/{a["slug"]}"{" data-ns" if a.get("nsfw") else ""}>{im}<b>{_html.escape(a["title"])}</b></a>'
 ILLUS=''.join(_tile(a) for a in ART if a['sec']=='il'); SKETCH=''.join(_tile(a) for a in ART if a['sec']=='sk')
 doc=open("/home/claude/site/v4_template.html").read().replace("%%TILES%%",tiles).replace("%%ILLUS%%",ILLUS).replace("%%SKETCH%%",SKETCH).replace("%%ART%%",json.dumps(ART,ensure_ascii=False).replace("</","<\\/")).replace("%%ROWS%%",rows).replace("%%N%%",str(n)).replace("%%QUOTES%%",quotes).replace("%%I18N%%",__import__("json").dumps({"map":__import__("json").load(open("/home/claude/site/i18n/es_map.json")),"bio":__import__("es_static",fromlist=["x"]).BIO_ES},ensure_ascii=False).replace("</","<\\/")).replace("%%DATA%%",json.dumps(data,ensure_ascii=False).replace("</","<\\/"))
