@@ -323,7 +323,7 @@ html.sda .tile.rv .ca.b{background-color:#00f;mix-blend-mode:screen;animation-na
 /* sunburst mark: header + client strip */
 .sun{width:1em;height:1em;fill:var(--accent);display:inline-block;flex:none}
 .logo{display:inline-flex;align-items:center;gap:.42em}.logo .sun{width:.92em;height:.92em;visibility:hidden}
-.sunfix{position:fixed;left:0;top:0;z-index:61;pointer-events:none;width:0;height:0;transform:rotate(var(--rot,0deg))}
+.sunfix{position:fixed;left:0;top:0;z-index:61;pointer-events:none;width:0;height:0;transform:rotate(var(--rot,0deg));mix-blend-mode:screen;mix-blend-mode:plus-lighter}
 .marq span i{display:inline-flex;align-items:center;vertical-align:middle}.marq span i .sun{width:.8em;height:.8em}
 @media(max-width:480px){.logo .lt span{display:block}.logo .lt{display:block}.logo .sun{width:1.5em;height:1.5em}}
 /* touch screens: visible "View" cue + press feedback, since there is no hover cursor */
