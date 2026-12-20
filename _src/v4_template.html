@@ -277,6 +277,7 @@ html.vt .ov{transition:none!important}
 ::view-transition-group(jj){animation-duration:.72s;animation-timing-function:var(--e-out)}
 ::view-transition-old(jj),::view-transition-new(jj){height:100%;object-fit:cover;overflow:clip;animation-duration:.72s;animation-timing-function:var(--e-out)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:var(--e-io)}
+.q blockquote .w{display:inline-block;white-space:nowrap}.q blockquote .w i{display:inline-block;font-style:normal}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <script id="pdata" type="application/json">%%DATA%%</script>
@@ -422,6 +423,25 @@ function closeAll(){
 }
 $$('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();closeAll()},true));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&projov.classList.contains('open')){e.stopImmediatePropagation();closeAll()}},true);
+
+// 6) kind words: letters drift away from the cursor with a feathered radial falloff
+if(!touch&&!R){const wsec=$('.words');if(wsec){
+  $$('.q blockquote',wsec).forEach(bq=>{const txt=bq.textContent;bq.setAttribute('aria-label',txt);
+    bq.innerHTML=txt.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="w" aria-hidden="true">${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join('')});
+  const els=$$('.q blockquote i',wsec),P=els.map(()=>({x:0,y:0,cx:0,cy:0}));let qx=-1e4,qy=-1e4,qrun=false;
+  const measure=()=>els.forEach((e,i)=>{const o=e.offsetParent;if(!o)return;const r=o.getBoundingClientRect();P[i].x=r.left+scrollX+e.offsetLeft+e.offsetWidth/2;P[i].y=r.top+scrollY+e.offsetTop+e.offsetHeight/2});
+  measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
+  const RAD=170,PUSH=11;
+  function qtick(){let moving=false;
+    for(let i=0;i<els.length;i++){const p=P[i];let tx=0,ty=0;const dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);
+      if(d<RAD&&d>.01){let f=1-d/RAD;f=f*f*(3-2*f);tx=dx/d*f*PUSH;ty=dy/d*f*PUSH}
+      const nx=p.cx+(tx-p.cx)*.14,ny=p.cy+(ty-p.cy)*.14;
+      if(Math.abs(nx-p.cx)>.02||Math.abs(ny-p.cy)>.02){p.cx=nx;p.cy=ny;moving=true;els[i].style.transform=`translate(${nx.toFixed(2)}px,${ny.toFixed(2)}px)`}}
+    if(moving)requestAnimationFrame(qtick);else qrun=false}
+  const qgo=()=>{if(!qrun){qrun=true;requestAnimationFrame(qtick)}};
+  wsec.addEventListener('pointermove',e=>{qx=e.pageX;qy=e.pageY;qgo()},{passive:true});
+  wsec.addEventListener('pointerleave',()=>{qx=qy=-1e4;qgo()});
+}}
 
 // 5) gentle 3D tilt + light on work tiles (mouse only)
 if(!touch&&!R)tiles.forEach(t=>{const m=$('.media',t);if(!m)return;let raf=0,ev=null;
