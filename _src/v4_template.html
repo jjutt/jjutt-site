@@ -336,6 +336,12 @@ html.vt .ov{transition:none!important}
 /* hover vignette: soft, edges 30% darker */
 .vg{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.11) 62%,rgba(0,0,0,.3) 100%);opacity:0;transition:opacity .6s var(--e-out)}
 @media(hover:hover){.tile:hover .vg,.tile:focus-visible .vg,.agrid a:hover .vg{opacity:1}}
+/* cursor punches a hole in the grain, in the cursor's own shape */
+@media(hover:hover){.tile .nz.hole{--hs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='36.4,0 100,0 60.5,100 0,100'/%3E%3C/svg%3E");
+-webkit-mask-image:linear-gradient(#000 0 0),var(--hs);mask-image:linear-gradient(#000 0 0),var(--hs);
+-webkit-mask-size:100% 100%,var(--cw,0) var(--ch,0);mask-size:100% 100%,var(--cw,0) var(--ch,0);
+-webkit-mask-position:0 0,calc(var(--cx,-999px) - var(--cw,0px)/2) calc(var(--cy,-999px) - var(--ch,0px)/2);mask-position:0 0,calc(var(--cx,-999px) - var(--cw,0px)/2) calc(var(--cy,-999px) - var(--ch,0px)/2);
+-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-composite:exclude}}
 /* film grain: animates only while scrolling */
 .nz{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(media/noise.png) 0 0/128px 128px;mix-blend-mode:soft-light;opacity:.45;transition:opacity .35s var(--e-out)}
 @media(min-resolution:2dppx){.nz{background-size:64px 64px}}@media(min-resolution:3dppx){.nz{background-size:43px 43px}}
@@ -387,7 +393,9 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;root.style.setPrope
 if(R)shape(innerWidth/2,innerHeight*.7);
 document.addEventListener('mouseover',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')){cur.classList.add('link')}});
 document.addEventListener('mouseout',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')&&!(e.relatedTarget&&a.contains(e.relatedTarget))){cur.classList.remove('link')}});
-function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate3d(${Math.round(cx)}px,${Math.round(cy)}px,0)`;requestAnimationFrame(loopCur)}
+let hz=null;document.addEventListener('mouseover',e=>{const n=e.target.closest('.tile')?.querySelector('.nz')||null;if(n!==hz){hz&&hz.classList.remove('hole');hz=n;hz&&hz.classList.add('hole')}});
+function hole(){if(!hz)return;const r=hz.getBoundingClientRect(),s=hz.style;s.setProperty('--cx',(Math.round(cx)-r.left)+'px');s.setProperty('--cy',(Math.round(cy)-r.top)+'px');s.setProperty('--cw',Math.max(0,cur.offsetWidth-4)+'px');s.setProperty('--ch',Math.max(0,cur.offsetHeight-4)+'px')}
+function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate3d(${Math.round(cx)}px,${Math.round(cy)}px,0)`;hole();requestAnimationFrame(loopCur)}
 if(!touch)loopCur();
 // touch: gentle auto wave
 if(touch&&!R){const wave=ts=>{if(heroVis){const r=nameEl.getBoundingClientRect();shape(r.left+(Math.sin(ts/1400)*.5+.5)*r.width,r.top+r.height/2)}requestAnimationFrame(wave)};requestAnimationFrame(wave)}
