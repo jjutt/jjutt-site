@@ -33,8 +33,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 <body>
 
 <style>
-.cur{position:fixed;left:0;top:0;z-index:100;width:26px;height:15px;margin:-7px 0 0 -13px;clip-path:polygon(36.4% 0,100% 0,60.5% 100%,0 100%);background:var(--ink);pointer-events:none;mix-blend-mode:difference;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s;font:500 11px 'Inter';color:#000;letter-spacing:.04em;white-space:nowrap}
-.cur.big{width:128px;height:72px;margin:-36px 0 0 -64px}.cur.link{width:52px;height:29px;margin:-14px 0 0 -26px}
+.cur{position:fixed;left:0;top:0;z-index:100;width:30px;height:19px;margin:-9.5px 0 0 -15px;pointer-events:none;mix-blend-mode:difference;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s;font:500 11px 'Inter';color:#000;letter-spacing:.04em;white-space:nowrap}
+.cur::before{content:"";position:absolute;inset:2px;background:var(--ink);clip-path:polygon(36.4% 0,100% 0,60.5% 100%,0 100%)}.cur span{position:relative}
+.cur.big{width:132px;height:76px;margin:-38px 0 0 -66px}.cur.link{width:56px;height:33px;margin:-16.5px 0 0 -28px}
 .cur span{opacity:0;transition:opacity .2s}.cur.big span{opacity:1}
 @media (hover:none){.cur{display:none}}
 header{position:fixed;inset:0 0 auto;z-index:60;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;mix-blend-mode:difference;color:#fff}
@@ -369,7 +370,7 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;root.style.setPrope
 if(R)shape(innerWidth/2,innerHeight*.7);
 document.addEventListener('mouseover',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')){cur.classList.add('link')}});
 document.addEventListener('mouseout',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')&&!(e.relatedTarget&&a.contains(e.relatedTarget))){cur.classList.remove('link')}});
-function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loopCur)}
+function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate3d(${Math.round(cx)}px,${Math.round(cy)}px,0)`;requestAnimationFrame(loopCur)}
 if(!touch)loopCur();
 // touch: gentle auto wave
 if(touch&&!R){const wave=ts=>{if(heroVis){const r=nameEl.getBoundingClientRect();shape(r.left+(Math.sin(ts/1400)*.5+.5)*r.width,r.top+r.height/2)}requestAnimationFrame(wave)};requestAnimationFrame(wave)}
