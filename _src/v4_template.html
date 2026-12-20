@@ -49,7 +49,8 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 <style>
 .hero{position:relative;min-height:max(70svh,440px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 40px;overflow:hidden;isolation:isolate}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42;filter:saturate(1.1)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,179,107,.55),rgba(255,91,36,.18) 18%,transparent 42%),linear-gradient(180deg,rgba(23,18,18,.2),var(--bg) 92%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,18,18,.2),var(--bg) 92%)}
+.hero .glow{position:absolute;left:0;top:0;z-index:-1;width:1100px;height:1100px;margin:-550px 0 0 -550px;pointer-events:none;background:radial-gradient(circle closest-side,rgba(255,179,107,.55),rgba(255,91,36,.18) 43%,transparent);transform:translate3d(50vw,40vh,0);will-change:transform}
 .eyebrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-bottom:14px}
 .name{display:inline-block;align-self:flex-start;font:800 120px/.86 var(--disp);letter-spacing:-.03em;white-space:nowrap;user-select:none}
 .name span{display:inline-block;transition:font-variation-settings .15s,transform .15s}
@@ -62,7 +63,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 @media(max-width:700px){.hero{padding:0 20px 34px}.tag{flex-direction:column;align-items:flex-start}}
 </style>
 <section class="hero" id="top">
-<video poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"><source src="media/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media/hero.mp4" type="video/mp4"></video><i class="nz hz"></i>
+<video poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"><source src="media/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media/hero.mp4" type="video/mp4"></video><i class="glow" aria-hidden="true"></i><i class="nz hz"></i>
 <div class="eyebrow"><span>Creative Director · Animation &amp; Motion</span><span>NYC/Chile ↗ Worldwide</span></div>
 <h1 class="name" aria-label="Joaquín Jutt">Joaquín Jutt</h1>
 <div class="tag"><p>Creative direction, animation &amp; motion for <em>artists, institutions, and the cultural brands that back them.</em></p><a class="play reelbtn" href="#reel"><span class="tri" aria-hidden="true"></span>Watch reel <small>2024</small></a></div>
@@ -301,16 +302,7 @@ html:not(.sda) .rv .media img{opacity:.12;filter:blur(12px);transition:transform
 html.sda .tile.rv .meta,html.sda .award.rv{animation:jjrise var(--e-scroll) backwards;animation-timeline:view();animation-range:entry 20% cover 40%}
 @media(max-width:759px){html.sda .tile.rv .media,html.sda .tile.rv:hover .media{clip-path:none}}
 
-/* RGB split riding just behind the peel edge (desktop): an opaque channel-split copy, feathered in over the image */
-.cas{display:none}
-@keyframes jjcar{from{transform:translate(-14px,-6px)}55%{transform:translate(-9px,-4px)}to{transform:none}}
-@keyframes jjcab{from{transform:translate(14px,6px)}55%{transform:translate(9px,4px)}to{transform:none}}
-@media (min-width:760px){
-html.sda .tile.rv .cas{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;isolation:isolate;background:#000;animation:jjoff linear both;animation-timeline:--tile;animation-range:entry 0% cover 48%;
- -webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 1%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 1%))}
-html.sda .tile.rv .ca{position:absolute;inset:0;background:var(--ci) center/cover no-repeat;background-blend-mode:multiply;animation-timing-function:var(--e-scroll);animation-fill-mode:backwards;animation-timeline:--tile;animation-range:entry 0% cover 48%}
-html.sda .tile.rv .ca.c{background-color:#0ff;animation-name:jjcab}
-html.sda .tile.rv .ca.r{background-color:#f00;mix-blend-mode:screen;animation-name:jjcar}}
+
 @media(max-width:759px){html.sda .tile.rv .media,html.sda .tile.rv .media::before{animation-range:entry 0% cover 28%}}
 /* sunburst mark: header + client strip */
 .sun{width:1em;height:1em;fill:var(--accent);display:inline-block;flex:none}
@@ -342,6 +334,7 @@ html.vt .ov{transition:none!important}
 -webkit-mask-size:100% 100%,var(--cw,0) var(--ch,0);mask-size:100% 100%,var(--cw,0) var(--ch,0);
 -webkit-mask-position:0 0,calc(var(--cx,-999px) - var(--cw,0px)/2) calc(var(--cy,-999px) - var(--ch,0px)/2);mask-position:0 0,calc(var(--cx,-999px) - var(--cw,0px)/2) calc(var(--cy,-999px) - var(--ch,0px)/2);
 -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-composite:exclude}}
+.cur{will-change:transform}
 /* film grain: animates only while scrolling */
 .nz{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(media/noise.png) 0 0/128px 128px;mix-blend-mode:soft-light;opacity:.45;transition:opacity .35s var(--e-out)}
 @media(min-resolution:2dppx){.nz{background-size:64px 64px}}@media(min-resolution:3dppx){.nz{background-size:43px 43px}}
@@ -389,14 +382,15 @@ fit();if(document.fonts)document.fonts.ready.then(fit);
 
 // cursor + glow
 const cur=$('.cur'),curT=$('span',cur);let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;root.style.setProperty('--mx',mx+'px');root.style.setProperty('--my',my+'px');if(!R)shape(mx,my)},{passive:true});
+const glow=$('.hero .glow'),heroEl=$('.hero');let gq=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(heroVis&&!gq)gq=requestAnimationFrame(()=>{gq=0;glow.style.transform=`translate3d(${mx}px,${Math.round(my-heroEl.getBoundingClientRect().top)}px,0)`});if(!R)shape(mx,my);if(!curRun&&!touch){curRun=true;requestAnimationFrame(loopCur)}},{passive:true});
 if(R)shape(innerWidth/2,innerHeight*.7);
 document.addEventListener('mouseover',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')){cur.classList.add('link')}});
 document.addEventListener('mouseout',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')&&!(e.relatedTarget&&a.contains(e.relatedTarget))){cur.classList.remove('link')}});
 let hz=null;document.addEventListener('mouseover',e=>{const n=e.target.closest('.tile')?.querySelector('.nz')||null;if(n!==hz){hz&&hz.classList.remove('hole');hz=n;hz&&hz.classList.add('hole')}});
 function hole(){if(!hz)return;const r=hz.getBoundingClientRect(),s=hz.style;s.setProperty('--cx',(Math.round(cx)-r.left)+'px');s.setProperty('--cy',(Math.round(cy)-r.top)+'px');s.setProperty('--cw',Math.max(0,cur.offsetWidth-4)+'px');s.setProperty('--ch',Math.max(0,cur.offsetHeight-4)+'px')}
-function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate3d(${Math.round(cx)}px,${Math.round(cy)}px,0)`;hole();requestAnimationFrame(loopCur)}
-if(!touch)loopCur();
+let curRun=false,curW=0;function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate3d(${Math.round(cx)}px,${Math.round(cy)}px,0)`;hole();const w=cur.offsetWidth;if(Math.abs(mx-cx)>.4||Math.abs(my-cy)>.4||w!==curW){curW=w;requestAnimationFrame(loopCur)}else curRun=false}
+if(!touch){curRun=true;loopCur()}
 // touch: gentle auto wave
 if(touch&&!R){const wave=ts=>{if(heroVis){const r=nameEl.getBoundingClientRect();shape(r.left+(Math.sin(ts/1400)*.5+.5)*r.width,r.top+r.height/2)}requestAnimationFrame(wave)};requestAnimationFrame(wave)}
 
@@ -404,8 +398,8 @@ if(touch&&!R){const wave=ts=>{if(heroVis){const r=nameEl.getBoundingClientRect()
 const names=['Wangechi Mutu','José Parlá','Burna Boy','The Roots','Spotify','MoMA','Kennedy Center','For Freedoms','Derrick Adams','BET','MTV','HBO','Peacock','Vox Media','Netflix','Amazon Studios','Brooklyn Museum','Lincoln Center Theater','US Census','Rolls Royce','Capital One','Common Sense Media','Snøhetta','Planned Parenthood'];
 const track=$('#track');const one=names.map(n=>`<span>${n}<i><svg class="sun" aria-hidden="true" focusable="false"><use href="#sun"/></svg></i></span>`).join('');track.innerHTML=one+one;
 let mpos=0,vel=0,lastY=scrollY,mh=false;const mq=$('#marq');mq.addEventListener('mouseenter',()=>mh=true);mq.addEventListener('mouseleave',()=>mh=false);
-let sk=0,mqVis=true,mqRun=false;
-function marq(){const dy=scrollY-lastY;lastY=scrollY;vel+=(dy*.25-vel)*.1;mpos-=(R||mh?0:.6+Math.abs(vel));const half=track.scrollWidth/2;if(-mpos>half)mpos+=half;const tsk=R?0:Math.max(-14,Math.min(14,-vel*.9));sk+=(tsk-sk)*.08;track.style.transform=`translateX(${mpos}px) skewX(${sk.toFixed(2)}deg)`;if(mqVis)requestAnimationFrame(marq);else mqRun=false}
+let sk=0,mqVis=true,mqRun=false,mhalf=0;addEventListener('resize',()=>mhalf=0);document.fonts&&document.fonts.ready.then(()=>mhalf=0);
+function marq(){const dy=scrollY-lastY;lastY=scrollY;vel+=(dy*.25-vel)*.1;mpos-=(R||mh?0:.6+Math.abs(vel));const half=mhalf||(mhalf=track.scrollWidth/2);if(-mpos>half)mpos+=half;const tsk=R?0:Math.max(-14,Math.min(14,-vel*.9));sk+=(tsk-sk)*.08;track.style.transform=`translateX(${mpos}px) skewX(${sk.toFixed(2)}deg)`;if(mqVis)requestAnimationFrame(marq);else mqRun=false}
 new IntersectionObserver(es=>{mqVis=es[0].isIntersecting;if(mqVis&&!mqRun){mqRun=true;lastY=scrollY;requestAnimationFrame(marq)}}).observe(mq);
 
 // reveal on scroll
