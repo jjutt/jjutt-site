@@ -477,7 +477,7 @@ function closeAll(){
 $$('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();closeAll()},true));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&projov.classList.contains('open')){e.stopImmediatePropagation();closeAll()}},true);
 
-// 6) kind words: letters drift away from the cursor with a feathered radial falloff
+// 6) kind words: letters are drawn toward the cursor with a feathered radial falloff
 if(!touch&&!R){const wsec=$('.words');if(wsec){
   $$('.q blockquote',wsec).forEach(bq=>{const txt=bq.textContent;bq.setAttribute('aria-label',txt);
     bq.innerHTML=txt.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="w" aria-hidden="true">${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join('')});
@@ -487,7 +487,7 @@ if(!touch&&!R){const wsec=$('.words');if(wsec){
   const RAD=170,PUSH=7.4;
   function qtick(){let moving=false;
     for(let i=0;i<els.length;i++){const p=P[i];let tx=0,ty=0;const dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);
-      if(d<RAD&&d>.01){let f=1-d/RAD;f=f*f*(3-2*f);tx=dx/d*f*PUSH;ty=dy/d*f*PUSH}
+      if(d<RAD&&d>.01){let f=1-d/RAD;f=f*f*(3-2*f);const m=Math.min(f*PUSH,d*.45);tx=-dx/d*m;ty=-dy/d*m}
       const nx=p.cx+(tx-p.cx)*.14,ny=p.cy+(ty-p.cy)*.14;
       if(Math.abs(nx-p.cx)>.02||Math.abs(ny-p.cy)>.02){p.cx=nx;p.cy=ny;moving=true;els[i].style.transform=`translate(${nx.toFixed(2)}px,${ny.toFixed(2)}px)`}}
     if(moving)requestAnimationFrame(qtick);else qrun=false}
