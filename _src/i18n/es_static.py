@@ -2,7 +2,7 @@ ES_STATIC = {
 "Reel":"Reel","Work":"Trabajo","About":"Acerca","Contact":"Contacto",
 "Animation":"Animación","Motion":"Motion","Design":"Diseño","Edit":"Edición","Editing":"Edición","Art":"Arte","All":"Todo",
 "Santiago, Chile ↗ Worldwide":"Santiago, Chile ↗ Todo el mundo",
-"Motion, design & video editing for":"Motion, diseño y edición de video para",
+"Creative direction, animation & motion for":"Dirección creativa, animación y motion para",
 "artists, institutions, and the cultural brands that back them.":"artistas, instituciones y las marcas culturales que los respaldan.",
 "Watch reel":"Ver reel","Selected":"Trabajo","work":"seleccionado",
 "Recognition":"Reconocimiento","Grammy-nominated album":"Álbum nominado al Grammy","Album art":"Arte del álbum",
@@ -22,11 +22,11 @@ ES_STATIC = {
 "Back to top ↑":"Volver arriba ↑","Close ✕":"Cerrar ✕","2024 demo reel ·":"Demo reel 2024 ·","Open on YouTube ↗":"Ver en YouTube ↗",
 "All work ✕":"Todo el trabajo ✕","Role":"Rol","Client":"Cliente","Year":"Año","Context":"Contexto","My role":"Mi rol","Craft":"Oficio",
 "Outcome":"Resultado","Credits":"Créditos","Next project":"Siguiente proyecto","View":"Ver","Private":"Privado","Play":"Ver",
-"Animation · Motion · Design · Edit":"Animación · Motion · Diseño · Edición",
+"Creative Director · Animation & Motion":"Director creativo · Animación y motion",
 "Let's make something":"Hagamos algo","Style frame":"Style frame","Digital rendering":"Render digital","Concept art":"Arte conceptual",
 "Still":"Fotograma",
 }
 BIO_ES = '''<div class="k">Acerca</div>
-<h2 id="bioh">Joaquín Jutt es <em>diseñador visual, motion designer y editor de video</em> chileno-estadounidense, de San Francisco a Nueva York y a Santiago de Chile.</h2>
+<h2 id="bioh">Joaquín Jutt es <em>director creativo de animación y motion</em>, chileno-estadounidense, de San Francisco a Nueva York y a Santiago de Chile.</h2>
 <p>Por más de 15 años ha ayudado a <strong>artistas, instituciones y marcas</strong> a convertir ideas complejas en sistemas visuales claros y expresivos, en motion graphics, animación, edición de video, diseño y 3D.</p>
 <p>Su trabajo en films de <strong>Wangechi Mutu, José Parlá y Derrick Adams</strong> se ha exhibido en la Bienal de Venecia, el Festival de Cine de Sundance, el Brooklyn Museum, el Nasher Museum, el MoMA y el Legion of Honor. Diseñó el arte del álbum <em>African Giant</em> de Burna Boy, <strong>nominado al Grammy</strong>, aportó motion graphics al documental <em>Flight/Risk</em>, <strong>nominado al Emmy</strong>, e hizo gráficos de transmisión para el homenaje a Missy Elliott en los MTV VMAs. Bilingüe en inglés y español.</p>'''

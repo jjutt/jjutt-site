@@ -19,7 +19,7 @@ P=[
 ('lot-bo', 'Lot Bó', 'Director / Animation', 'Jonathan Michel', '2023', 'large', 'motion anim', "Designed, animated and rendered a bilingual Haitian Creole and English lyric video for Jonathan Michel's composition, with vocals by Melanie Charles."),
 ('e-bom-sonhar', 'É Bom Sonhar', 'Single art, hand drawn', 'Roberto Menescal', '2023', 'small', 'design', 'Hand-drawn single art for Roberto Menescal.'),
 ('in-your-dreams-kid', 'In Your Dreams, Kid', 'Video editor / GFX', 'The Roots · Universal Music Group', '2021', 'small', 'edit motion', 'Finalized the cut and designed and animated graphics throughout the music video and short film.'),
-('AWARD', 'Emmy-nominated film', 'Flight/Risk · VFX + graphics contribution', '', '', 'small', ''),
+('AWARD', 'Emmy-nominated film', 'Flight/Risk · final-hour VFX + closing montage', '', '', 'small', ''),
 ('act-so', 'NAACP ACT-SO', 'Video editor / GFX', 'NAACP', '2020', 'small', 'edit motion', "Editing and motion graphics for the NAACP's ACT-SO program."),
 ('destiny-manifest', 'Destiny Manifest', 'Design / Animation / Edit', 'Atiim Boykin Chenzira · Kennedy Center', '2020', 'medium', 'anim design edit', "Seven videos for a visual album, presented in The Kennedy Center's Arts Across America livestream."),
 ('pivot', 'PIVOT', 'Design / Animation', 'Vox Media', '2020', 'medium', 'design motion', 'Storyboards, animation and rendering for the PIVOT podcast intro, plus sound cards and graphics for the video podcast.'),
@@ -32,7 +32,7 @@ P=[
 ('AWARD', 'Sundance selection', 'The End of Eating Everything · 2014', '', '', 'small', ''),
 ]
 A=[('2024', 'Digital quilt', 'Graphic design · For Freedoms x Skoll World Forum', 'ff-skoll-quilt'), ('2023', 'Didier masterclass', 'Motion graphics', 'didier'), ('2023', 'Snarky Elephant Productions', 'Logo animation', 'snarky-elephant'), ('2022', 'Copwatch Media', 'Motion graphics · community journalism', 'copwatch'), ('2022', 'ALL IN Festival', 'Map + social graphics · Indianapolis', ''), ('2021', 'Flight/Risk', 'VFX + graphics · Amazon Studios', 'flight-risk'), ('2021', 'CUNY School of Medicine', 'Design + animation', 'cuny'), ('2020', 'US Census 2020 PSA', 'Design + animation · PCAM', ''), ('2020', 'Frozen', 'Motion graphics / Edit · I Self Devine x José Parlá', 'frozen'), ('2020', 'Flyscapes', 'Album art · J. Phoenix', 'flyscapes'), ('2020', 'NO ICE', '3D / AR · STOP 1', 'no-ice'), ('2020', 'Velvet', '3D loop + FX · Louis York', 'velvet'), ('2020', 'VMAs x Post-it', 'Motion graphics + edit · MTV', ''), ('2019', 'BET Hip Hop Awards', 'Red carpet graphics · BET', ''), ('2017', 'Future People', 'Animator / Editor · Derrick Adams', ''), ('2017', 'Roots', '96-page art book · José Parlá · Damiani', ''), ('2015', 'The End of Carrying All', 'Art director · Wangechi Mutu · Venice Biennale', ''), ('2014', 'NGUVA', 'Animator / Editor · Wangechi Mutu', ''), ('2013', 'Power 20', 'App design + animation · 500,000+ downloads', '')]
-Q=[("This is amazing! ...Thank you Joaquin.","Questlove","The Roots"),("...always transforms our crude ideas into stunning pieces -- gems that we could never have imagined beforehand.","Shira Lee Katz","VP Content Strategy, Coursera"),("The term Motion Graphics designer does not fully describe what Joaquin Jutt does. He is a passionate artist, inspired designer and dedicated producer of compelling visuals.","Nicole Atkinson Roach","Director, Media Productions"),("I'd welcome him back anytime.","Tom Kennedy","Head of Production, California Academy of Sciences")]
+Q=[("This is amazing! ...Thank you Joaquin.","Questlove","The Roots"),("...always transforms our crude ideas into stunning pieces - gems that we could never have imagined beforehand.","Shira Lee Katz","VP, Head of Content Strategy, Coursera"),("The term Motion Graphics designer does not fully describe what Joaquin Jutt does. He is a passionate artist, inspired designer and dedicated producer of compelling visuals.","Nicole Atkinson Roach","Director, LinkedIn Media Productions"),("I'd welcome him back anytime.","Tom Kennedy","Head of Production, California Academy of Sciences")]
 
 POS={"canopi":' style="object-position:50% 7%"'}
 AP={
@@ -46,15 +46,10 @@ AP={
  gallery=[["vimeo:245791840","The galaxy projection","wide"],["vimeo:249466901","The bridge, in the gallery","wide"]],
  credits=[["Artist","Derrick Adams"],["Animation and edit","Joaquín Esteban Jutt"]]),
 "flight-risk":dict(title="Flight/Risk",role="VFX + graphics",client="Amazon Studios",year="2021",shape="campaign",nohero=True,
- summary="Flight/Risk, the Amazon Studios documentary about the two Boeing 737 MAX crashes, later nominated for an Emmy. I came in at the tail end of production for a small but specific part.",
- roletext="Designed and animated the audio graphics and captions, the graphics for the closing sequence (plus an alternate closing that went unused), and composited footage onto TV screens.",
- gallery=[["closing.mp4","The closing dedication to the 346 lives lost","wide"]],
- credits=[["Studio","Amazon Studios"],["Motion graphics and compositing","Joaquín Esteban Jutt"]]),
-"copwatch-media":dict(title="Copwatch Media",role="Motion graphics",client="Community journalism",year="2022",shape="campaign",nohero=True,
- summary="Opening titles and an on-screen graphics package for Copwatch Media's video podcast on policing and accountability.",
- roletext="Designed and animated the opening logo animation, text graphics and a lower-third system used across episodes.",
- gallery=[["logo.mp4","Copwatch Media logo open","half"],["copaganda.mp4","Copaganda Watch title open","half"]],
- credits=[["Client","Copwatch Media"],["Design and animation","Joaquín Esteban Jutt"]]),
+ summary="Flight/Risk, the Amazon Studios documentary about the two Boeing 737 MAX crashes, later nominated for an Emmy. I was brought in for the final hour of post-production, a small role with a lot riding on it.",
+ roletext="Closed out key VFX shots, composited footage onto TV screens, designed audio graphics and captions, tested animated graphic ideas for the ending, and built the closing video and text montage, the film's dedication to the 346 lives lost.",
+ gallery=[["closing.mp4","The closing montage, dedicated to the 346 lives lost","wide"]],
+ credits=[["Studio","Amazon Studios"],["VFX, motion graphics and compositing","Joaquín Esteban Jutt"]]),
 "census-psa":dict(title="US Census 2020 PSA",role="Design + animation",client="PCAM",year="2020",shape="campaign",nohero=True,
  summary="A public service spot encouraging people to fill out the 2020 US Census, designed and animated in Photoshop and After Effects.",
  gallery=[["vimeo:396333768","The PSA","wide"]],
@@ -230,11 +225,42 @@ X={
  credits=[["Artist","Burna Boy"],["Art direction","Sajjad Musa (STOP 1), Ronami Ogulu"],["Illustration + graphic design","Joaquín Esteban Jutt"]],
  next="no-limit"),
 }
+
+# ---- v5: prestige-first order, sizes by scope, small-role work to archive ----
+_byslug={(p[0] if p[0]!='AWARD' else 'AWARD:'+p[1]):p for p in P}
+def _sz(p,size): return p[:5]+(size,)+p[6:]
+_YR={'2024 · 2026':'2024-26','2016 · 2026':'2016-26','2025 · 2026':'2025-26'}
+def _fixyr(p): return p[:4]+(_YR.get(p[4],p[4]),)+p[5:]
+_ORDER=[('mumbi','wide'),('african-giant','small'),('AWARD:Grammy-nominated album','small'),('in-your-dreams-kid','small'),
+ ('my-cave-call','wide'),('canopi','large'),('netflix','small'),('seed-people','wide'),
+ ('missy','small'),('atiim','small'),('betatron','small'),('destiny-manifest','medium'),('pivot','medium'),
+ ('weapons-of-mass-distraction','wide'),('lot-bo','large'),('ignabu','small'),
+ ('praise-this','small'),('othello','small'),('AWARD:Emmy-nominated film','small'),
+ ('end-of-eating-everything','large'),('AWARD:Sundance selection','small')]
+_MOVE=['mundo-feliz','flex','e-bom-sonhar','act-so','the-franchise','union-of-the-senses']
+assert set(k for k,_ in _ORDER)|set(_MOVE)==set(_byslug), set(_byslug)^(set(k for k,_ in _ORDER)|set(_MOVE))
+P=[_fixyr(_sz(_byslug[k],sz)) for k,sz in _ORDER]
+P=[(p[:3]+('Wangechi Mutu · Sundance Film Festival','2013-14')+p[5:]) if p[0]=='end-of-eating-everything' else p for p in P]
+from PIL import Image as _Im
+for k in _MOVE:
+    p=_byslug[k]; slug,title,role,client,year=p[:5]
+    ap=dict(title=title,role=html.unescape(role),client=client,year=year,shape="campaign")
+    ap.update(X.get(slug,{}))
+    ap['loop']=os.path.exists(f"/home/claude/site/v4/media/{slug}/loop.mp4"); ap['still']=ap.get('still',os.path.exists(f"/home/claude/site/v4/media/{slug}/still2.jpg"))
+    AP[slug]=ap
+    th=f"/home/claude/site/v4/media/thumbs/{slug}.jpg"
+    if not os.path.exists(th):
+        im=_Im.open(f"/home/claude/site/v4/media/{slug}/cover.jpg").convert('RGB'); w,h=im.size; m=min(w,h)
+        im.crop(((w-m)//2,(h-m)//2,(w-m)//2+m,(h-m)//2+m)).resize((440,440)).save(th,quality=82)
+    A.append((year,title,html.unescape(role)+' · '+client,slug))
+A.sort(key=lambda a:(-(int(a[0][:4]) if a[0] else 0)))
+AP_BY_TITLE={v["title"]:k for k,v in AP.items()}
 tiles=""; n=0; data=[]
 for p in P:
     slug,title,role,client,year,size,cats=p[:7]
     if slug=="AWARD":
-        tiles+=f'<div class="award sz-{size} rv"><span class="atag">Recognition</span><div><h3 class="disp">{E(title)}</h3><p>{E(role)}</p></div></div>\n'; continue
+        _al={'Grammy-nominated album':'african-giant','Emmy-nominated film':'flight-risk','Sundance selection':'end-of-eating-everything'}.get(title)
+        tiles+=(f'<a class="award sz-{size} rv" href="#p/{_al}">' if _al else f'<div class="award sz-{size} rv">')+f'<span class="atag">Recognition</span><div><h3 class="disp">{E(title)}</h3><p>{E(role)}</p></div>'+('</a>' if _al else '</div>')+'\n'; continue
     ctx=p[7]; fit=p[8] if len(p)>8 else ""; lab=p[9] if len(p)>9 else ""
     n+=1
     loop=os.path.exists(f"/home/claude/site/v4/media/{slug}/loop.mp4"); st=os.path.exists(f"/home/claude/site/v4/media/{slug}/still2.jpg")

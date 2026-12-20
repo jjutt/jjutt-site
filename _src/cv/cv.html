@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joaquín Esteban Jutt · CV 2027</title>
+<style>
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-wght-normal.woff2) format('woff2');font-weight:200 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-ext-wght-normal.woff2) format('woff2');font-weight:200 900;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@page{size:8.5in 11in;margin:0}
+:root{--paper:#F4EFE7;--ink:#1A1414;--soft:#6F625A;--rule:#D9CFC3;--accent:#E8501C;--deep:#171212}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font:400 8.6pt/1.42 Inter,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"ss01","cv11"}
+.page{width:8.5in;height:11in;background:var(--paper);margin:0 auto 20px;padding:.5in .56in .42in;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media print{html,body{background:var(--paper)}.page{margin:0;break-after:page}}
+a{color:inherit;text-decoration:none}
+.disp{font-family:Unbounded,Inter,sans-serif}
+/* header */
+.hd{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px;padding-bottom:14px;border-bottom:1.2px solid var(--ink)}
+.name{font:800 30pt/.95 Unbounded;letter-spacing:-.035em}
+.name span{position:relative;display:inline-block}
+.role{display:flex;align-items:center;gap:9px;margin-top:9px;font:600 10.5pt/1.2 Unbounded;letter-spacing:-.01em}
+.mark{width:19px;height:11px;background:var(--accent);clip-path:polygon(36.4% 0,100% 0,60.5% 100%,0 100%);flex:none}
+.contact{text-align:right;font-size:8.1pt;line-height:1.55;color:var(--ink)}
+.contact b{font-weight:600}
+.contact .loc{color:var(--soft)}
+/* profile */
+.profile{display:grid;grid-template-columns:1.18in 1fr;gap:14px;margin-top:13px}
+.lbl{font:700 6.6pt/1.3 Unbounded;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);padding-top:2px}
+.profile p{font-size:9.6pt;line-height:1.46}
+.profile p em{font-style:normal;font-weight:600}
+/* impact */
+.impact{margin-top:14px;display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule);border-radius:3px;background:#EFE8DE}
+.stat{padding:9px 9px 9px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:700 15.5pt/1 Unbounded;letter-spacing:-.04em;color:var(--deep)}
+.stat b i{font-style:normal;color:var(--accent)}
+.stat span{display:block;margin-top:5px;font-size:6.9pt;line-height:1.32;color:#3E3532}
+/* sections */
+.sec{display:grid;grid-template-columns:1.18in 1fr;gap:14px;margin-top:15px}
+.job{padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid var(--rule)}
+.job:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.jt{font-weight:700;font-size:9.3pt}
+.jt small{font-weight:500;color:var(--soft);font-size:8.4pt}
+.jd{font-size:7.8pt;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.job ul{list-style:none;margin-top:3px}
+.job li{position:relative;padding-left:11px;margin-top:2px}
+.job li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:3px;background:var(--accent);clip-path:polygon(36.4% 0,100% 0,60.5% 100%,0 100%)}
+.also{margin-top:4px;font-size:7.9pt;color:#3E3532}
+.also b{font-weight:600;color:var(--ink)}
+/* credits table */
+.cred{list-style:none}
+.cred li{display:grid;grid-template-columns:1.36in 1fr .5in;gap:10px;padding:4.5px 0;border-bottom:1px solid var(--rule)}
+.cred li:first-child{padding-top:0}
+.cred li:last-child{border-bottom:0}
+.cred .c{font-weight:700}
+.cred .c small{display:block;font-weight:500;color:var(--soft);font-size:7.6pt}
+.cred .y{white-space:nowrap;text-align:right;color:var(--soft);font-size:7.8pt;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hon{list-style:none}
+.hon li{padding:3px 0 3px 11px;position:relative}
+.hon li:before{content:"";position:absolute;left:0;top:.82em;width:5px;height:3px;background:var(--accent);clip-path:polygon(36.4% 0,100% 0,60.5% 100%,0 100%)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tags span{border:1px solid var(--rule);border-radius:99px;padding:1.5px 6px;font-size:7.3pt;background:#EFE8DE}
+.small{font-size:8pt;color:#3E3532}
+.q{font:500 8.8pt/1.35 Unbounded;letter-spacing:-.02em}
+.q + .qa{margin-top:5px;font-size:7.8pt;color:var(--soft)}
+.foot{margin-top:auto;padding-top:9px;display:flex;justify-content:space-between;font-size:7.2pt;color:var(--soft);border-top:1px solid var(--rule)}
+.foot .mark{width:13px;height:7.5px;display:inline-block;vertical-align:middle;margin-right:6px}
+.p2hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:9px;border-bottom:1.2px solid var(--ink)}
+.p2hd .n{font:800 12pt/1 Unbounded;letter-spacing:-.03em}
+.p2hd .r{font-size:8pt;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <header class="hd">
+    <div>
+      <h1 class="name">Joaquín Esteban Jutt</h1>
+      <div class="role"><i class="mark"></i>Creative Director · Animation &amp; Motion</div>
+    </div>
+    <div class="contact">
+      <a href="mailto:jjutt87@gmail.com"><b>jjutt87@gmail.com</b></a> · +1 917 586 2289<br>
+      <a href="https://jjutt.com"><b>jjutt.com</b></a> · <a href="https://www.linkedin.com/in/jjutt">linkedin.com/in/jjutt</a><br>
+      <span class="loc">Santiago, Chile · remote worldwide · open to NYC</span><br>
+      <span class="loc">Bilingual English / Spanish · US &amp; Chilean citizen</span>
+    </div>
+  </header>
+
+  <div class="profile">
+    <div class="lbl">Profile</div>
+    <p>Creative director and animation director with 15+ years turning complex ideas into visual systems for artists, cultural institutions and entertainment brands. Most recently <em>Director of Animation &amp; VFX on Wangechi Mutu's MUMBI</em> for the 61st Venice Biennale, and <em>Creative Director for INDI</em>, an Indigenous-owned brand. Credits include a Grammy-nominated album identity, an Emmy-nominated documentary and a Sundance selection, with Netflix, MTV, BET, HBO, Peacock and Vox Media. Hands-on from storyboard to final pixel, leading distributed teams, with AI-assisted workflows grounded in craft.</p>
+  </div>
+
+  <div class="impact">
+    <div class="stat"><b>1B<i>+</i></b><span>Spotify streams for Burna Boy's African Giant, the Grammy-nominated album I designed with STOP 1</span></div>
+    <div class="stat"><b>501K</b><span>visitors to the 56th Venice Biennale, where my art-directed film for Wangechi Mutu screened</span></div>
+    <div class="stat"><b>500K<i>+</i></b><span>downloads of the Power 20 fitness apps I designed and animated</span></div>
+    <div class="stat"><b>2.9M</b><span>YouTube views on an Atlantic Records release built around my 3D coin</span></div>
+    <div class="stat"><b>$20K</b><span>raised by 154 Kickstarter backers for STOP 1's NO ICE, from my 3D renders</span></div>
+    <div class="stat"><b>60<i>→</i>3</b><span>minutes of interviews cut to an under-3-minute Netflix town hall</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Creative leadership</div>
+    <div>
+      <div class="job">
+        <div class="jh"><div class="jt">Director of Animation &amp; VFX <small>· Wangechi Mutu Studio</small></div><div class="jd">Feb - Apr 2026</div></div>
+        <ul>
+          <li>Directed animation and VFX for MUMBI, Wangechi Mutu's 6-minute animated short, installed in the Central Pavilion of the 61st Venice Biennale.</li>
+          <li>Led a distributed team across Brooklyn, San Francisco and Nairobi, from loose storyboards and layout to herd and character animation, opening titles and animated credits.</li>
+          <li>Drove the R&amp;D that made 4K delivery possible on a compressed timeline.</li>
+        </ul>
+        <div class="also"><b>Earlier with the studio:</b> Art Director, The End of Carrying All (56th Venice Biennale 2015, New Museum, Saint Louis Art Museum) · VFX Artist, My Cave Call (Legion of Honor 2021, Saint Louis Art Museum 2024) · Digital Artist, The End of Eating Everything (Sundance 2014, Nasher Museum, Brooklyn Museum).</div>
+      </div>
+      <div class="job">
+        <div class="jh"><div class="jt">Creative Director <small>· INDI</small></div><div class="jd">Mar 2025 - Jun 2026</div></div>
+        <ul>
+          <li>Led the brand system for an Indigenous-owned company through a major transition, working directly with the founders across two engagements.</li>
+          <li>Took style R&amp;D from pen and paper to production: packaging labels, posters, a retail display case, promotional graphics and social-first motion, through vendor delivery.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="jh"><div class="jt">Creative Director &amp; Campaign Manager <small>· Atiim Boykin for Portland City Council</small></div><div class="jd">2024 · 2026</div></div>
+        <ul>
+          <li>Built and ran the campaign identity across two election cycles: website, 3D logo, lawn signs, leaflets, a newspaper ad, social posts and Reels, plus all copy and vendor management.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="jh"><div class="jt">Animation Director &amp; Editor <small>· Seed People, Brotherhood of Elders Network</small></div><div class="jd">2026</div></div>
+        <ul>
+          <li>Designed the docuseries pilot's visual language from director Cheo Taylor's boards, then animated and edited the 30-second opening on a rapid, AI-assisted turnaround.</li>
+        </ul>
+        <div class="also"><b>Also in 2026:</b> visual direction and motion for Betatron Venture Group's podcast · insignia for the Classical Theatre of Harlem's Othello, realized as pin, patch, flag and stage projection.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Honors</div>
+    <div class="two">
+      <ul class="hon">
+        <li>Grammy nomination, Best World Music Album, African Giant (album art)</li>
+        <li>Emmy nomination, Outstanding Current Affairs Documentary, Flight/Risk (VFX)</li>
+      </ul>
+      <ul class="hon">
+        <li>Sundance Film Festival 2014, The End of Eating Everything</li>
+        <li>Venice Biennale 2015 and 2026, films by Wangechi Mutu</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span><i class="mark"></i>Joaquín Esteban Jutt · CV 2027</span><span>Selected work, case studies and reel at jjutt.com</span><span>1 / 2</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="p2hd"><span class="n">Joaquín Esteban Jutt</span><span class="r">Creative Director · Animation &amp; Motion · jjutt87@gmail.com · jjutt.com</span></div>
+
+  <div class="sec" style="margin-top:13px">
+    <div class="lbl">Entertainment, music &amp; brand</div>
+    <ul class="cred">
+      <li><div class="c">Netflix<small>Video Editor</small></div><div>Internal town hall on the new Netflix TV experience: 60 minutes of interviews cut to under 3.</div><div class="y">2024</div></li>
+      <li><div class="c">WORTHI<small>Video Editor &amp; Designer</small></div><div>Social video for Peacock's Praise This and HBO's Pa'lante, from 9:16 cuts to pitch decks.</div><div class="y">2023</div></li>
+      <li><div class="c">Universal Music Group<small>Senior Video Editor</small></div><div>The Roots' In Your Dreams, Kid: final cut and graphics throughout. “This is amazing!” Questlove</div><div class="y">2021</div></li>
+      <li><div class="c">Amazon Studios<small>VFX Artist, via The OTHRS</small></div><div>Flight/Risk: final-hour VFX shots, ending graphics tests and the closing montage. Emmy-nominated.</div><div class="y">2021</div></li>
+      <li><div class="c">MTV · BET · Viacom<small>Motion Designer &amp; Editor</small></div><div>VMAs Missy Elliott tribute shots · VMAs x Post-it spot · BET Hip Hop Awards red carpet.</div><div class="y">2019-20</div></li>
+      <li><div class="c">STOP 1 · Atlantic<small>Illustrator &amp; Designer</small></div><div>Burna Boy's African Giant: single art, tour poster, CD and booklet, plus Spotify “Burna Bank” currency.</div><div class="y">2019</div></li>
+      <li><div class="c">Vox Media<small>Designer &amp; Animator</small></div><div>PIVOT podcast intro with Kara Swisher and Scott Galloway, plus sound cards and video frames.</div><div class="y">2020</div></li>
+      <li><div class="c">The Kennedy Center<small>Design, Animation &amp; Edit</small></div><div>Destiny Manifest, a seven-video visual album by Atiim Boykin Chenzira for Arts Across America.</div><div class="y">2020</div></li>
+      <li><div class="c">Lincoln Center Theater<small>Graphic Designer</small></div><div>FLEX, dir. Lileana Blain-Cruz: Lady Train logo and team uniforms, through fabrication.</div><div class="y">2023</div></li>
+      <li><div class="c">NAACP<small>Editor &amp; Motion Graphics</small></div><div>ACT-SO sizzle reel, taken over mid-production and delivered in 3 days.</div><div class="y">2020-21</div></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Artists &amp; institutions</div>
+    <ul class="cred">
+      <li><div class="c">For Freedoms<small>Artist &amp; Designer</small></div><div>2020 Awakening billboard artist (Boston) · live Digital Quilt at MoMA · Skoll World Forum quilt.</div><div class="y">2018-24</div></li>
+      <li><div class="c">José Parlá<small>Designer, Editor &amp; 3D</small></div><div>280-page Hong Kong catalog, to press in 16 days · Roots, a Damiani book · edit and titles for ONE at BAM.</div><div class="y">2015-20</div></li>
+      <li><div class="c">Derrick Adams<small>Animator &amp; Editor</small></div><div>Future People, Stony Island Arts Bank and MCA Denver: an 8-minute animated film.</div><div class="y">2017</div></li>
+      <li><div class="c">Earlier<small>2009 - 2015</small></div><div>Power 20 apps (500K+ downloads) · Capital One 360 · Common Sense Media · California Academy of Sciences planetarium · feature-film roto at Slash FX.</div><div class="y"></div></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Capabilities</div>
+    <div>
+      <div class="tags">
+        <span>Creative direction</span><span>Animation direction</span><span>Visual identity systems</span><span>Motion design</span><span>2D / 3D animation</span><span>VFX &amp; compositing</span><span>Editing</span><span>Storyboarding</span><span>Print production</span><span>Team &amp; vendor leadership</span><span>AI-assisted pipelines</span>
+      </div>
+      <p class="small" style="margin-top:7px">After Effects · Premiere Pro · Photoshop · Illustrator · InDesign · Cinema 4D · Blender · Substance Painter · Figma · Midjourney and generative tools</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Education</div>
+    <div class="small"><b style="color:var(--ink)">B.A.Sc., Animation &amp; Visual Effects</b> · Ex'pression College (SAE), Emeryville, CA · 2006 - 2008<br><b style="color:var(--ink)">Certificate, 2D Animation</b> · Academy of Art University, San Francisco · 2005</div>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">Kind words</div>
+    <div class="two">
+      <div><p class="q">“The term Motion Graphics designer does not fully describe what Joaquin Jutt does.”</p><p class="qa">Nicole Atkinson Roach · Director, LinkedIn Media Productions</p></div>
+      <div><p class="q">“...always transforms our crude ideas into stunning pieces.”</p><p class="qa">Shira Lee Katz · VP, Head of Content Strategy, Coursera</p></div>
+    </div>
+  </div>
+
+  <div class="foot"><span><i class="mark"></i>Joaquín Esteban Jutt · CV 2027</span><span>References on request</span><span>2 / 2</span></div>
+</section>
+</body>
+</html>
