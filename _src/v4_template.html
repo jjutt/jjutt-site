@@ -295,15 +295,15 @@ header nav a.cvbtn{display:none}}
 @keyframes jjoff{0%,99%{visibility:visible}100%{visibility:hidden}}
 @keyframes jjpeel{from{--p:-35%}to{--p:140%}}
 @keyframes jjrise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-html.sda .tile.rv .media{clip-path:inset(0 0 0 0 round 4px);-webkit-mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%));animation:jjpeel var(--e-scroll) backwards;animation-timeline:--tile;animation-range:entry 0% cover 48%}
-html.sda .tile.rv .media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));background:var(--bi) center/cover no-repeat;animation:jjoff linear both;animation-timeline:--tile;animation-range:entry 0% cover 48%}
+html.sda .tile.rv .media{clip-path:inset(0 0 0 0 round 4px);-webkit-mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%));animation:jjpeel var(--e-scroll) backwards;animation-timeline:--tile;animation-range:entry 0% cover 62%}
+html.sda .tile.rv .media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));background:var(--bi) center/cover no-repeat;animation:jjoff linear both;animation-timeline:--tile;animation-range:entry 0% cover 62%}
 html.sda .tile.rv{view-timeline:--tile block}
 html:not(.sda) .rv .media img{opacity:.12;filter:blur(12px);transition:transform 1.4s var(--e-out),opacity 1.1s var(--e-out),filter 1.2s var(--e-out)}html:not(.sda) .rv.in .media img{opacity:1;filter:none}
 html.sda .tile.rv .meta,html.sda .award.rv{animation:jjrise var(--e-scroll) backwards;animation-timeline:view();animation-range:entry 20% cover 40%}
 @media(max-width:759px){html.sda .tile.rv .media,html.sda .tile.rv:hover .media{clip-path:none}}
 
 
-@media(max-width:759px){html.sda .tile.rv .media,html.sda .tile.rv .media::before{animation-range:entry 0% cover 28%}}
+@media(max-width:759px){html.sda .tile.rv .media,html.sda .tile.rv .media::before{animation-range:entry 0% cover 36%}}
 /* sunburst mark: header + client strip */
 .sun{width:1em;height:1em;fill:var(--accent);display:inline-block;flex:none}
 .logo{display:inline-flex;align-items:center;gap:.42em}.logo .sun{width:.92em;height:.92em;visibility:hidden}
