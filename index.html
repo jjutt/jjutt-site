@@ -360,12 +360,12 @@ html.sda .tile.rv:hover .media{clip-path:inset(10px 10px 10px 10px round 14px)}
 
 /* RGB split riding just behind the peel edge (desktop): an opaque channel-split copy, feathered in over the image */
 .cas{display:none}
-@keyframes jjcag{from{transform:scale(1.12)}to{transform:none}}
-@keyframes jjcar{from{transform:translateX(-7px) scale(1.12)}to{transform:none}}
-@keyframes jjcab{from{transform:translateX(7px) scale(1.12)}to{transform:none}}
+@keyframes jjcag{from{transform:scale(1.12)}55%{transform:scale(1.05)}to{transform:none}}
+@keyframes jjcar{from{transform:translate(-14px,-6px) scale(1.12)}55%{transform:translate(-9px,-4px) scale(1.05)}to{transform:none}}
+@keyframes jjcab{from{transform:translate(14px,6px) scale(1.12)}55%{transform:translate(9px,4px) scale(1.05)}to{transform:none}}
 @media (min-width:760px){
-html.sda .tile.rv .cas{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;isolation:isolate;background:#000;
- -webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 38%),#000 calc(var(--p) - 22%),#000 calc(var(--p) - 10%),transparent calc(var(--p) - 1%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 38%),#000 calc(var(--p) - 22%),#000 calc(var(--p) - 10%),transparent calc(var(--p) - 1%))}
+html.sda .tile.rv .cas{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;isolation:isolate;background:#000;
+ -webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 1%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 1%))}
 html.sda .tile.rv .ca{position:absolute;inset:0;background:var(--ci) center/cover no-repeat;background-blend-mode:multiply;animation-timing-function:var(--e-scroll);animation-fill-mode:backwards;animation-timeline:--tile;animation-range:entry 0% cover 68%}
 html.sda .tile.rv .ca.g{background-color:#0f0;animation-name:jjcag}
 html.sda .tile.rv .ca.r{background-color:#f00;mix-blend-mode:screen;animation-name:jjcar}
