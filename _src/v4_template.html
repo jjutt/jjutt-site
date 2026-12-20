@@ -136,6 +136,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 .agrid .im{position:relative;overflow:hidden;border-radius:4px;background:var(--bg2)}
 .agrid img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .agrid a:hover img{transform:scale(1.04)}
+.agrid .ns{background:#000;display:grid;place-items:center}@media(hover:hover){.agrid .ns span{opacity:0}}.agrid .ns span{font:600 12px/1 'Inter';letter-spacing:.08em;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:6px 10px}
 .agrid b{display:block;font-weight:600;font-size:15px;margin-top:9px}.agrid small{color:var(--soft);font-size:13px}
 .ph .agal{display:grid;gap:18px;margin:34px 0}.ph .agal img{width:100%;height:auto;border-radius:4px;display:block}
 .arch ul{list-style:none;border-top:1px solid var(--rule)}
@@ -292,8 +293,8 @@ fit();if(document.fonts)document.fonts.ready.then(fit);
 const cur=$('.cur'),curT=$('span',cur);let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;root.style.setProperty('--mx',mx+'px');root.style.setProperty('--my',my+'px');if(!R)shape(mx,my)},{passive:true});
 if(R)shape(innerWidth/2,innerHeight*.7);
-document.addEventListener('mouseover',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile')){cur.classList.add('link')}});
-document.addEventListener('mouseout',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile')&&!(e.relatedTarget&&a.contains(e.relatedTarget))){cur.classList.remove('link')}});
+document.addEventListener('mouseover',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')){cur.classList.add('link')}});
+document.addEventListener('mouseout',e=>{const a=e.target.closest('a,button,[role=button]');if(a&&!a.closest('.tile,.agrid')&&!(e.relatedTarget&&a.contains(e.relatedTarget))){cur.classList.remove('link')}});
 function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loopCur)}
 if(!touch)loopCur();
 // touch: gentle auto wave
@@ -373,6 +374,8 @@ $$('.chips button').forEach(b=>b.addEventListener('click',()=>{
   tiles.forEach(t=>{t.classList.toggle('hide',c!=='all'&&!t.dataset.cat.split(' ').includes(c));t.classList.add('in')});
 }));
 
+// art grid cursor
+$$('.agrid a').forEach(a=>{a.addEventListener('mouseenter',()=>{cur.classList.add('big');curT.textContent=a.hasAttribute('data-ns')?'+18':tr('View')});a.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
 // archive tabs
 $$('.at').forEach(b=>b.addEventListener('click',()=>{$$('.at').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);$('#pn-'+x.dataset.t).hidden=!on})}));
 $('.atabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const T=$$('.at'),i=T.indexOf(document.activeElement);if(i<0)return;const n=T[(i+(e.key==='ArrowRight'?1:T.length-1))%T.length];n.focus();n.click()});

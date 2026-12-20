@@ -435,19 +435,6 @@
    "w": 720,
    "h": 480,
    "total": 18
-  },
-  {
-   "slug": "dck",
-   "title": "D!CK",
-   "desc": "It's been years since i've tried to draw Dick Cheney's inner demon, after seeing Showtime's documentary about him I felt inclined.",
-   "files": [
-    "2.jpg",
-    "1.jpg"
-   ],
-   "cover": "thumb.jpg",
-   "w": 720,
-   "h": 816,
-   "total": 3
   }
  ],
  "sk": [
@@ -466,7 +453,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 448,
-   "total": 6
+   "total": 6,
+   "nsfw": false
   },
   {
    "slug": "brasil-sketchbook-from-mom-dad",
@@ -483,7 +471,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 449,
-   "total": 19
+   "total": 19,
+   "nsfw": false
   },
   {
    "slug": "horse-headneck-studies",
@@ -500,7 +489,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 889,
-   "total": 10
+   "total": 10,
+   "nsfw": false
   },
   {
    "slug": "oh-joy",
@@ -517,7 +507,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 544,
-   "total": 37
+   "total": 37,
+   "nsfw": false
   },
   {
    "slug": "permanent-nk-may-aug-2014",
@@ -534,7 +525,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 1120,
-   "total": 22
+   "total": 22,
+   "nsfw": false
   },
   {
    "slug": "june-september-2013",
@@ -551,7 +543,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 555,
-   "total": 38
+   "total": 38,
+   "nsfw": false
   },
   {
    "slug": "moleskine-0313",
@@ -568,7 +561,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 997,
-   "total": 12
+   "total": 12,
+   "nsfw": false
   },
   {
    "slug": "french-book",
@@ -585,7 +579,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 479,
-   "total": 13
+   "total": 13,
+   "nsfw": false
   },
   {
    "slug": "wldlfe",
@@ -602,7 +597,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 805,
-   "total": 12
+   "total": 12,
+   "nsfw": false
   },
   {
    "slug": "2012-doodles",
@@ -619,7 +615,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 442,
-   "total": 9
+   "total": 9,
+   "nsfw": false
   },
   {
    "slug": "2012-sketchbook",
@@ -636,7 +633,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 985,
-   "total": 23
+   "total": 23,
+   "nsfw": false
   },
   {
    "slug": "stars-collide-nba-12-portraits",
@@ -651,7 +649,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 1016,
-   "total": 11
+   "total": 11,
+   "nsfw": false
   },
   {
    "slug": "black-moleskine-5x8",
@@ -668,7 +667,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 540,
-   "total": 21
+   "total": 21,
+   "nsfw": false
   },
   {
    "slug": "blackmoleskine",
@@ -685,7 +685,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 530,
-   "total": 23
+   "total": 23,
+   "nsfw": false
   },
   {
    "slug": "green-moleskin-2011",
@@ -702,7 +703,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 272,
-   "total": 23
+   "total": 23,
+   "nsfw": false
   },
   {
    "slug": "virtual-figure-drawing-92022",
@@ -717,7 +719,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 1007,
-   "total": 4
+   "total": 4,
+   "nsfw": true
   },
   {
    "slug": "virtual-figure-drawing-52022",
@@ -732,7 +735,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 720,
-   "total": 4
+   "total": 4,
+   "nsfw": true
   },
   {
    "slug": "virtual-figure-drawing-42022",
@@ -748,7 +752,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 900,
-   "total": 5
+   "total": 5,
+   "nsfw": true
   },
   {
    "slug": "virtual-figure-drawing",
@@ -764,7 +769,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 720,
-   "total": 5
+   "total": 5,
+   "nsfw": true
   },
   {
    "slug": "figure-drawing-2019-2020",
@@ -779,7 +785,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 1008,
-   "total": 4
+   "total": 4,
+   "nsfw": true
   },
   {
    "slug": "invisible-dog-art-center-figure-drawing-082316",
@@ -796,7 +803,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 1134,
-   "total": 7
+   "total": 7,
+   "nsfw": true
   },
   {
    "slug": "figure-drawing-2015",
@@ -813,7 +821,8 @@
    "cover": "thumb.jpg",
    "w": 720,
    "h": 966,
-   "total": 9
+   "total": 9,
+   "nsfw": true
   }
  ]
 }
