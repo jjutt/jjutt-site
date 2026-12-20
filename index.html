@@ -90,13 +90,10 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 .tile{display:block}
 .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0c0a0a;border-radius:4px;clip-path:inset(0 0 0 0 round 4px);transition:clip-path .5s cubic-bezier(.2,.7,.2,1),border-radius .5s}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.media img{transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .media video{opacity:0;transition:opacity .35s}
 .tile.on .media video{opacity:1}.tile.fit .media video{object-fit:contain;background:#0c0a0a}
-.tile:hover .media{clip-path:inset(5px 5px 5px 5px round 7px)}
 .rv .media{clip-path:inset(100% 0 0 0 round 4px)}
-.rv.in .media{clip-path:inset(0 0 0 0 round 4px)}.rv.in .media img{transform:scale(1)}
-.rv.in:hover .media{clip-path:inset(5px 5px 5px 5px round 7px)}
+.rv.in .media{clip-path:inset(0 0 0 0 round 4px)}
 .priv{cursor:default}.privtag{position:absolute;inset:auto 0 0 0;z-index:2;padding:14px;font:500 13px 'Inter';letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);opacity:0;transition:opacity .3s}
 .priv:hover .privtag,.priv:focus .privtag{opacity:1}@media (hover:none){.privtag{opacity:1}}
 .lab{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(0,0,0,.72);font-size:11px;padding:4px 8px;border-radius:999px}
@@ -159,7 +156,6 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 .agrid a{display:block;break-inside:avoid;margin-bottom:22px}
 .agrid .im{position:relative;overflow:hidden;border-radius:4px;background:var(--bg2)}
 .agrid img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.agrid a:hover img{transform:scale(1.04)}
 .agrid .ns{background:#000;display:grid;place-items:center}@media(hover:hover){.agrid .ns span{opacity:0}}.agrid .ns span{font:600 12px/1 'Inter';letter-spacing:.08em;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:6px 10px}
 .agrid b{display:block;font-weight:600;font-size:15px;margin-top:9px}.agrid small{color:var(--soft);font-size:13px}
 .ph .agal{display:grid;gap:18px;margin:34px 0}.ph .agal img{width:100%;height:auto;border-radius:4px;display:block}
@@ -356,7 +352,6 @@ html.sda .tile.rv .media::before{content:"";position:absolute;inset:0;z-index:1;
 html.sda .tile.rv{view-timeline:--tile block}
 html:not(.sda) .rv .media img{opacity:.12;filter:blur(12px);transition:transform 1.4s var(--e-out),opacity 1.1s var(--e-out),filter 1.2s var(--e-out)}html:not(.sda) .rv.in .media img{opacity:1;filter:none}
 html.sda .tile.rv .meta,html.sda .award.rv{animation:jjrise var(--e-scroll) backwards;animation-timeline:view();animation-range:entry 20% cover 40%}
-html.sda .tile.rv:hover .media{clip-path:inset(5px 5px 5px 5px round 7px)}
 @media(max-width:759px){html.sda .tile.rv .media,html.sda .tile.rv:hover .media{clip-path:none}}
 
 /* RGB split riding just behind the peel edge (desktop): an opaque channel-split copy, feathered in over the image */
