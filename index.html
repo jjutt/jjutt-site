@@ -529,7 +529,7 @@ if(!touch&&!R){const wsec=$('.words');if(wsec){
   const els=$$('.q blockquote i',wsec),P=els.map(()=>({x:0,y:0,cx:0,cy:0}));let qx=-1e4,qy=-1e4,qrun=false;
   const measure=()=>els.forEach((e,i)=>{const o=e.offsetParent;if(!o)return;const r=o.getBoundingClientRect();P[i].x=r.left+scrollX+e.offsetLeft+e.offsetWidth/2;P[i].y=r.top+scrollY+e.offsetTop+e.offsetHeight/2});
   measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
-  const RAD=170,PUSH=7.4;
+  const RAD=282,PUSH=7.4;
   function qtick(){let moving=false;
     for(let i=0;i<els.length;i++){const p=P[i];let tx=0,ty=0;const dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);
       if(d<RAD&&d>.01){let f=1-d/RAD;f=f*f*(3-2*f);const m=Math.min(f*PUSH,d*.45);tx=-dx/d*m;ty=-dy/d*m}
