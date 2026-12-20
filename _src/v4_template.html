@@ -335,7 +335,7 @@ html.vt .ov{transition:none!important}
 
 /* hover vignette: soft, edges 30% darker */
 .vg{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.11) 62%,rgba(0,0,0,.3) 100%);opacity:0;transition:opacity .6s var(--e-out)}
-@media(hover:hover){.tile:hover .vg,.tile:focus-visible .vg,.agrid a:hover .vg{opacity:1}}
+@media(hover:hover){.tile:hover .vg,.tile:focus-visible .vg{opacity:1}}
 /* cursor punches a hole in the grain, in the cursor's own shape */
 @media(hover:hover){.tile .nz.hole{--hs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='36.4,0 100,0 60.5,100 0,100'/%3E%3C/svg%3E");
 -webkit-mask-image:linear-gradient(#000 0 0),var(--hs);mask-image:linear-gradient(#000 0 0),var(--hs);
@@ -438,22 +438,24 @@ function renderProject(p){
     context:p.ctx?`<section class="blk"><h3>Context</h3><p>${esc(p.ctx)}</p></section>`:'',
     role:p.roletext?`<section class="blk"><h3>My role</h3><p>${esc(p.roletext)}</p></section>`:'',
     craft:p.craft?`<section class="blk"><h3>Craft</h3><p>${esc(p.craft)}</p></section>`:'',
-    media:p.gallery?`<div class="gal">${p.gallery.map(g=>`<figure class="${g[2]}">${g[0].startsWith('youtube:')?`<div class="emb"><iframe src="https://www.youtube.com/embed/${g[0].slice(8)}?rel=0&playsinline=1" title="${esc(p.title)}, ${esc(g[1])}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:g[0].startsWith('vimeo:')?`<div class="emb"><iframe src="https://player.vimeo.com/video/${g[0].slice(6)}?title=0&byline=0&portrait=0&dnt=1" title="${esc(p.title)}, ${esc(g[1])}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:g[0].endsWith('.mp4')?`<video src="${m}${g[0]}" autoplay muted loop playsinline aria-label="${esc(p.title)}, ${esc(g[1])}"></video>`:`<img src="${m}${g[0]}" alt="${esc(p.title)}, ${esc(g[1])}" loading="lazy">`}<figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>${p.links?`<p class="plinks">${p.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</p>`:''}`:`<div class="stills"><img src="${m}cover.jpg" alt="${esc(p.title)} still" loading="lazy">${p.still?`<img src="${m}still2.jpg" alt="${esc(p.title)} still" loading="lazy">`:''}</div>`,
+    media:p.gallery?`<div class="gal">${p.gallery.map(g=>`<figure class="${g[2]}">${g[0].startsWith('youtube:')?`<div class="emb"><iframe src="https://www.youtube.com/embed/${g[0].slice(8)}?rel=0&playsinline=1" title="${esc(p.title)}, ${esc(g[1])}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:g[0].startsWith('vimeo:')?`<div class="emb"><iframe src="https://player.vimeo.com/video/${g[0].slice(6)}?title=0&byline=0&portrait=0&dnt=1" title="${esc(p.title)}, ${esc(g[1])}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:g[0].endsWith('.mp4')?`<video data-src="${m}${g[0]}" preload="none" muted loop playsinline aria-label="${esc(p.title)}, ${esc(g[1])}"></video>`:`<img src="${m}${g[0]}" alt="${esc(p.title)}, ${esc(g[1])}" loading="lazy">`}<figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>${p.links?`<p class="plinks">${p.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</p>`:''}`:`<div class="stills"><img src="${m}cover.jpg" alt="${esc(p.title)} still" loading="lazy">${p.still?`<img src="${m}still2.jpg" alt="${esc(p.title)} still" loading="lazy">`:''}</div>`,
     outcome:p.outcome?`<section class="blk out${p.shape==='award'?' big':''}"><h3>${p.shape==='award'?'Recognition':'Outcome'}</h3><ul>${p.outcome.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></section>`:'',
     credits:p.credits?`<section class="blk cred"><h3>Credits</h3><dl>${p.credits.map(c=>`<div><dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd></div>`).join('')}</dl></section>`:''
   };
   const order={award:['hero','summary','outcome','role','craft','media','context','credits'],institution:['hero','summary','context','role','craft','media','outcome','credits'],flagship:['hero','summary','role','craft','media','context','outcome','credits'],campaign:['hero','summary','role','craft','media','context','outcome','credits']}[p.shape]||['hero','summary','context','role','craft','media','outcome','credits'];
   const body=order.map(k=>B[k]).join('')||'';
   ph.innerHTML=`<div class="kick">${p.archive?'Archive':String(i+1).padStart(2,'0')+' / '+String(L.length).padStart(2,'0')}${p.label?' · '+esc(p.label):''}</div><h2>${esc(p.title)}</h2><dl class="facts">${facts}</dl>${body}${(p.summary||p.ctx)?'':'<div style="height:40px"></div>'}<a class="next" href="#p/${nx.slug}"><span>Next project</span><b>${esc(nx.title)} →</b></a>`;
-  if(lang==='es')walk(ph);
+  if(lang==='es')walk(ph);lazyV(ph);
   projov.scrollTop=0;
 }
 function close(){[reelov,projov].forEach(o=>o.classList.remove('open'));rf.innerHTML='';const v=$('video',projov);if(v)v.pause();document.body.classList.remove('lock');if(lastFocus)lastFocus.focus({preventScroll:true})}
 const ART=JSON.parse(document.getElementById('adata').textContent),artBy={};ART.forEach(a=>artBy[a.slug]=a);
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(v.src)v.pause()}),{root:projov,rootMargin:'300px 0px'});
+function lazyV(el){el.querySelectorAll('video[data-src]').forEach(v=>vio.observe(v))}
 function renderArt(a){
   const L=ART.filter(x=>x.sec===a.sec),i=L.indexOf(a),nx=L[(i+1)%L.length],m=`media/art/${a.slug}/`;
-  ph.innerHTML=`<div class="kick">${a.sec==='il'?'Illustration':'Sketchbook'} · ${String(i+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</div><h2>${esc(a.title)}</h2>${a.desc?`<p class="ctx sum">${esc(a.desc)}</p>`:''}<div class="agal">${a.files.map((f,k)=>f.endsWith('.mp4')?`<video src="${m}${f}" autoplay muted loop playsinline aria-label="${esc(a.title)}"></video>`:`<img src="${m}${f}" alt="${esc(a.title)}${a.files.length>1?', '+(k+1):''}" loading="${k?'lazy':'eager'}">`).join('')}</div><a class="next" href="#i/${nx.slug}"><span>${a.sec==='il'?'Next illustration':'Next sketchbook'}</span><b>${esc(nx.title)} →</b></a>`;
-  if(lang==='es')walk(ph);
+  ph.innerHTML=`<div class="kick">${a.sec==='il'?'Illustration':'Sketchbook'} · ${String(i+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</div><h2>${esc(a.title)}</h2>${a.desc?`<p class="ctx sum">${esc(a.desc)}</p>`:''}<div class="agal">${a.files.map((f,k)=>f.endsWith('.mp4')?`<video data-src="${m}${f}" preload="none" muted loop playsinline aria-label="${esc(a.title)}"></video>`:`<img src="${m}${f}" alt="${esc(a.title)}${a.files.length>1?', '+(k+1):''}" loading="${k?'lazy':'eager'}">`).join('')}</div><a class="next" href="#i/${nx.slug}"><span>${a.sec==='il'?'Next illustration':'Next sketchbook'}</span><b>${esc(nx.title)} →</b></a>`;
+  if(lang==='es')walk(ph);lazyV(ph);
   projov.scrollTop=0;
 }
 function route(){

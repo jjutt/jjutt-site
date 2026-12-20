@@ -316,7 +316,7 @@ for a in ART:
     if a['sec']=='sk' and a['slug'] not in SERIES_SKIP: a['title']=a['title']+' Series'
 def _tile(a):
     if a.get('nsfw'): im=f'<div class="im ns" style="aspect-ratio:{a["w"]}/{a["h"]}"><span>+18</span></div>'
-    else: im=f'<div class="im"><img src="media/art/{a["slug"]}/{a["cover"]}" alt="{_html.escape(a["title"])}" width="{a["w"]}" height="{a["h"]}" loading="lazy"><i class="vg"></i><i class="nz"></i></div>'
+    else: im=f'<div class="im"><img src="media/art/{a["slug"]}/{a["cover"]}" alt="{_html.escape(a["title"])}" width="{a["w"]}" height="{a["h"]}" loading="lazy" decoding="async"></div>'
     return f'<a href="#i/{a["slug"]}"{" data-ns" if a.get("nsfw") else ""}>{im}<b>{_html.escape(a["title"])}</b></a>'
 ILLUS=''.join(_tile(a) for a in ART if a['sec']=='il'); SKETCH=''.join(_tile(a) for a in ART if a['sec']=='sk')
 doc=open("/home/claude/site/v4_template.html").read().replace("%%TILES%%",tiles).replace("%%ILLUS%%",ILLUS).replace("%%SKETCH%%",SKETCH).replace("%%ART%%",json.dumps(ART,ensure_ascii=False).replace("</","<\\/")).replace("%%ROWS%%",rows).replace("%%N%%",str(n)).replace("%%QUOTES%%",quotes).replace("%%I18N%%",__import__("json").dumps({"map":__import__("json").load(open("/home/claude/site/i18n/es_map.json")),"bio":__import__("es_static",fromlist=["x"]).BIO_ES},ensure_ascii=False).replace("</","<\\/")).replace("%%DATA%%",json.dumps(data,ensure_ascii=False).replace("</","<\\/"))
