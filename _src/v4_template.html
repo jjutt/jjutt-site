@@ -341,11 +341,11 @@ html.vt .ov{transition:none!important}
 .q blockquote .w{display:inline-block;white-space:nowrap}.q blockquote .w i{display:inline-block;font-style:normal}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
-/* film grain: animates only while scrolling, clears on hover */
+/* film grain: animates only while scrolling */
 .nz{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(media/noise.png) 0 0/128px 128px;mix-blend-mode:soft-light;opacity:.45;transition:opacity .35s var(--e-out)}
 @media(min-resolution:2dppx){.nz{background-size:64px 64px}}@media(min-resolution:3dppx){.nz{background-size:43px 43px}}
-.nz.hz{z-index:-1;opacity:.55}
-@media(hover:hover){.tile:hover .nz,.agrid a:hover .nz{opacity:0}}
+.nz.hz{z-index:-1;opacity:.3}
+
 </style>
 <script id="pdata" type="application/json">%%DATA%%</script>
 <script id="adata" type="application/json">%%ART%%</script>
