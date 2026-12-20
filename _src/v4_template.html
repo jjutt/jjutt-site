@@ -255,6 +255,30 @@ body.lock{overflow:hidden}
 <div class="ov" id="reelov" role="dialog" aria-modal="true" aria-label="Demo reel 2024"><button class="x" data-close>Close ✕</button>
 <div><div class="rf" id="rf"></div><p class="rlink">2024 demo reel · <a href="https://youtu.be/B3EpBK-uqWo" target="_blank" rel="noopener">Open on YouTube ↗</a></p></div></div>
 <div class="ov" id="projov" role="dialog" aria-modal="true" aria-label="Project"><button class="lang lang-ov" type="button" aria-label="Ver en español"><span data-l="en">ENG</span><i>/</i><span data-l="es">ESP</span></button><button class="x" data-close>All work ✕</button><article class="ph" id="ph"></article></div>
+<style id="fx">
+:root{--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.65,0,.35,1);--e-scroll:cubic-bezier(.33,.55,.35,1)}
+/* 5) tilt + light */
+@media (hover:hover) and (min-width:760px){
+.tile .media{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:clip-path .5s var(--e-out),border-radius .5s,transform .7s var(--e-out)}
+.tile .media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(520px circle at var(--px,50%) var(--py,50%),rgba(255,236,214,.13),transparent 45%);opacity:0;transition:opacity .5s var(--e-out)}
+.tile:hover .media::after{opacity:1}}
+/* 2) reveal wipes in at the angle of the accent mark, driven by scroll */
+.tile{--sl:86%}.tile.sz-wide{--sl:30%}.tile.sz-large{--sl:43%}.tile.sz-medium{--sl:52%}.grid.filtered .tile{--sl:86%}
+@keyframes jjwipe{from{clip-path:polygon(0 0,0 0,calc(0% - var(--sl)) 100%,calc(0% - var(--sl)) 100%)}to{clip-path:polygon(0 0,calc(100% + var(--sl)) 0,100% 100%,calc(0% - var(--sl)) 100%)}}
+@keyframes jjzoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes jjrise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.sda .tile.rv .media{clip-path:inset(0 0 0 0 round 4px);animation:jjwipe var(--e-scroll) backwards;animation-timeline:view();animation-range:entry 15% cover 48%}
+html.sda .tile.rv .media img{transform:scale(1);animation:jjzoom var(--e-scroll) backwards;animation-timeline:view();animation-range:entry 10% cover 60%}
+html.sda .tile.rv .meta,html.sda .award.rv{animation:jjrise var(--e-scroll) backwards;animation-timeline:view();animation-range:entry 20% cover 40%}
+html.sda .tile.rv:hover .media{clip-path:inset(10px 10px 10px 10px round 14px)}
+@media(max-width:759px){html.sda .tile.rv .media,html.sda .tile.rv:hover .media{clip-path:none}}
+/* 1) view transitions */
+html.vt .ov{transition:none!important}
+::view-transition-group(jj){animation-duration:.72s;animation-timing-function:var(--e-out)}
+::view-transition-old(jj),::view-transition-new(jj){height:100%;object-fit:cover;overflow:clip;animation-duration:.72s;animation-timing-function:var(--e-out)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:var(--e-io)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
 <script id="pdata" type="application/json">%%DATA%%</script>
 <script id="adata" type="application/json">%%ART%%</script>
 
@@ -277,16 +301,18 @@ const letters=$$('span',nameEl);
 const F={'Unbounded':{w:[200,900]}};
 const fam='Unbounded';
 
-// reactive letters
-function shape(x,y){
-  const c=F[fam];
-  letters.forEach(l=>{
-    const r=l.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-    const t=Math.max(0,1-Math.hypot(x-cx,y-cy)/420);
-    if(c.w){const w=c.w[0]+(c.w[1]-c.w[0])*(.35+.65*t);const d=c.d?c.d[0]+(c.d[1]-c.d[0])*(.25+.75*t):null;l.style.fontVariationSettings=`'wght' ${w.toFixed(0)}`+(d?`, 'wdth' ${d.toFixed(0)}`:'');l.style.transform=''}
-    else{l.style.fontVariationSettings='';l.style.transform=`translateY(${(-t*14).toFixed(1)}px) skewX(${(-t*10).toFixed(1)}deg)`;l.style.fontStyle=t>.5?'italic':'normal'}
-  });
-}
+// reactive letters: eased weight that follows the cursor, thins as the hero scrolls away
+const wt=letters.map(()=>900),wc=letters.map(()=>900);let px=-9999,py=-9999,nameRun=false,heroVis=true;
+function shape(x,y){px=x;py=y;kick()}
+function nameTargets(){const c=F[fam],s=Math.min(1,Math.max(0,scrollY/(innerHeight*.8)));
+  const C=letters.map(l=>{const r=l.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});
+  C.forEach((p,i)=>{let t=Math.max(0,1-Math.hypot(px-p[0],py-p[1])/420);t=t*t*(3-2*t);let w=c.w[0]+(c.w[1]-c.w[0])*(.35+.65*t);wt[i]=w-(w-c.w[0])*s*.8})}
+function nameTick(){nameTargets();let moving=false;
+  letters.forEach((l,i)=>{const dv=wt[i]-wc[i];if(!R&&Math.abs(dv)>.6){wc[i]+=dv*.12;moving=true}else wc[i]=wt[i];l.style.fontVariationSettings=`'wght' ${wc[i].toFixed(0)}`});
+  if(moving&&heroVis)requestAnimationFrame(nameTick);else nameRun=false}
+function kick(){if(!nameRun&&heroVis){nameRun=true;requestAnimationFrame(nameTick)}}
+addEventListener('scroll',kick,{passive:true});
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;if(heroVis)kick()}).observe(nameEl);
 function fit(){const c=F[fam];letters.forEach(l=>{l.style.transform='';l.style.fontVariationSettings=c.w?`'wght' ${c.w[1]}`+(c.d?`, 'wdth' ${c.d[1]}`:''):''});nameEl.style.fontSize='100px';const w=nameEl.getBoundingClientRect().width,avail=nameEl.parentElement.clientWidth-(innerWidth<700?40:56);nameEl.style.fontSize=Math.min(320,Math.floor(100*avail/w))+'px';shape(-9999,-9999)}
 addEventListener('resize',fit);
 fit();if(document.fonts)document.fonts.ready.then(fit);
@@ -300,16 +326,18 @@ document.addEventListener('mouseout',e=>{const a=e.target.closest('a,button,[rol
 function loopCur(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loopCur)}
 if(!touch)loopCur();
 // touch: gentle auto wave
-if(touch&&!R){let t0=0;const wave=ts=>{const r=nameEl.getBoundingClientRect();shape(r.left+(Math.sin(ts/1400)*.5+.5)*r.width,r.top+r.height/2);requestAnimationFrame(wave)};requestAnimationFrame(wave)}
+if(touch&&!R){const wave=ts=>{if(heroVis){const r=nameEl.getBoundingClientRect();shape(r.left+(Math.sin(ts/1400)*.5+.5)*r.width,r.top+r.height/2)}requestAnimationFrame(wave)};requestAnimationFrame(wave)}
 
 // marquee reacting to scroll velocity
 const names=['Wangechi Mutu','José Parlá','Burna Boy','The Roots','Spotify','MoMA','Kennedy Center','For Freedoms','Derrick Adams','BET','MTV','HBO','Peacock','Vox Media','Netflix','Amazon Studios','Brooklyn Museum','Lincoln Center Theater','US Census','Rolls Royce','Capital One','Common Sense Media','Snøhetta','Planned Parenthood'];
 const track=$('#track');const one=names.map(n=>`<span>${n}<i>✺</i></span>`).join('');track.innerHTML=one+one;
 let mpos=0,vel=0,lastY=scrollY,mh=false;const mq=$('#marq');mq.addEventListener('mouseenter',()=>mh=true);mq.addEventListener('mouseleave',()=>mh=false);
-function marq(){const dy=scrollY-lastY;lastY=scrollY;vel+=(dy*.25-vel)*.1;mpos-=(R||mh?0:.6+Math.abs(vel));const half=track.scrollWidth/2;if(-mpos>half)mpos+=half;track.style.transform=`translateX(${mpos}px)`;requestAnimationFrame(marq)}
-marq();
+let sk=0,mqVis=true,mqRun=false;
+function marq(){const dy=scrollY-lastY;lastY=scrollY;vel+=(dy*.25-vel)*.1;mpos-=(R||mh?0:.6+Math.abs(vel));const half=track.scrollWidth/2;if(-mpos>half)mpos+=half;const tsk=R?0:Math.max(-14,Math.min(14,-vel*.9));sk+=(tsk-sk)*.08;track.style.transform=`translateX(${mpos}px) skewX(${sk.toFixed(2)}deg)`;if(mqVis)requestAnimationFrame(marq);else mqRun=false}
+new IntersectionObserver(es=>{mqVis=es[0].isIntersecting;if(mqVis&&!mqRun){mqRun=true;lastY=scrollY;requestAnimationFrame(marq)}}).observe(mq);
 
 // reveal on scroll
+const SDA=!R&&CSS.supports('animation-timeline: view()');if(SDA)document.documentElement.classList.add('sda');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv,.q').forEach(el=>io.observe(el));
 
@@ -367,6 +395,40 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p/"],a
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>{if(history.length>1&&backY!==null){history.replaceState(null,'',location.pathname+location.search)}route()}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(reelov.classList.contains('open')||projov.classList.contains('open'))){history.replaceState(null,'',location.pathname+location.search);route()}});
 addEventListener('hashchange',route);route();
+
+// 1) tile morphs into the case study (View Transitions), crossfade elsewhere
+const VT=!!document.startViewTransition&&!R,HT=document.documentElement;
+const inView=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0?el:null};
+const tgt=()=>$('#ph .phero')||$('#ph .agal img')||$('#ph .agal video');
+const ready=el=>{const m=el&&(el.tagName==='IMG'?el:$('img',el));return m&&m.decode?Promise.race([m.decode().catch(()=>{}),new Promise(r=>setTimeout(r,320))]):Promise.resolve()};
+function vtRun(update,from,toFn){
+  if(!VT){update();return}
+  HT.classList.add('vt');if(from)from.style.viewTransitionName='jj';
+  const tr2=document.startViewTransition(async()=>{if(from)from.style.viewTransitionName='';update();const to=toFn&&inView(toFn());if(to){await ready(to);to.style.viewTransitionName='jj'}});
+  tr2.finished.finally(()=>{HT.classList.remove('vt');$$('.media,.im,.award,.phero,#ph img,#ph video').forEach(e=>e.style.viewTransitionName='')});
+}
+document.addEventListener('click',e=>{
+  if(!VT||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+  const a=e.target.closest('a.tile[href^="#p/"],a.award[href^="#p/"],.agrid a[href^="#i/"],#ph a.next');if(!a)return;
+  e.preventDefault();lastFocus=a.closest('#ph')?lastFocus:a;
+  const from=a.closest('#ph')?null:inView($('.media',a)||$('.im',a)||a);if(from)from.style.removeProperty('--rx'),from.style.removeProperty('--ry');
+  vtRun(()=>{history.pushState(null,'',a.getAttribute('href'));route()},from,a.closest('#ph')?null:tgt);
+},true);
+function closeAll(){
+  const h=location.hash.slice(1),slug=h.slice(2),done=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
+  if(!VT||!projov.classList.contains('open')){done();return}
+  const back=()=>h.startsWith('p/')?$(`.tile[data-slug="${CSS.escape(slug)}"] .media`):h.startsWith('i/')?$(`.agrid a[href="#i/${CSS.escape(slug)}"] .im`):null;
+  vtRun(done,inView(tgt()),back);
+}
+$$('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();closeAll()},true));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&projov.classList.contains('open')){e.stopImmediatePropagation();closeAll()}},true);
+
+// 5) gentle 3D tilt + light on work tiles (mouse only)
+if(!touch&&!R)tiles.forEach(t=>{const m=$('.media',t);if(!m)return;let raf=0,ev=null;
+  t.addEventListener('pointermove',e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=m.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+    m.style.setProperty('--ry',((x-.5)*5).toFixed(2)+'deg');m.style.setProperty('--rx',((.5-y)*4).toFixed(2)+'deg');m.style.setProperty('--px',(x*100).toFixed(1)+'%');m.style.setProperty('--py',(y*100).toFixed(1)+'%')})});
+  t.addEventListener('pointerleave',()=>{m.style.setProperty('--rx','0deg');m.style.setProperty('--ry','0deg')});
+});
 
 // filters
 const grid=$('#grid');
