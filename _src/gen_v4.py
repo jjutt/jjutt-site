@@ -231,6 +231,7 @@ _byslug={(p[0] if p[0]!='AWARD' else 'AWARD:'+p[1]):p for p in P}
 def _sz(p,size): return p[:5]+(size,)+p[6:]
 _YR={'2024 · 2026':'2024-26','2016 · 2026':'2016-26','2025 · 2026':'2025-26'}
 def _fixyr(p): return p[:4]+(_YR.get(p[4],p[4]),)+p[5:]
+BLUR=__import__("json").load(open("/home/claude/site/blur_uris.json"))
 _ORDER=[('mumbi','wide'),('african-giant','small'),('AWARD:Grammy-nominated album','small'),('in-your-dreams-kid','small'),
  ('my-cave-call','wide'),('canopi','large'),('netflix','small'),('seed-people','wide'),
  ('missy','small'),('atiim','small'),('betatron','small'),('destiny-manifest','medium'),('pivot','medium'),
@@ -280,9 +281,9 @@ for p in P:
     dl=f' data-loop="media/{slug}/loop.mp4"' if loop else ""
     labh=f'<span class="lab">{E(lab)}</span>' if lab else ""
     if slug=="netflix":
-        tiles+=f'<div class="tile priv sz-{size} rv" data-cat="{cats}" tabindex="0" aria-label="Netflix, private internal work"><div class="media" style="--bi:url(media/{slug}/blur.jpg)"><img src="media/{slug}/cover.jpg" alt="" loading="lazy"><span class="privtag">Private · internal</span><i class="vg"></i><i class="nz"></i></div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)} · {year}</span></div></div>\n'
+        tiles+=f'<div class="tile priv sz-{size} rv" data-cat="{cats}" tabindex="0" aria-label="Netflix, private internal work"><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="" loading="lazy"><span class="privtag">Private · internal</span><i class="vg"></i><i class="nz"></i></div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)} · {year}</span></div></div>\n'
         continue
-    tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media" style="--bi:url(media/{slug}/blur.jpg)"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="cas" style="--ci:url(media/{slug}/cover.jpg)"><i class="ca c"></i><i class="ca r"></i></i><i class="vg"></i><i class="nz"></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
+    tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="cas" style="--ci:url(media/{slug}/cover.jpg)"><i class="ca c"></i><i class="ca r"></i></i><i class="vg"></i><i class="nz"></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
     d=dict(slug=slug,title=title,role=html.unescape(role),client=client,year=year,ctx=ctx,loop=loop,still=st,label=lab);d.update(X.get(slug,{}));data.append(d)
 rows="".join(f'<li{(" data-img=\"media/thumbs/"+t+".jpg\"") if t else ""}{(" data-page=\""+AP_BY_TITLE[ti]+"\" role=\"button\" tabindex=\"0\"") if ti in AP_BY_TITLE else ""}><span class="yr">{y}</span><span class="ttl disp">{E(ti)}</span><span class="role">{E(r)}{" <em class=\"pg\">View ↗</em>" if ti in AP_BY_TITLE else ""}</span></li>\n' for y,ti,r,t in A)
 for slug,ap in AP.items():
