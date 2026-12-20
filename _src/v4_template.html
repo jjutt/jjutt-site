@@ -341,8 +341,8 @@ html.vt .ov{transition:none!important}
 .q blockquote .w{display:inline-block;white-space:nowrap}.q blockquote .w i{display:inline-block;font-style:normal}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
-/* hover vignette: soft, edges 50% darker */
-.vg{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.5) 100%);opacity:0;transition:opacity .6s var(--e-out)}
+/* hover vignette: soft, edges 30% darker */
+.vg{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.11) 62%,rgba(0,0,0,.3) 100%);opacity:0;transition:opacity .6s var(--e-out)}
 @media(hover:hover){.tile:hover .vg,.tile:focus-visible .vg,.agrid a:hover .vg{opacity:1}}
 /* film grain: animates only while scrolling */
 .nz{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(media/noise.png) 0 0/128px 128px;mix-blend-mode:soft-light;opacity:.45;transition:opacity .35s var(--e-out)}
