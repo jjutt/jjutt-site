@@ -36,6 +36,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .cur{position:fixed;left:0;top:0;z-index:100;width:30px;height:19px;margin:-9.5px 0 0 -15px;pointer-events:none;mix-blend-mode:difference;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s;font:500 11px 'Inter';color:#000;letter-spacing:.04em;white-space:nowrap}
 .cur::before{content:"";position:absolute;inset:2px;background:var(--ink);clip-path:polygon(36.4% 0,100% 0,60.5% 100%,0 100%)}.cur span{position:relative}
 .cur.big{width:132px;height:76px;margin:-38px 0 0 -66px}.cur.link{width:56px;height:33px;margin:-16.5px 0 0 -28px}
+.cur.mailc{width:158px;height:40px;margin:-92px 0 0 -79px;font-size:14px;font-weight:600;letter-spacing:0;mix-blend-mode:normal;color:var(--bg)}.cur.mailc::before{clip-path:polygon(13% 0,100% 0,87% 100%,0 100%)}
 .cur span{opacity:0;transition:opacity .2s}.cur.big span{opacity:1}
 @media (hover:none){.cur{display:none}}
 header{position:fixed;inset:0 0 auto;z-index:60;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;mix-blend-mode:difference;color:#fff}
@@ -211,7 +212,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:24px 28px 40p
 <a class="mail" id="mail" href="mailto:jjutt87@gmail.com">jjutt87@gmail.com</a>
 <!-- icons: Font Awesome Free, CC BY 4.0 --><div class="soc"><a class="cvi" href="media/Joaquin-Jutt-CV-2027.pdf" target="_blank" rel="noopener" data-cv title="CV 2027 (PDF)" aria-label="CV 2027 (PDF)"><svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM175 441c9.4 9.4 24.6 9.4 33.9 0l64-64c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-23 23 0-86.1c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 86.1-23-23c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64z"/></svg><span aria-hidden="true">CV</span></a><a href="https://instagram.com/j.jutt" title="Instagram" aria-label="Instagram @j.jutt"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a><a href="https://linkedin.com/in/jjutt" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></a><a href="https://vimeo.com/jjutt" title="Vimeo" aria-label="Vimeo"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M447.8 153.6c-2 43.6-32.4 103.3-91.4 179.1-60.9 79.2-112.4 118.8-154.6 118.8-26.1 0-48.2-24.1-66.3-72.3-35.2-129.2-50.2-204.9-79.3-204.9-3.4 0-15.1 7.1-35.2 21.1L0 168.2c51.6-45.3 100.9-95.7 131.8-98.5 34.9-3.4 56.3 20.5 64.4 71.5 28.7 181.5 41.4 208.9 93.6 126.7 18.7-29.6 28.8-52.1 30.2-67.6 4.8-45.9-35.8-42.8-63.3-31 22-72.1 64.1-107.1 126.2-105.1 45.8 1.2 67.5 31.1 64.9 89.4z"/></svg></a></div>
 </section>
-<footer><span>© <span id="yr">2026</span> Joaquín Esteban Jutt</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>© <span id="yr">2027</span> Joaquín Esteban Jutt</span><a href="#top">Back to top ↑</a></footer>
 
 <style>
 .ov{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
@@ -510,7 +511,7 @@ $$('.chips button').forEach(b=>b.addEventListener('click',()=>{
 
 // art grid cursor
 $$('.agrid a').forEach(a=>{a.addEventListener('mouseenter',()=>{cur.classList.add('big');curT.textContent=a.hasAttribute('data-ns')?'+18':tr('View')});a.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
-document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('yr').textContent=Math.max(2027,new Date().getFullYear());
 // archive tabs
 $$('.at').forEach(b=>b.addEventListener('click',()=>{$$('.at').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);$('#pn-'+x.dataset.t).hidden=!on})}));
 $('.atabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const T=$$('.at'),i=T.indexOf(document.activeElement);if(i<0)return;const n=T[(i+(e.key==='ArrowRight'?1:T.length-1))%T.length];n.focus();n.click()});
@@ -536,11 +537,12 @@ if(!touch&&!R){const txt=mail.textContent,sec=$('#contact');mail.setAttribute('a
   const els=$$('i',mail),P=els.map(()=>({x:0,y:0,cx:0,cy:0}));let qx=-1e4,qy=-1e4,run=false;
   const measure=()=>els.forEach((e,i)=>{const r=e.getBoundingClientRect(),p=P[i];p.x=r.left+scrollX+r.width/2-p.cx;p.y=r.top+scrollY+r.height/2-p.cy});
   function tick(){let moving=false;els.forEach((e,i)=>{const p=P[i],dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);let tx=0,ty=0;
-      if(d<300&&d>.01){let f=1-d/300;f=f*f*(3-2*f);const m=Math.min(f*18,d*.45);tx=-dx/d*m;ty=-dy/d*m}
+      if(d<300&&d>.01){let f=1-d/300;f=f*f*(3-2*f);const m=Math.min(f*54,d*.6);tx=-dx/d*m;ty=-dy/d*m}
       const nx=p.cx+(tx-p.cx)*.14,ny=p.cy+(ty-p.cy)*.14;if(Math.abs(nx-p.cx)>.02||Math.abs(ny-p.cy)>.02){p.cx=nx;p.cy=ny;moving=true;e.style.transform=`translate(${nx.toFixed(2)}px,${ny.toFixed(2)}px)`}});
     if(moving)requestAnimationFrame(tick);else run=false}
   const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
-  sec.addEventListener('pointerenter',measure);addEventListener('resize',measure);
+  sec.addEventListener('pointerenter',measure);
+  mail.addEventListener('mouseenter',()=>{cur.classList.remove('link');cur.classList.add('big','mailc');curT.textContent=tr('Email Joaquín')});mail.addEventListener('mouseleave',()=>cur.classList.remove('big','mailc'));addEventListener('resize',measure);
   sec.addEventListener('pointermove',e=>{qx=e.pageX;qy=e.pageY;go()},{passive:true});
   sec.addEventListener('pointerleave',()=>{qx=qy=-1e4;go()})}
 
