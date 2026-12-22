@@ -44,7 +44,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="sun" viewBox="-50 -50 100 100"><path id="sp" d="M0,-49 C5.5,-34 5,-18 0,-8 C-5,-18 -5.5,-34 0,-49Z"/><use href="#sp" transform="rotate(22.5)"/><use href="#sp" transform="rotate(45.0)"/><use href="#sp" transform="rotate(67.5)"/><use href="#sp" transform="rotate(90.0)"/><use href="#sp" transform="rotate(112.5)"/><use href="#sp" transform="rotate(135.0)"/><use href="#sp" transform="rotate(157.5)"/><use href="#sp" transform="rotate(180.0)"/><use href="#sp" transform="rotate(202.5)"/><use href="#sp" transform="rotate(225.0)"/><use href="#sp" transform="rotate(247.5)"/><use href="#sp" transform="rotate(270.0)"/><use href="#sp" transform="rotate(292.5)"/><use href="#sp" transform="rotate(315.0)"/><use href="#sp" transform="rotate(337.5)"/></symbol></defs></svg>
 <div class="cur" aria-hidden="true"><span></span></div>
-<header><a class="logo" href="#top" aria-label="Joaquín Jutt, back to top"><svg class="sun" aria-hidden="true" focusable="false"><use href="#sun"/></svg><span class="lt"><span>Joaquín</span> <span>Jutt</span></span></a><nav><span class="nr"><a href="#reel" class="reelbtn">Reel</a><a href="#work">Work</a><a href="#archive">Archive</a></span><span class="nr"><a href="#about">About</a><a href="#contact">Contact</a><a href="media/Joaquin-Jutt-CV-2027.pdf" target="_blank" rel="noopener" class="cvbtn" data-cv>CV</a><button class="lang" type="button" aria-label="Ver en español"><span data-l="en">ENG</span><i>/</i><span data-l="es">ESP</span></button></span></nav></header><svg class="sun sunfix" aria-hidden="true" focusable="false"><use href="#sun"/></svg>
+<div class="hbar" id="hbar" aria-hidden="true"></div><header><a class="logo" href="#top" aria-label="Joaquín Jutt, back to top"><svg class="sun" aria-hidden="true" focusable="false"><use href="#sun"/></svg><span class="lt"><span>Joaquín</span> <span>Jutt</span></span></a><nav><span class="nr"><a href="#reel" class="reelbtn">Reel</a><a href="#work">Work</a><a href="#archive">Archive</a></span><span class="nr"><a href="#about">About</a><a href="#contact">Contact</a><a href="media/Joaquin-Jutt-CV-2027.pdf" target="_blank" rel="noopener" class="cvbtn" data-cv>CV</a><button class="lang" type="button" aria-label="Ver en español"><span data-l="en">ENG</span><i>/</i><span data-l="es">ESP</span></button></span></nav></header><svg class="sun sunfix" aria-hidden="true" focusable="false"><use href="#sun"/></svg>
 
 <style>
 .hero{position:relative;min-height:max(70svh,440px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 40px;overflow:hidden;isolation:isolate}
@@ -123,6 +123,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 <section class="work" id="work">
 <div class="whead"><h2 class="disp">Selected<br>work</h2>
 <div class="chips" role="group" aria-label="Filter work"><button data-c="all" aria-pressed="true">All</button><button data-c="anim">Animation</button><button data-c="motion">Motion</button><button data-c="design">Design</button><button data-c="edit">Editing</button><button data-c="art">Art</button></div></div>
+<div class="recs" aria-label="Recognition"><a href="#p/african-giant"><b>Grammy nomination</b><span>African Giant · Burna Boy</span></a><a href="#p/flight-risk"><b>Emmy nomination</b><span>Flight/Risk · Amazon Studios</span></a><a href="#p/end-of-eating-everything"><b>Sundance selection</b><span>The End of Eating Everything · Wangechi Mutu</span></a></div>
 <div class="grid" id="grid">
 %%TILES%%
 </div>
@@ -154,7 +155,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 <section class="arch" id="archive"><h2 class="vh">Archive</h2><div class="atabs" role="tablist" aria-label="Archive sections"><button class="at on" role="tab" aria-selected="true" aria-controls="pn-arch" data-t="arch">Archive</button><button class="at" role="tab" aria-selected="false" aria-controls="pn-illus" data-t="illus">Illustration</button><button class="at" role="tab" aria-selected="false" aria-controls="pn-sketch" data-t="sketch">Sketchbook</button></div>
 <div class="apn" id="pn-arch" role="tabpanel"><ul id="arch">
 %%ROWS%%
-</ul></div>
+</ul><button class="morebtn" id="morebtn" aria-controls="arch" aria-expanded="false"><span>Show more credits</span> +%%NMORE%%</button></div>
 <div class="apn" id="pn-illus" role="tabpanel" hidden><p class="anote">Personal work, portraits and commissions, 2010 to now.</p><div class="agrid">%%ILLUS%%</div></div>
 <div class="apn" id="pn-sketch" role="tabpanel" hidden><p class="anote">Moleskines, subway sketches and figure drawing.</p><div class="agrid">%%SKETCH%%</div></div></section>
 <div class="peek" id="peek" aria-hidden="true"></div>
@@ -187,7 +188,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 <div class="k">About</div>
 <h2 id="bioh">Joaquín Jutt is a Chilean-American <em>creative director working in animation &amp; motion</em>, from San Francisco, to New York City, to Santiago, Chile.</h2>
 <p>For 15+ years he has helped <strong>artists, institutions and brands</strong> turn complex ideas into clear, expressive visual systems, across motion graphics, animation, video editing, design and 3D.</p>
-<p>His work on films by <strong>Wangechi Mutu, José Parlá and Derrick Adams</strong> has shown at the Venice Biennale, Sundance Film Festival, Brooklyn Museum, Nasher Museum, MoMA and the Legion of Honor. He designed the album art for Burna Boy's <strong>Grammy-nominated</strong> <em>African Giant</em>, contributed motion graphics to the <strong>Emmy-nominated</strong> documentary <em>Flight/Risk</em>, and made broadcast graphics for the MTV VMAs Missy Elliott tribute. Bilingual in English &amp; Spanish.</p>
+<p>His work on films by <strong>Wangechi Mutu, José Parlá and Derrick Adams</strong> has shown at the Venice Biennale, Sundance Film Festival, Brooklyn Museum, Nasher Museum and the Legion of Honor. With For Freedoms, he ran a live digital quilt for a one-night event at MoMA. He designed the album art for Burna Boy's <strong>Grammy-nominated</strong> <em>African Giant</em>, contributed motion graphics to the <strong>Emmy-nominated</strong> documentary <em>Flight/Risk</em>, and made broadcast graphics for the MTV VMAs Missy Elliott tribute. Some client work came through studios, including Parlá Studios, Worthi and Charged Studios. Bilingual in English &amp; Spanish.</p>
 </section>
 
 <style>
@@ -331,6 +332,24 @@ html.vt .ov{transition:none!important}
 @media(min-resolution:2dppx){.nz{background-size:64px 64px}}@media(min-resolution:3dppx){.nz{background-size:43px 43px}}
 .nz.hz{z-index:-1;opacity:.3}
 
+
+/* solid bar behind the menu once the page scrolls, so nothing prints through it */
+.hbar{position:fixed;inset:0 0 auto;height:var(--hh,56px);z-index:59;background:var(--bg);border-bottom:1px solid var(--rule);opacity:0;transition:opacity .2s;pointer-events:none}.hbar.on{opacity:1}
+/* recognition: one row, each honor named with its own project */
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 26px}
+.recs a{border-top:1px solid var(--rule);padding:12px 0 2px;color:var(--ink);display:grid;gap:3px}.recs b{font:600 17px/1.2 var(--disp);color:var(--sun)}.recs span{font-size:13px;color:var(--soft)}
+.recs a:hover span{color:var(--ink)}
+.arch li.more{display:none}.arch ul.all li.more{display:flex}
+.morebtn{all:unset;cursor:pointer;margin-top:22px;padding:12px 20px;border:1px solid var(--rule);border-radius:999px;font-size:15px}.morebtn:hover{border-color:var(--ink)}.morebtn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+@media(max-width:759px){
+.recs{grid-template-columns:1fr;gap:0;margin:0 var(--gut) 22px}.recs a{grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:9px 0}.recs b{font-size:14px;white-space:nowrap}.recs span{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* phone: lead and closing pieces full width, everything else square, two across */
+.grid{gap:24px 12px;padding:0 var(--gut)}
+.grid .tile,.grid.filtered .tile{grid-column:span 6}.grid .tile .media,.grid.filtered .tile .media{aspect-ratio:1;border-radius:4px}
+.grid:not(.filtered) .tile.lead{grid-column:1/-1}.grid:not(.filtered) .tile.lead .media{aspect-ratio:16/10}
+.grid .meta{padding:0;gap:2px 7px;margin-top:9px}.grid .ttl{font-size:15px}.grid .num{font-size:11px}.grid .meta .role{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid .lead .ttl{font-size:20px}.grid .tile:not(.lead) .lab{top:6px;bottom:auto;left:6px;font-size:10px}.arch .yr{width:72px}
+.grid .tile:not(.lead) .media::after{right:6px;bottom:6px;padding:5px 8px;font-size:11px}}
 </style>
 <script id="pdata" type="application/json">%%DATA%%</script>
 <script id="adata" type="application/json">%%ART%%</script>
@@ -532,6 +551,11 @@ setLang(saved==='es'?'es':'en',false);
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const vis=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));document.querySelectorAll('.nz').forEach(n=>io.observe(n));
 let last=0,q=0;const step=t=>{q=0;if(t-last<41)return void(q=requestAnimationFrame(step));last=t;vis.forEach(n=>{n.style.backgroundPosition=`${(Math.random()*128)|0}px ${(Math.random()*128)|0}px`})};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(step)},{passive:true})})();
+
+/* menu bar + archive "more" */
+(()=>{const $=s=>document.querySelector(s),h=$('#hbar'),hd=$('header');const size=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);
+const on=()=>h.classList.toggle('on',scrollY>12);addEventListener('scroll',on,{passive:true});on();
+const mb=$('#morebtn');mb.addEventListener('click',()=>{$('#arch').classList.add('all');mb.setAttribute('aria-expanded','true');const f=$('#arch li.more');mb.hidden=true;mb.style.display='none';if(f){f.tabIndex=-1;f.focus({preventScroll:true})}})})();
 </script>
 </body>
 </html>

@@ -31,7 +31,7 @@ P=[
 ('end-of-eating-everything', 'The End of Eating Everything', 'VFX artist', 'Wangechi Mutu · Sundance 2014', '2013', 'large', 'anim', 'An 8-minute short film by Wangechi Mutu, made with one other animator and compositor. Selected for Sundance Film Festival 2014, exhibited at the Nasher Museum of Art at Duke University and the Brooklyn Museum.'),
 ('AWARD', 'Sundance selection', 'The End of Eating Everything · 2014', '', '', 'small', ''),
 ]
-A=[('2024', 'Digital quilt', 'Graphic design · For Freedoms x Skoll World Forum', 'ff-skoll-quilt'), ('2023', 'Didier masterclass', 'Motion graphics', 'didier'), ('2023', 'Snarky Elephant Productions', 'Logo animation', 'snarky-elephant'), ('2022', 'Copwatch Media', 'Motion graphics · community journalism', 'copwatch'), ('2022', 'ALL IN Festival', 'Map + social graphics · Indianapolis', ''), ('2021', 'Flight/Risk', 'VFX + graphics · Amazon Studios', 'flight-risk'), ('2021', 'CUNY School of Medicine', 'Design + animation', 'cuny'), ('2020', 'US Census 2020 PSA', 'Design + animation · PCAM', ''), ('2020', 'Frozen', 'Motion graphics / Edit · I Self Devine x José Parlá', 'frozen'), ('2020', 'Flyscapes', 'Album art · J. Phoenix', 'flyscapes'), ('2020', 'NO ICE', '3D / AR · STOP 1', 'no-ice'), ('2020', 'Velvet', '3D loop + FX · Louis York', 'velvet'), ('2020', 'VMAs x Post-it', 'Motion graphics + edit · MTV', ''), ('2019', 'BET Hip Hop Awards', 'Red carpet graphics · BET', ''), ('2017', 'Future People', 'Animator / Editor · Derrick Adams', ''), ('2017', 'Roots', '96-page art book · José Parlá · Damiani', ''), ('2015', 'The End of Carrying All', 'Art director · Wangechi Mutu · Venice Biennale', ''), ('2014', 'NGUVA', 'Animator / Editor · Wangechi Mutu', ''), ('2013', 'Power 20', 'App design + animation · 500,000+ downloads', '')]
+A=[('2024', 'Digital quilt', 'Graphic design · For Freedoms x Skoll World Forum', 'ff-skoll-quilt'), ('2023', 'Didier masterclass', 'Motion graphics', 'didier'), ('2023', 'Snarky Elephant Productions', 'Logo animation', 'snarky-elephant'), ('2022', 'Copwatch Media', 'Motion graphics · community journalism', 'copwatch'), ('2022', 'ALL IN Festival', 'Map + social graphics · Indianapolis', ''), ('2021', 'Flight/Risk', 'VFX + graphics · Amazon Studios · Emmy-nominated film', 'flight-risk'), ('2021', 'CUNY School of Medicine', 'Design + animation', 'cuny'), ('2020', 'US Census 2020 PSA', 'Design + animation · PCAM', ''), ('2020', 'Frozen', 'Motion graphics / Edit · I Self Devine x José Parlá', 'frozen'), ('2020', 'Flyscapes', 'Album art · J. Phoenix', 'flyscapes'), ('2020', 'NO ICE', '3D / AR · STOP 1', 'no-ice'), ('2020', 'Velvet', '3D loop + FX · Louis York', 'velvet'), ('2020', 'VMAs x Post-it', 'Motion graphics + edit · MTV', ''), ('2019', 'BET Hip Hop Awards', 'Red carpet graphics · BET', ''), ('2017', 'Future People', 'Animator / Editor · Derrick Adams', ''), ('2017', 'Roots', '96-page art book · José Parlá · Damiani', ''), ('2015', 'The End of Carrying All', 'Art director · Wangechi Mutu · Venice Biennale', ''), ('2014', 'NGUVA', 'Animator / Editor · Wangechi Mutu', ''), ('2013', 'Power 20', 'App design + animation · 500,000+ downloads', '')]
 Q=[("This is amazing! ...Thank you Joaquin.","Questlove","The Roots"),("...always transforms our crude ideas into stunning pieces - gems that we could never have imagined beforehand.","Shira Lee Katz","VP, Head of Content Strategy, Coursera"),("The term Motion Graphics designer does not fully describe what Joaquin Jutt does. He is a passionate artist, inspired designer and dedicated producer of compelling visuals.","Nicole Atkinson Roach","Director, LinkedIn Media Productions"),("I'd welcome him back anytime.","Tom Kennedy","Head of Production, California Academy of Sciences")]
 
 POS={"canopi":' style="object-position:50% 7%"'}
@@ -200,8 +200,9 @@ X={
  summary="The animated film inside Wangechi Mutu's In the End, Where All Began, EdEN at the 61st Venice Biennale. Kirinyaga, the Kikuyu name for Mount Kenya, wakes as the primordial mother and speaks.",
  spec=[["Artist","Wangechi Mutu"],["Installation","In the End, Where All Began, EdEN"],["Venue","Central Pavilion, Giardini · 61st Venice Biennale, In Minor Keys"]],
  ctx="Mutu's installation reimagines the Garden of Eden through the origin story of her Kikuyu ancestors. The film centers Kirinyaga, where Ngai is said to have created the first man and woman, and takes its name from Mumbi, mother of the nine clans. It plays in the room alongside the kinetic work Sweeper and the sculpture MothersMound.",
- outcome=["Central Pavilion, 61st Venice Biennale, In Minor Keys, curated by Koyo Kouoh, May 9 to November 22, 2026","Reviewed in Observer, covered by STIR, e-flux, The Art Newspaper and Art Monthly"],
- credits=[["Artist / director","Wangechi Mutu"],["Director of animation + VFX","Joaquín Esteban Jutt"],["Curator","Koyo Kouoh"]],
+ outcome=["Central Pavilion, 61st Venice Biennale, In Minor Keys, curated by Koyo Kouoh, May 9 to November 22, 2026","Reviewed in Observer, covered by STIR, e-flux, The Art Newspaper and Art Monthly","Thanked by Wangechi in the film's credits: “to Andreas and Joaquin for the hard lift”"],
+ roletext="A small team, mostly Wangechi, Andreas Berner and me. I sketched Wangechi's notes for her approval, animated and rendered the animals, and developed the mountain texture that moves with the actor's performance. I also composited the particle effects, did a lot of the look development, and designed and animated the opening, closing and credit sequences.",
+ credits=[["Director + writer","Wangechi Mutu"],["Director of animation + visual effects","Joaquín Esteban Jutt"],["Lead visual artist + post-production supervisor","Andreas Berner"],["Edit + sound design","Andreas Berner"],["Performance","Wathira Lazzaroni"],["Studio director","Astrid Meek"],["Studio project manager","Marissa Mackey"],["Creative consultant","Joan Poggio"],["Produced by","Wangechi Mutu Studio"],["Curator","Koyo Kouoh"]],
  gallery=[["g-install.jpg","Installation view, Central Pavilion, 61st Venice Biennale","wide"],["g-turn.mp4","Work in progress: the land turns over","wide"],["g-sketch.jpg","Concept sketch, February 2026","wide"],["g-previz.jpg","Installation previz, SketchUp","half"],["g-mood.jpg","Mood reference, digital rendering","half"],["g-notes-1.jpg","VFX notes, February 2026","half"],["g-notes-2.jpg","VFX notes, February 2026","half"]],
  next="my-cave-call"),
 "my-cave-call":dict(shape="institution",
@@ -232,22 +233,21 @@ def _sz(p,size): return p[:5]+(size,)+p[6:]
 _YR={'2024 · 2026':'2024-26','2016 · 2026':'2016-26','2025 · 2026':'2025-26'}
 def _fixyr(p): return p[:4]+(_YR.get(p[4],p[4]),)+p[5:]
 BLUR=__import__("json").load(open("/home/claude/site/blur_uris.json"))
-_ORDER=[('mumbi','wide'),('african-giant','small'),('AWARD:Grammy-nominated album','small'),('in-your-dreams-kid','small'),
- ('my-cave-call','wide'),('canopi','large'),('netflix','small'),('seed-people','wide'),
- ('missy','small'),('atiim','small'),('betatron','small'),('destiny-manifest','medium'),('pivot','medium'),
- ('weapons-of-mass-distraction','wide'),('lot-bo','large'),('ignabu','small'),
- ('praise-this','small'),('othello','small'),('AWARD:Emmy-nominated film','small'),
- ('end-of-eating-everything','large'),('AWARD:Sundance selection','small')]
-_MOVE=['mundo-feliz','flex','e-bom-sonhar','act-so','the-franchise','union-of-the-senses']
-assert set(k for k,_ in _ORDER)|set(_MOVE)==set(_byslug), set(_byslug)^(set(k for k,_ in _ORDER)|set(_MOVE))
+_ORDER=[('mumbi','wide'),('african-giant','small'),('in-your-dreams-kid','small'),('missy','small'),
+ ('canopi','large'),('othello','small'),('my-cave-call','wide'),
+ ('end-of-eating-everything','large'),('atiim','small'),('seed-people','wide'),
+ ('weapons-of-mass-distraction','medium'),('pivot','medium')]
+_MOVE=['mundo-feliz','flex','e-bom-sonhar','act-so','the-franchise','union-of-the-senses','betatron','destiny-manifest','lot-bo','ignabu','praise-this']
+assert set(k for k,_ in _ORDER)|set(_MOVE)==set(k for k in _byslug if not k.startswith('AWARD') and k!='netflix'), set(_byslug)^(set(k for k,_ in _ORDER)|set(_MOVE))
 P=[_fixyr(_sz(_byslug[k],sz)) for k,sz in _ORDER]
 P=[(p[:3]+('Wangechi Mutu · Sundance Film Festival','2013-14')+p[5:]) if p[0]=='end-of-eating-everything' else p for p in P]
 from PIL import Image as _Im
 for k in _MOVE:
-    p=_byslug[k]; slug,title,role,client,year=p[:5]
+    p=_fixyr(_byslug[k]); slug,title,role,client,year=p[:5]
     ap=dict(title=title,role=html.unescape(role),client=client,year=year,shape="campaign")
     ap.update(X.get(slug,{}))
     ap['loop']=os.path.exists(f"/home/claude/site/v4/media/{slug}/loop.mp4"); ap['still']=ap.get('still',os.path.exists(f"/home/claude/site/v4/media/{slug}/still2.jpg"))
+    if len(p)>9: ap['label']=p[9]
     AP[slug]=ap
     th=f"/home/claude/site/v4/media/thumbs/{slug}.jpg"
     if not os.path.exists(th):
@@ -264,6 +264,13 @@ AP["the-conspirator"]=dict(title="The Conspirator",role="Junior VFX artist",clie
  roletext="Rotoscoping and speck and dust removal, the invisible work that keeps every other layer of an effect believable. On the same team I also worked on Percy Jackson & the Olympians: The Lightning Thief.",
  gallery=[["reel.mp4","VFX reel","wide"]],
  credits=[["Director","Robert Redford"],["VFX","Slash FX / Reliance MediaWorks"],["Junior VFX artist","Joaquín Esteban Jutt"]])
+A.append(("2024","Netflix","Video editor · internal town hall · private","netflix"))
+AP["capital-one"]=dict(title="Capital One",role="Animation + illustration",client="Charged Studios",year="2012-13",shape="campaign",nohero=True,
+ summary="An internal employee video for Capital One, made with the team at Charged Studios in Brooklyn.",
+ roletext="Animated in After Effects and illustrated in Photoshop.",
+ gallery=[["vimeo:249470597","Internal employee video","wide"]],
+ credits=[["Client","Capital One"],["Studio","Charged Studios"],["Animation + illustration","Joaquín Esteban Jutt"]])
+A.append(("2012-13","Capital One","Animation + illustration · Charged Studios",""))
 A+= [("2010","LIFE: A Cosmic Story","3D modeling, texturing + render wrangling · California Academy of Sciences","life-a-cosmic-story"),
      ("2010","The Conspirator","Junior VFX artist · Slash FX · dir. Robert Redford","the-conspirator"),
      ("2010","Percy Jackson & the Lightning Thief","Junior VFX artist · Slash FX","")]
@@ -283,12 +290,13 @@ for p in P:
     if slug=="netflix":
         tiles+=f'<div class="tile priv sz-{size} rv" data-cat="{cats}" tabindex="0" aria-label="Netflix, private internal work"><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="" loading="lazy"><span class="privtag">Private · internal</span><i class="vg"></i></div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)} · {year}</span></div></div>\n'
         continue
-    tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="vg"></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
+    tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""}{" lead" if slug in ("mumbi","pivot") else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="vg"></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
     d=dict(slug=slug,title=title,role=html.unescape(role),client=client,year=year,ctx=ctx,loop=loop,still=st,label=lab);d.update(X.get(slug,{}));data.append(d)
-rows="".join(f'<li{(" data-img=\"media/thumbs/"+t+".jpg\"") if t else ""}{(" data-page=\""+AP_BY_TITLE[ti]+"\" role=\"button\" tabindex=\"0\"") if ti in AP_BY_TITLE else ""}><span class="yr">{y}</span><span class="ttl disp">{E(ti)}</span><span class="role">{E(r)}{" <em class=\"pg\">View ↗</em>" if ti in AP_BY_TITLE else ""}</span></li>\n' for y,ti,r,t in A)
+rows="".join(f'<li{"" if (ti in AP_BY_TITLE or ti=="Netflix") else " class=more"}{(" data-img=\"media/thumbs/"+t+".jpg\"") if t else ""}{(" data-page=\""+AP_BY_TITLE[ti]+"\" role=\"button\" tabindex=\"0\"") if ti in AP_BY_TITLE else ""}><span class="yr">{y}</span><span class="ttl disp">{E(ti)}</span><span class="role">{E(r)}{" <em class=\"pg\">View ↗</em>" if ti in AP_BY_TITLE else ""}</span></li>\n' for y,ti,r,t in A)
 for slug,ap in AP.items():
     d=dict(slug=slug,archive=True,loop=False,still=False,ctx="",label="");d.update(ap);data.append(d)
 quotes="".join(f'<figure class="q rv"><blockquote class="disp">“{E(q)}”</blockquote><figcaption><b>{E(a)}</b> · {E(w)}</figcaption></figure>\n' for q,a,w in Q)
+NMORE=rows.count("class=more")
 import html as _html
 
 # --- Illustration / Sketchbook (from old jjutt.com) ---
@@ -319,6 +327,6 @@ def _tile(a):
     else: im=f'<div class="im"><img src="media/art/{a["slug"]}/{a["cover"]}" alt="{_html.escape(a["title"])}" width="{a["w"]}" height="{a["h"]}" loading="lazy" decoding="async"></div>'
     return f'<a href="#i/{a["slug"]}"{" data-ns" if a.get("nsfw") else ""}>{im}<b>{_html.escape(a["title"])}</b></a>'
 ILLUS=''.join(_tile(a) for a in ART if a['sec']=='il'); SKETCH=''.join(_tile(a) for a in ART if a['sec']=='sk')
-doc=open("/home/claude/site/v4_template.html").read().replace("%%TILES%%",tiles).replace("%%ILLUS%%",ILLUS).replace("%%SKETCH%%",SKETCH).replace("%%ART%%",json.dumps(ART,ensure_ascii=False).replace("</","<\\/")).replace("%%ROWS%%",rows).replace("%%N%%",str(n)).replace("%%QUOTES%%",quotes).replace("%%I18N%%",__import__("json").dumps({"map":__import__("json").load(open("/home/claude/site/i18n/es_map.json")),"bio":__import__("es_static",fromlist=["x"]).BIO_ES},ensure_ascii=False).replace("</","<\\/")).replace("%%DATA%%",json.dumps(data,ensure_ascii=False).replace("</","<\\/"))
+doc=open("/home/claude/site/v4_template.html").read().replace("%%TILES%%",tiles).replace("%%ILLUS%%",ILLUS).replace("%%SKETCH%%",SKETCH).replace("%%ART%%",json.dumps(ART,ensure_ascii=False).replace("</","<\\/")).replace("%%ROWS%%",rows).replace("%%NMORE%%",str(NMORE)).replace("%%N%%",str(n)).replace("%%QUOTES%%",quotes).replace("%%I18N%%",__import__("json").dumps({"map":__import__("json").load(open("/home/claude/site/i18n/es_map.json")),"bio":__import__("es_static",fromlist=["x"]).BIO_ES},ensure_ascii=False).replace("</","<\\/")).replace("%%DATA%%",json.dumps(data,ensure_ascii=False).replace("</","<\\/"))
 assert "—" not in doc and "–" not in doc, "dash"
 open("/home/claude/site/v4/index.html","w").write(doc); print(n,len(doc))
