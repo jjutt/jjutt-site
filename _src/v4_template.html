@@ -428,7 +428,13 @@ tiles.forEach(t=>{
   t.addEventListener('mouseleave',()=>{off(t);cur.classList.remove('big')});
   });
 
-// overlays: reel + project pages, hash routed (#reel, #p/slug)
+// overlays: reel + project pages. Preview uses #p/slug; the live build uses real addresses (/work/slug/)
+const PATHS=false,HOME=()=>PATHS?'/'+location.search:location.pathname+location.search;
+const here=()=>{const m=PATHS&&!location.hash&&location.pathname.match(/^\/work\/([^\/]+)\/?$/);return m?'p/'+m[1]:location.hash.slice(1)};
+const urlOf=h=>PATHS&&h.startsWith('p/')?'/work/'+h.slice(2)+'/':'#'+h;
+const hOf=a=>{const u=a.getAttribute('href'),m=u.match(/^\/work\/([^\/]+)\/$/);return m?'p/'+m[1]:u.slice(1)};
+const goTo=h=>{if(PATHS&&h.startsWith('p/')){history.pushState(null,'',urlOf(h));route()}else location.hash=h};
+const TITLE_EN=document.title;
 const D=JSON.parse($('#pdata').textContent), bySlug=Object.fromEntries(D.map(p=>[p.slug,p]));
 const reelov=$('#reelov'),projov=$('#projov'),ph=$('#ph'),rf=$('#rf');let lastFocus=null,backY=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -448,7 +454,7 @@ function renderProject(p){
   };
   const order={award:['hero','summary','outcome','role','craft','media','context','credits'],institution:['hero','summary','context','role','craft','media','outcome','credits'],flagship:['hero','summary','role','craft','media','context','outcome','credits'],campaign:['hero','summary','role','craft','media','context','outcome','credits']}[p.shape]||['hero','summary','context','role','craft','media','outcome','credits'];
   const body=order.map(k=>B[k]).join('')||'';
-  ph.innerHTML=`<div class="kick">${p.archive?'Archive':String(i+1).padStart(2,'0')+' / '+String(L.length).padStart(2,'0')}${p.label?' · '+esc(p.label):''}</div><h2>${esc(p.title)}</h2><dl class="facts">${facts}</dl>${body}${(p.summary||p.ctx)?'':'<div style="height:40px"></div>'}<a class="next" href="#p/${nx.slug}"><span>Next project</span><b>${esc(nx.title)} →</b></a>`;
+  ph.innerHTML=`<div class="kick">${p.archive?'Archive':String(i+1).padStart(2,'0')+' / '+String(L.length).padStart(2,'0')}${p.label?' · '+esc(p.label):''}</div><h2>${esc(p.title)}</h2><dl class="facts">${facts}</dl>${body}${(p.summary||p.ctx)?'':'<div style="height:40px"></div>'}<a class="next" href="${urlOf('p/'+nx.slug)}"><span>Next project</span><b>${esc(nx.title)} →</b></a>`;
   if(lang==='es')walk(ph);lazyV(ph);
   projov.scrollTop=0;
 }
@@ -462,17 +468,18 @@ function renderArt(a){
   if(lang==='es')walk(ph);lazyV(ph);
   projov.scrollTop=0;
 }
+function setTitle(h){const p=h.startsWith('p/')&&bySlug[h.slice(2)];document.title=p?p.title+' · Joaquín Jutt':(lang==='es'?'Joaquín Jutt · Director creativo, animación y motion':TITLE_EN)}
 function route(){
-  const h=location.hash.slice(1);
+  const h=here();if(PATHS&&location.hash.startsWith('#p/')&&bySlug[h.slice(2)])history.replaceState(null,'',urlOf(h));setTitle(h);
   if(h.startsWith('i/')&&artBy[h.slice(2)]){reelov.classList.remove('open');rf.innerHTML='';renderArt(artBy[h.slice(2)]);projov.classList.add('open');document.body.classList.add('lock');$('.x',projov).focus({preventScroll:true});cur.classList.remove('big');return}
   if(h==='reel'){projov.classList.remove('open');if(!rf.firstChild)rf.innerHTML='<iframe src="https://www.youtube.com/embed/B3EpBK-uqWo?autoplay=1&rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" title="Joaquín Jutt demo reel 2024" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';reelov.classList.add('open');document.body.classList.add('lock');$('.x',reelov).focus({preventScroll:true});return}
   if(h.startsWith('p/')&&bySlug[h.slice(2)]){reelov.classList.remove('open');rf.innerHTML='';renderProject(bySlug[h.slice(2)]);projov.classList.add('open');document.body.classList.add('lock');$('.x',projov).focus({preventScroll:true});cur.classList.remove('big');return}
   close();
 }
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p/"],a[href^="#i/"],a[href="#reel"]');if(a){lastFocus=a;}});
-$$('[data-close]').forEach(b=>b.addEventListener('click',()=>{if(history.length>1&&backY!==null){history.replaceState(null,'',location.pathname+location.search)}route()}));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&(reelov.classList.contains('open')||projov.classList.contains('open'))){history.replaceState(null,'',location.pathname+location.search);route()}});
-addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p/"],a[href^="/work/"],a[href^="#i/"],a[href="#reel"]');if(a){lastFocus=a;}});
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>{if(history.length>1&&backY!==null){history.replaceState(null,'',HOME())}route()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(reelov.classList.contains('open')||projov.classList.contains('open'))){history.replaceState(null,'',HOME());route()}});
+addEventListener('hashchange',route);if(PATHS){addEventListener('popstate',route);document.addEventListener('click',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;const a=e.target.closest('a[href^="/work/"]');if(a){e.preventDefault();goTo(hOf(a))}})}route();
 
 // 1) tile morphs into the case study (View Transitions), crossfade elsewhere
 const VT=!!document.startViewTransition&&!R,HT=document.documentElement;
@@ -487,13 +494,13 @@ function vtRun(update,from,toFn){
 }
 document.addEventListener('click',e=>{
   if(!VT||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
-  const a=e.target.closest('a.tile[href^="#p/"],a.award[href^="#p/"],.agrid a[href^="#i/"],#ph a.next');if(!a)return;
+  const a=e.target.closest('a.tile[data-slug],.agrid a[href^="#i/"],#ph a.next');if(!a)return;
   e.preventDefault();lastFocus=a.closest('#ph')?lastFocus:a;
   const from=a.closest('#ph')?null:inView($('.media',a)||$('.im',a)||a);if(from)from.style.removeProperty('--rx'),from.style.removeProperty('--ry');
   vtRun(()=>{history.pushState(null,'',a.getAttribute('href'));route()},from,a.closest('#ph')?null:tgt);
 },true);
 function closeAll(){
-  const h=location.hash.slice(1),slug=h.slice(2),done=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
+  const h=here(),slug=h.slice(2),done=()=>{history.replaceState(null,'',HOME());route()};
   if(!VT||!projov.classList.contains('open')){done();return}
   const back=()=>h.startsWith('p/')?$(`.tile[data-slug="${CSS.escape(slug)}"] .media`):h.startsWith('i/')?$(`.agrid a[href="#i/${CSS.escape(slug)}"] .im`):null;
   vtRun(done,inView(tgt()),back);
@@ -517,7 +524,7 @@ $$('.at').forEach(b=>b.addEventListener('click',()=>{$$('.at').forEach(x=>{const
 $('.atabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const T=$$('.at'),i=T.indexOf(document.activeElement);if(i<0)return;const n=T[(i+(e.key==='ArrowRight'?1:T.length-1))%T.length];n.focus();n.click()});
 // archive peek
 const peek=$('#peek');
-$$('#arch li[data-page]').forEach(li=>{const go=()=>{location.hash='p/'+li.dataset.page};li.addEventListener('click',go);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+$$('#arch li[data-page]').forEach(li=>{const go=()=>{goTo('p/'+li.dataset.page)};li.addEventListener('click',go);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 $$('#arch li').forEach(li=>{
   li.addEventListener('mouseenter',()=>{if(li.dataset.img){peek.style.backgroundImage=`url("${li.dataset.img}")`;peek.classList.add('show')}});
   li.addEventListener('mouseleave',()=>peek.classList.remove('show'));
@@ -550,8 +557,7 @@ if(!touch&&!R){const txt=mail.textContent,sec=$('#contact');mail.setAttribute('a
 const I18=JSON.parse($('#i18n').textContent),MAP=I18.map;
 const orig=new WeakMap();
 function walk(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,.name,.bio,.lang,blockquote,.marq,.cur,.mail'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});let n;while((n=tw.nextNode())){if(!orig.has(n))orig.set(n,n.nodeValue);const en=orig.get(n);n.nodeValue=lang==='es'?tr(en):en}}
-const TITLE_EN=document.title;
-function setLang(l,save){lang=l;document.documentElement.lang=l;document.title=l==='es'?'Joaquín Jutt · Director creativo, animación y motion':TITLE_EN;document.querySelectorAll('a[data-cv]').forEach(a=>{a.href=l==='es'?'media/Joaquin-Jutt-CV-2027-ES.pdf':'media/Joaquin-Jutt-CV-2027.pdf'});document.querySelector('a.play.reelbtn').setAttribute('aria-label',l==='es'?'Ver reel 2024':'Watch reel 2024');
+function setLang(l,save){lang=l;document.documentElement.lang=l;setTitle(here());document.querySelectorAll('a[data-cv]').forEach(a=>{a.href=l==='es'?'media/Joaquin-Jutt-CV-2027-ES.pdf':'media/Joaquin-Jutt-CV-2027.pdf'});document.querySelector('a.play.reelbtn').setAttribute('aria-label',l==='es'?'Ver reel 2024':'Watch reel 2024');
   walk(document.body);
   const bio=$('.bio');bio.innerHTML=l==='es'?I18.bio:BIO_EN;rewrap();lit();
   $$('.lang span').forEach(s=>s.classList.toggle('on',s.dataset.l===l));$$('.lang').forEach(b=>b.setAttribute('aria-label',l==='es'?'View in English':'Ver en español'));
