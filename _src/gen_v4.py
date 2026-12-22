@@ -292,7 +292,9 @@ for p in P:
         continue
     tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""}{" lead" if slug in ("mumbi","pivot") else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="vg"></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
     d=dict(slug=slug,title=title,role=html.unescape(role),client=client,year=year,ctx=ctx,loop=loop,still=st,label=lab);d.update(X.get(slug,{}));data.append(d)
-rows="".join(f'<li{"" if (ti in AP_BY_TITLE or ti=="Netflix") else " class=more"}{(" data-img=\"media/thumbs/"+t+".jpg\"") if t else ""}{(" data-page=\""+AP_BY_TITLE[ti]+"\" role=\"button\" tabindex=\"0\"") if ti in AP_BY_TITLE else ""}><span class="yr">{y}</span><span class="ttl disp">{E(ti)}</span><span class="role">{E(r)}{" <em class=\"pg\">View ↗</em>" if ti in AP_BY_TITLE else ""}</span></li>\n' for y,ti,r,t in A)
+TOP10={"Betatron","Netflix","FLEX","Lot Bó","Praise This + Pa'lante","Flight/Risk","US Census 2020 PSA","Future People","ONE: Union of the Senses","The End of Carrying All"}
+assert TOP10<={a[1] for a in A}, TOP10-{a[1] for a in A}
+rows="".join(f'<li{"" if ti in TOP10 else " class=more"}{(" data-img=\"media/thumbs/"+t+".jpg\"") if t else ""}{(" data-page=\""+AP_BY_TITLE[ti]+"\" role=\"button\" tabindex=\"0\"") if ti in AP_BY_TITLE else ""}><span class="yr">{y}</span><span class="ttl disp">{E(ti)}</span><span class="role">{E(r)}{" <em class=\"pg\">View ↗</em>" if ti in AP_BY_TITLE else ""}</span></li>\n' for y,ti,r,t in A)
 for slug,ap in AP.items():
     d=dict(slug=slug,archive=True,loop=False,still=False,ctx="",label="");d.update(ap);data.append(d)
 quotes="".join(f'<figure class="q rv"><blockquote class="disp">“{E(q)}”</blockquote><figcaption><b>{E(a)}</b> · {E(w)}</figcaption></figure>\n' for q,a,w in Q)
