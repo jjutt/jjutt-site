@@ -81,3 +81,34 @@ for d in P:
         o=OUT+pre.lstrip('/')+('/' if pre else '')+f'work/{sl}/'; os.makedirs(o); open(o+'index.html','w').write(page); big=max(big,len(page.encode())); urls.append(url)
 open(OUT+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in urls)+'</urlset>\n')
 print(len(P),'projects',len(urls)-1,'pages, biggest',big,'bytes; index',len(s.encode()))
+
+# ---- tailored versions: five projects first, hidden from search ----
+BLUR=json.load(open('/home/claude/site/blur_uris.json'))
+V={'studios':(['mumbi','my-cave-call','pivot','seed-people','missy'],'en'),
+ 'brands':(['canopi','african-giant','pivot','betatron','atiim'],'en'),
+ 'culture':(['mumbi','end-of-eating-everything','othello','weapons-of-mass-distraction','union-of-the-senses'],'en'),
+ 'santiago':(['canopi','african-giant','mumbi','lot-bo','missy'],'es')}
+SZ=['wide lead','medium','medium','large','small']
+by={d['slug']:d for d in P}
+def rep(t,a,c,n=1):
+    assert t.count(a)==n,(t.count(a),a[:70]); return t.replace(a,c)
+pd=re.compile(r'(<script id="pdata" type="application/json">)(.*?)(</script>)',re.S)
+for name,(five,lg) in V.items():
+    tiles=''
+    for n,(sl,sz) in enumerate(zip(five,SZ),1):
+        d=by[sl]; loop=f' data-loop="/media/{sl}/loop.mp4"' if os.path.exists(SRC+f'media/{sl}/loop.mp4') else ''
+        lab=f'<span class="lab">{E(d["label"])}</span>' if d.get('label') else ''
+        pos=re.search(r'data-slug="'+sl+r'".*?<img [^>]*?loading="lazy"( style="[^"]*")?',s); ps=(pos.group(1) or '') if pos else ''
+        tiles+=f'<a class="tile sz-{sz} rv" href="/work/{sl}/" data-slug="{sl}" data-cat="all"{loop}><div class="media" style="--bi:url({BLUR.get(sl,"")})"><img src="/media/{sl}/cover.jpg" alt="{E(d["title"])}, {E(d["client"])}" loading="lazy"{ps}><i class="vg"></i>{lab}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(d["title"])}</span><span class="role">{E(d["role"])} · {E(d["client"])} · {d["year"]}</span></div></a>\n'
+    v=re.sub(r'(<div class="grid" id="grid">\n).*?(\n</div>\n</section>)',lambda m:m.group(1)+tiles+'</div>\n<p class="allw"><a class="morebtn" href="/#work">See all work</a></p>\n</section>',s,count=1,flags=re.S)
+    assert v!=s
+    dd=[dict(by[x],archive=False,next=five[(i+1)%5]) for i,x in enumerate(five)]+[dict(x,archive=True) for x in P if x['slug'] not in five]
+    v=pd.sub(lambda m:m.group(1)+json.dumps(dd,ensure_ascii=False).replace('</','<\\/')+m.group(3),v,count=1)
+    v=rep(v,"HOME=()=>PATHS?'/'+","HOME=()=>PATHS?'/%s/'+"%name)
+    v=rep(v,'<a href="#archive">Archive</a>','<a href="/#archive">Archive</a>')
+    v=v.replace('</head>','<style>.arch,.chips,.peek{display:none!important}.allw{margin:44px 0 0;text-align:center}.allw .morebtn{display:inline-block}</style></head>',1)
+    v=rep(v,'<meta charset="UTF-8">','<meta charset="UTF-8"><meta name="robots" content="noindex">')
+    if lg=='es':
+        v=rep(v,"localStorage.getItem('jj-lang')||'en'","localStorage.getItem('jj-lang')||'es'").replace('<html lang="en">','<html lang="es">',1)
+    assert '—' not in v and '–' not in v
+    os.makedirs(OUT+name,exist_ok=True); open(OUT+name+'/index.html','w').write(v); print(name,len(v.encode()))
