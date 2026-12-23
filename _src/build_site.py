@@ -1,7 +1,7 @@
 """Builds the live site: index with real addresses + one light static page per project (EN + ES)."""
 import re,json,html,os,asyncio,shutil,sys
 from PIL import Image,ImageFilter
-SRC='/home/claude/site/v4/'; OUT='/home/claude/jjutt-site/site/'; B='https://www.jjutt.com'
+SRC='/home/claude/site/v4/'; OUT='/home/claude/jjutt-site/site/'; B='https://jjutt.com'
 h=open(SRC+'index.html').read()
 def absm(t): return re.sub(r'''(?<=["'`(])media/''','/media/',t)
 s=absm(h).replace("const PATHS=false","const PATHS=true",1)
