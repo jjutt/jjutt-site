@@ -1,0 +1,12 @@
+{
+  // jjutt.com - static site on Cloudflare Workers. Only the site/ folder is published.
+  "name": "jjutt-site",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
