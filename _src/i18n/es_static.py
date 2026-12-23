@@ -11,7 +11,7 @@ ES_STATIC = {
 "Sundance selection":"Selección de Sundance","Archive":"Archivo","Kind words":"Testimonios",
 "Venice Biennale":"Bienal de Venecia","docuseries pilot":"piloto de docuserie","Atlantic Records":"Atlantic Records",
 "Artist":"Artista","Motion graphics":"Motion graphics","Logo animation":"Animación de logo","VFX + graphics":"VFX + gráficos",
-"CUNY School of Medicine":"Escuela de Medicina de CUNY","Design + animation":"Diseño + animación",
+"SUNY Downstate":"SUNY Downstate","Design + animation":"Diseño + animación",
 "Motion graphics / Edit":"Motion graphics / Edición","3D loop + FX":"Loop 3D + FX","Animator / Editor":"Animador / Editor",
 "96-page art book":"Libro de arte de 96 páginas","Art director":"Director de arte","App design + animation":"Diseño de app + animación",
 "500,000+ downloads":"más de 500.000 descargas","Key art animation":"Animación de key art","Flyer / Animation":"Flyer / Animación",
