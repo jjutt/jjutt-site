@@ -30,7 +30,11 @@ def og(slug):
     os.makedirs(OUT+'og',exist_ok=True)
     f=SRC+f'media/{slug}/cover.jpg'
     if not os.path.exists(f): f=SRC+f'media/thumbs/{slug}.jpg'
-    if not os.path.exists(f): return '/media/mumbi/cover.jpg'
+    if not os.path.exists(f):  # no picture: the JJ mark on black, never another project's image
+        from PIL import ImageDraw
+        P=json.load(open('/home/claude/logo/final.json'))['S']; im=Image.new('RGB',(2400,1260),'#171212'); d=ImageDraw.Draw(im)
+        for s in P.strip('Z').split('Z'): d.polygon([(1200+float(x)*8,630+float(y)*8) for x,y in re.findall(r'(-?[\d.]+),(-?[\d.]+)',s)],fill='#FF5B24')
+        im.resize((1200,630),Image.LANCZOS).save(OUT+f'og/{slug}.jpg',quality=85); return f'/og/{slug}.jpg'
     im=Image.open(f).convert('RGB'); W,H=1200,630
     k=max(W/im.width,H/im.height); bg=im.resize((round(im.width*k),round(im.height*k)))
     x,y=(bg.width-W)//2,(bg.height-H)//2; bg=bg.crop((x,y,x+W,y+H))
@@ -96,7 +100,7 @@ pd=re.compile(r'(<script id="pdata" type="application/json">)(.*?)(</script>)',r
 for name,(five,lg) in V.items():
     tiles=''
     for n,(sl,sz) in enumerate(zip(five,SZ),1):
-        d=by[sl]; loop=f' data-loop="/media/{sl}/loop.mp4"' if os.path.exists(SRC+f'media/{sl}/loop.mp4') else ''
+        d=by[sl]; loop=f' data-loop="/media/{sl}/loop.mp4?v={os.path.getsize(SRC+f"media/{sl}/loop.mp4")}"' if os.path.exists(SRC+f'media/{sl}/loop.mp4') else ''
         lab=f'<span class="lab">{E(d["label"])}</span>' if d.get('label') else ''
         pos=re.search(r'data-slug="'+sl+r'".*?<img [^>]*?loading="lazy"( style="[^"]*")?',s); ps=(pos.group(1) or '') if pos else ''
         tiles+=f'<a class="tile sz-{sz} rv" href="/work/{sl}/" data-slug="{sl}" data-cat="all"{loop}><div class="media" style="--bi:url({BLUR.get(sl,"")})"><img src="/media/{sl}/cover.jpg" alt="{E(d["title"])}, {E(d["client"])}" loading="lazy"{ps}><i class="vg"></i>{lab}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(d["title"])}</span><span class="role">{E(d["role"])} · {E(d["client"])} · {d["year"]}</span></div></a>\n'

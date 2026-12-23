@@ -453,7 +453,7 @@ const reelov=$('#reelov'),projov=$('#projov'),ph=$('#ph'),rf=$('#rf');let lastFo
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderProject(p){
   const L=D.filter(x=>!!x.archive===!!p.archive),i=L.indexOf(p),nx=(p.next&&bySlug[p.next])||L[(i+1)%L.length],m=`media/${p.slug}/`;
-  const hero=p.heroimg?`<img src="${m}${p.heroimg}" alt="${esc(p.title)} cover">`:p.loop&&!R?`<video src="${m}loop.mp4" poster="${m}cover.jpg" autoplay muted loop playsinline></video>`:`<img src="${m}cover.jpg" alt="${esc(p.title)}">`;
+  const hero=p.heroimg?`<img src="${m}${p.heroimg}" alt="${esc(p.title)} cover">`:p.loop&&!R?`<video src="${m}${p.loop}" poster="${m}cover.jpg" autoplay muted loop playsinline></video>`:`<img src="${m}cover.jpg" alt="${esc(p.title)}">`;
   const facts=[['Role',p.role],['Client',p.spec?'':p.client],['Year',p.year],...(p.spec||[])].filter(f=>f[1]).map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
   const B={
     hero:p.nohero?'':`<div class="phero${p.slug==='weapons-of-mass-distraction'?' fit':''}${p.heroimg?(p.herowide?' sq hw':' sq'):''}">${hero}</div>`,

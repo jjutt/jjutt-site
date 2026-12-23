@@ -293,6 +293,13 @@ AP["isthmus"]=dict(title="José Parlá: ISTHMUS",role="3D modeler",client="Parl�
  gallery=[["g-final.jpg","Finished, in the gallery","half"],["cover.jpg","The painted surface","half"],["g-turn.jpg","The model, from every side","wide"],["g-sketch.jpg","Sketch to 3D","half"],["g-paint.jpg","Painting it in Istanbul","half"],["g-size.jpg","Planned at 9 by 6 feet","half"],["g-render.jpg","Early color render","half"]],
  credits=[["Artist","José Parlá"],["3D modeling","Joaquín Esteban Jutt"]])
 A.append(("2019","José Parlá: ISTHMUS","3D modeler · nine-foot sculpture · Istanbul","isthmus"))
+AP["digital-footprint"]=dict(title="Digital Footprint",role="Design + animation",client="Common Sense Media",year="2009-11",shape="campaign",nohero=True,
+ summary="An explainer on what we leave behind online, made in about two weeks during an unpaid internship at Common Sense Media in San Francisco. It is still my most-watched video, and student teachers have cited it in their coursework.",
+ roletext="Made every asset in Photoshop, then animated, composited and added sound effects in After Effects. I went on to make more with Common Sense Media, including a 2011 anti-cyberbullying video.",
+ gallery=[["vimeo:6709512","Digital Footprint Intro, 2009","wide"],["vimeo:41791595","Cyberbullying awareness, 2011","wide"]],
+ outcome=["Worked on a series of 30 digital literacy videos used with a network of 14,000 K-12 teachers, per Shira Lee Katz, Common Sense Media"],
+ credits=[["Client","Common Sense Media"],["Design + animation","Joaquín Esteban Jutt"],["Producer and director, cyberbullying video","Nicole Atkinson Roach"],["Photography and edit, cyberbullying video","Steve Goldberg"]])
+A.append(("2009-11","Digital Footprint","Design + animation · Common Sense Media",""))
 AP["money-play"]=dict(title="Money Play",role="Single art",client="Burna Boy",year="2019",shape="campaign",nohero=True,
  summary="Single art for Burna Boy's Money Play. After African Giant turned him into a banknote, this one minted him as a coin.",
  roletext="Designed the coin and built the relief from a concept by Sajjad Musa.",
@@ -324,8 +331,8 @@ for p in P:
         tiles+=(f'<a class="award sz-{size} rv" href="#p/{_al}">' if _al else f'<div class="award sz-{size} rv">')+f'<span class="atag">Recognition</span><div><h3 class="disp">{E(title)}</h3><p>{E(role)}</p></div>'+('</a>' if _al else '</div>')+'\n'; continue
     ctx=p[7]; fit=p[8] if len(p)>8 else ""; lab=p[9] if len(p)>9 else ""
     n+=1
-    loop=os.path.exists(f"/home/claude/site/v4/media/{slug}/loop.mp4"); st=os.path.exists(f"/home/claude/site/v4/media/{slug}/still2.jpg")
-    dl=f' data-loop="media/{slug}/loop.mp4"' if loop else ""
+    _lp=f"/home/claude/site/v4/media/{slug}/loop.mp4"; loop=f"loop.mp4?v={os.path.getsize(_lp)}" if os.path.exists(_lp) else False; st=os.path.exists(f"/home/claude/site/v4/media/{slug}/still2.jpg")
+    dl=f' data-loop="media/{slug}/{loop}"' if loop else ""
     labh=f'<span class="lab">{E(lab)}</span>' if lab else ""
     if slug=="netflix":
         tiles+=f'<div class="tile priv sz-{size} rv" data-cat="{cats}" tabindex="0" aria-label="Netflix, private internal work"><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="" loading="lazy"><span class="privtag">Private · internal</span><i class="vg"></i></div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)} · {year}</span></div></div>\n'
