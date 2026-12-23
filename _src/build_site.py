@@ -24,7 +24,7 @@ CSS=C[1]+'''*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-wi
 .cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:34px 28px;border-top:1px solid var(--rule)}.cta a{border-bottom:1px solid var(--rule)}.cta a:hover{color:var(--sun)}
 @media(max-width:700px){.ph{padding-top:40px}.top{padding:14px 20px}.top a.l{font-size:16px}.top nav{gap:12px}.cta{padding:28px 20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}'''
 CSS=CSS.replace('\n','')
-SUN=re.search(r'<symbol id="sun"[^>]*viewBox="([^"]+)"[^>]*>(.*?)</symbol>',h,re.S)
+SUN=re.search(r'<symbol id="jj"[^>]*viewBox="([^"]+)"[^>]*>(.*?)</symbol>',h,re.S)
 JS="(()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;const o=new IntersectionObserver(x=>x.forEach(({target:v,isIntersecting:i})=>{if(i){if(!v.src)v.src=v.dataset.src;if(!r)v.play().catch(()=>{})}else if(v.src)v.pause()}),{rootMargin:'300px 0px'});document.querySelectorAll('video[data-src]').forEach(v=>o.observe(v));document.querySelectorAll('a[hreflang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('jj-lang',a.hreflang)}catch(e){}}));document.querySelectorAll('a[href^=\"/#\"],a.l').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('jj-lang',document.documentElement.lang)}catch(e){}}))})()"
 def og(slug):
     os.makedirs(OUT+'og',exist_ok=True)
