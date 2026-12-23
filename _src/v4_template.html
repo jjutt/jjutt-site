@@ -49,7 +49,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 
 <style>
 .hero{position:relative;min-height:max(70svh,440px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 40px;overflow:hidden;isolation:isolate}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42;filter:saturate(1.1)}
+.hero video,.hero .hl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42;filter:saturate(1.1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,18,18,.2),var(--bg) 92%)}
 .eyebrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-bottom:14px}
 .name{display:inline-block;align-self:flex-start;font:800 120px/.86 var(--disp);letter-spacing:-.03em;white-space:nowrap;user-select:none}
@@ -67,7 +67,7 @@ nav{display:flex;gap:22px;font-size:14px}.lang{all:unset;cursor:pointer;display:
 @media(max-width:700px){.hero{padding:0 20px 34px}.tag{flex-direction:column;align-items:flex-start}}
 </style>
 <section class="hero" id="top">
-<video id="herov" poster="media/hero.jpg" autoplay muted loop playsinline webkit-playsinline disableremoteplayback preload="auto" aria-hidden="true"><source src="media/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media/hero.mp4" type="video/mp4"></video><i class="nz hz"></i>
+<video id="herov" poster="media/hero.jpg" autoplay muted loop playsinline webkit-playsinline disableremoteplayback preload="auto" aria-hidden="true"><source src="media/hero2-sm.mp4" type="video/mp4" media="(max-width: 760px)"><source src="media/hero2.mp4" type="video/mp4"></video><i class="nz hz"></i>
 <div class="eyebrow"><span>Creative Director · Animation &amp; Motion</span><span>NYC/Chile ↗ Worldwide</span></div>
 <h1 class="name" aria-label="Joaquín Jutt">Joaquín Jutt</h1>
 <div class="tag"><p>Creative direction, animation &amp; motion for <em>artists, institutions, and the cultural brands that back them.</em></p><a class="play reelbtn" href="#reel" aria-label="Watch reel 2024"><span class="tri" aria-hidden="true"></span><span class="pw" aria-hidden="true"><span class="pw1">Watch</span> <span class="pw2">reel</span></span> <small aria-hidden="true">2024</small></a></div>
@@ -297,7 +297,7 @@ header nav a.cvbtn{display:none}}
 @keyframes jjpeel{from{--p:-35%}to{--p:140%}}
 @keyframes jjrise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 html.sda .tile.rv .media{clip-path:inset(0 0 0 0 round 4px);-webkit-mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%));animation:jjpeel var(--e-scroll) backwards;animation-timeline:--tile;animation-range:entry 0% cover 62%}
-html.sda .tile.rv .media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));background:var(--bi) center/cover no-repeat;animation:jjoff linear both;animation-timeline:--tile;animation-range:entry 0% cover 62%}
+html.sda .tile.rv .media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 52%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 52%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 4%));background:var(--sp,none) var(--bp,center)/cover no-repeat,var(--bi) center/cover no-repeat;animation:jjoff linear both;animation-timeline:--tile;animation-range:entry 0% cover 62%}
 html.sda .tile.rv{view-timeline:--tile block}
 html:not(.sda):not(.jsr) .rv .media img{opacity:.12;filter:blur(12px);transition:transform 1.4s var(--e-out),opacity 1.1s var(--e-out),filter 1.2s var(--e-out)}html:not(.sda):not(.jsr) .rv.in .media img{opacity:1;filter:none}
 html.sda .tile.rv .meta,html.sda .award.rv{animation:jjrise var(--e-scroll) backwards;animation-timeline:view();animation-range:entry 20% cover 40%}
@@ -356,7 +356,7 @@ html.vt .ov{transition:none!important}
 
 /* Safari + Firefox version of the peel (progress set by script) */
 html.jsr .tile.rv:not(.done) .media{clip-path:inset(0 0 0 0 round 4px);-webkit-mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,#000 calc(var(--p) - 28%),transparent calc(var(--p) + 4%))}
-html.jsr .tile.rv:not(.done) .media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 46%),rgba(0,0,0,.75) calc(var(--p) - 14%),transparent calc(var(--p) + 4%));background:var(--bi) center/cover no-repeat}
+html.jsr .tile.rv:not(.done) .media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(125deg,transparent calc(var(--p) - 52%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 4%));mask-image:linear-gradient(125deg,transparent calc(var(--p) - 52%),#000 calc(var(--p) - 26%),#000 calc(var(--p) - 8%),transparent calc(var(--p) + 4%));background:var(--sp,none) var(--bp,center)/cover no-repeat,var(--bi) center/cover no-repeat}
 html.jsr .tile.rv:not(.done) .meta{opacity:var(--m,0)}
 </style>
 <script id="pdata" type="application/json">%%DATA%%</script>
@@ -592,15 +592,17 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(step)},{passive:tru
 const on=()=>h.classList.toggle('on',scrollY>12);addEventListener('scroll',on,{passive:true});on();
 const mb=$('#morebtn');mb.addEventListener('click',()=>{$('#arch').classList.add('all');mb.setAttribute('aria-expanded','true');const f=$('#arch li.more');mb.hidden=true;mb.style.display='none';if(f){f.tabIndex=-1;f.focus({preventScroll:true})}})})();
 
-/* hero loop on phones: play as soon as allowed, retry on first touch, and fall back to a fully fetched copy if the host can't stream it */
+/* Projector FX: load each project's small colour-split image just before its tile arrives */
+if(document.documentElement.matches('.sda,.jsr')){const po=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;po.unobserve(e.target);const m=e.target.querySelector('.media'),g=m.querySelector('img'),u=g.src.replace('cover.jpg','fx.webp'),x=new Image();x.src=u;(x.decode?x.decode():Promise.resolve()).then(()=>{m.style.setProperty('--bp',getComputedStyle(g).objectPosition);m.style.setProperty('--sp','url("'+u+'")')}).catch(()=>{})}),{rootMargin:'500px 0px'});document.querySelectorAll('.tile.rv').forEach(x=>po.observe(x))}
+/* hero loop: play the video; where the browser refuses (Low Power Mode, autoplay off) show the same loop as an animated image, which is always allowed */
 (()=>{const v=document.getElementById('herov');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-v.muted=true;v.defaultMuted=true;v.playsInline=true;let ok=false,tried=false;
-const go=()=>{if(!ok&&v.paused)v.play().catch(()=>{})};
-const E=['touchstart','touchend','pointerup','click','scroll'];
-v.addEventListener('playing',()=>{ok=true;E.forEach(n=>removeEventListener(n,go))});
-E.forEach(n=>addEventListener(n,go,{passive:true}));['loadedmetadata','canplay'].forEach(n=>v.addEventListener(n,go));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v.paused)v.play().catch(()=>{})});addEventListener('pageshow',go);go();
-setTimeout(()=>{if(ok||tried||v.readyState>2)return;tried=true;const small=innerWidth<=760;fetch('media/'+(small?'hero-sm':'hero')+'.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(ok)return;v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.load();v.play().catch(()=>{})}).catch(()=>{})},1200)})();
+v.muted=true;v.defaultMuted=true;v.playsInline=true;let im=null;
+const live=()=>!v.paused&&v.currentTime>.05;
+const swap=()=>{if(im||live())return;im=new Image();im.className='hl';im.alt='';im.onload=()=>{if(live()){im.remove();return}v.after(im);v.style.display='none';v.pause()};im.src=v.poster.replace('hero.jpg','hero-loop.webp')};
+const go=()=>{if(im||!v.paused)return;const p=v.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')swap()})};
+['loadedmetadata','canplay'].forEach(n=>v.addEventListener(n,go));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});addEventListener('pageshow',go);go();
+setTimeout(()=>{if(!document.hidden&&(v.readyState>2||v.networkState!==2))swap()},3000);setTimeout(()=>{if(!document.hidden)swap()},7000)})();
 </script>
 </body>
 </html>
