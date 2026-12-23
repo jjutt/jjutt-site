@@ -287,6 +287,12 @@ AP["roots"]=dict(title="Roots",role="Graphic designer",client="Parlá Studios",y
  summary="A 96-page hardcover for José Parlá: Roots, published with his exhibitions at National YoungArts in Miami and the SCAD Museum of Art in Savannah. It starts from a photograph of his grandfather Agustín Parlá, one of Cuba's first aviators.",
  gallery=[["cover.jpg","Inside the studio","wide"],["g-cover.jpg","The cover","half"],["g-chapter.jpg","Chapter opener","half"],["g-spread.jpg","Installation spread","wide"],["g-rocks.jpg","Painted sculptures","half"],["g-family.jpg","Family history pages","half"],["g-credits.jpg","The printed credits","half"]],
  credits=[["Art direction","José Parlá"],["Editor","Rey Parlá"],["Graphic design","Joaquín Esteban Jutt"],["Published by","Damiani, Bryce Wolkowitz Gallery"]])
+AP["isthmus"]=dict(title="José Parlá: ISTHMUS",role="3D modeler",client="Parlá Studios",year="2019",shape="campaign",nohero=True,
+ summary="A nine-foot sculpture for ISTHMUS, José Parlá's first exhibition in Turkey, shown at ISTANBUL'74 in September 2019 alongside the 16th Istanbul Biennial.",
+ roletext="Modeled the form in 3D from Parlá's sketch and his earlier painted sculptures, then rendered it to scale from every side. It was fabricated in Istanbul and painted in person by the artist.",
+ gallery=[["g-final.jpg","Finished, in the gallery","half"],["cover.jpg","The painted surface","half"],["g-turn.jpg","The model, from every side","wide"],["g-sketch.jpg","Sketch to 3D","half"],["g-paint.jpg","Painting it in Istanbul","half"],["g-size.jpg","Planned at 9 by 6 feet","half"],["g-render.jpg","Early color render","half"]],
+ credits=[["Artist","José Parlá"],["3D modeling","Joaquín Esteban Jutt"]])
+A.append(("2019","José Parlá: ISTHMUS","3D modeler · nine-foot sculpture · Istanbul","isthmus"))
 AP["money-play"]=dict(title="Money Play",role="Single art",client="Burna Boy",year="2019",shape="campaign",nohero=True,
  summary="Single art for Burna Boy's Money Play. After African Giant turned him into a banknote, this one minted him as a coin.",
  roletext="Designed the coin and built the relief from a concept by Sajjad Musa.",
