@@ -15,7 +15,8 @@ P=[
 ('mundo-feliz', 'Mundo Feliz', 'Logo animation', 'Mundo Feliz', '2025', 'small', 'anim', 'A set of logo reveals for Mundo Feliz, the line-drawn face drawing itself on.'),
 ('netflix', 'Netflix', 'Video editor', 'Netflix · internal town hall', '2024', 'small', 'edit', ''),
 ('praise-this', "Praise This + Pa'lante", 'Video editor', 'Worthi · Peacock + HBO', '2023', 'small', 'edit', "Vertical social edits for Peacock's Praise This and HBO's Pa'lante."),
-('flex', 'FLEX', 'Graphic design', 'Lincoln Center Theater', '2023', 'small', 'design', "Graphic design for Candrice Jones' play FLEX, directed by Lileana Blain-Cruz: the Lady Train logo, a retro logo and the team's basketball uniforms, through to fabrication files."),
+('ff-skoll-quilt', 'Digital quilt', 'Graphic design', 'For Freedoms x Skoll World Forum', '2024', 'medium', 'design art', ''),
+('flex', 'FLEX', 'Graphic design', 'Lincoln Center Theater', '2023', 'medium', 'design', "Graphic design for Candrice Jones' play FLEX, directed by Lileana Blain-Cruz: the Lady Train logo, a retro logo and the team's basketball uniforms, through to fabrication files."),
 ('lot-bo', 'Lot Bó', 'Director / Animation', 'Jonathan Michel', '2023', 'large', 'motion anim', "Designed, animated and rendered a bilingual Haitian Creole and English lyric video for Jonathan Michel's composition, with vocals by Melanie Charles."),
 ('e-bom-sonhar', 'É Bom Sonhar', 'Single art, hand drawn', 'Roberto Menescal', '2023', 'small', 'design', 'Hand-drawn single art for Roberto Menescal.'),
 ('in-your-dreams-kid', 'In Your Dreams, Kid', 'Video editor / GFX', 'The Roots · Universal Music Group', '2021', 'small', 'edit motion', 'Finalized the cut and designed and animated graphics throughout the music video and short film.'),
@@ -31,7 +32,7 @@ P=[
 ('end-of-eating-everything', 'The End of Eating Everything', 'VFX artist', 'Wangechi Mutu · Sundance 2014', '2013', 'large', 'anim', 'An 8-minute short film by Wangechi Mutu, made with one other animator and compositor. Selected for Sundance Film Festival 2014, exhibited at the Nasher Museum of Art at Duke University and the Brooklyn Museum.'),
 ('AWARD', 'Sundance selection', 'The End of Eating Everything · 2014', '', '', 'small', ''),
 ]
-A=[('2024', 'Digital quilt', 'Graphic design · For Freedoms x Skoll World Forum', 'ff-skoll-quilt'), ('2023', 'Didier masterclass', 'Motion graphics', 'didier'), ('2023', 'Snarky Elephant Productions', 'Logo animation', 'snarky-elephant'), ('2022', 'Copwatch Media', 'Motion graphics · community journalism', 'copwatch'), ('2022', 'ALL IN Festival', 'Festival graphics · Indianapolis', 'all-in'), ('2021', 'Flight/Risk', 'VFX + graphics · Amazon Studios · Emmy-nominated film', 'flight-risk'), ('2021', 'SUNY Downstate', 'Design + animation', 'cuny'), ('2020', 'US Census 2020 PSA', 'Design + animation · PCAM', ''), ('2020', 'Frozen', 'Motion graphics / Edit · I Self Devine x José Parlá', 'frozen'), ('2020', 'Flyscapes', 'Album art · J. Phoenix', 'flyscapes'), ('2020', 'NO ICE', '3D / AR · STOP 1', 'no-ice'), ('2020', 'Velvet', '3D loop + FX · Louis York', 'velvet'), ('2020', 'VMAs x Post-it', 'Motion graphics + edit · MTV', ''), ('2019', 'BET Hip Hop Awards', 'Red carpet graphics · BET', ''), ('2017', 'Future People', 'Animator / Editor · Derrick Adams', ''), ('2017', 'Roots', '96-page art book · José Parlá · Damiani', 'roots'), ('2015', 'The End of Carrying All', 'Art director · Wangechi Mutu · Venice Biennale', ''), ('2014', 'NGUVA', 'Animator / Editor · Wangechi Mutu', ''), ('2013', 'Power 20', 'App design + animation · 500,000+ downloads', '')]
+A=[('2023', 'Didier masterclass', 'Motion graphics', 'didier'), ('2023', 'Snarky Elephant Productions', 'Logo animation', 'snarky-elephant'), ('2022', 'Copwatch Media', 'Motion graphics · community journalism', 'copwatch'), ('2022', 'ALL IN Festival', 'Festival graphics · Indianapolis', 'all-in'), ('2021', 'Flight/Risk', 'VFX + graphics · Amazon Studios · Emmy-nominated film', 'flight-risk'), ('2021', 'SUNY Downstate', 'Design + animation', 'cuny'), ('2020', 'US Census 2020 PSA', 'Design + animation · PCAM', ''), ('2020', 'Frozen', 'Motion graphics / Edit · I Self Devine x José Parlá', 'frozen'), ('2020', 'Flyscapes', 'Album art · J. Phoenix', 'flyscapes'), ('2020', 'NO ICE', '3D / AR · STOP 1', 'no-ice'), ('2020', 'Velvet', '3D loop + FX · Louis York', 'velvet'), ('2020', 'VMAs x Post-it', 'Motion graphics + edit · MTV', ''), ('2019', 'BET Hip Hop Awards', 'Red carpet graphics · BET', ''), ('2017', 'Future People', 'Animator / Editor · Derrick Adams', ''), ('2017', 'Roots', '96-page art book · José Parlá · Damiani', 'roots'), ('2015', 'The End of Carrying All', 'Art director · Wangechi Mutu · Venice Biennale', ''), ('2014', 'NGUVA', 'Animator / Editor · Wangechi Mutu', ''), ('2013', 'Power 20', 'App design + animation · 500,000+ downloads', '')]
 Q=[("This is amazing! ...Thank you Joaquin.","Questlove","The Roots"),("...always transforms our crude ideas into stunning pieces - gems that we could never have imagined beforehand.","Shira Lee Katz","VP, Head of Content Strategy, Coursera"),("The term Motion Graphics designer does not fully describe what Joaquin Jutt does. He is a passionate artist, inspired designer and dedicated producer of compelling visuals.","Nicole Atkinson Roach","Director, LinkedIn Media Productions"),("I'd welcome him back anytime.","Tom Kennedy","Head of Production, California Academy of Sciences")]
 
 POS={"canopi":' style="object-position:50% 7%"'}
@@ -103,14 +104,23 @@ X={
  outcome=["Aired on the 2019 MTV Video Music Awards, Prudential Center, Newark"],
  credits=[["Network","MTV"],["Honoree","Missy Elliott"],["Design, animation and compositing","Joaquín Esteban Jutt"]]),
 "flex":dict(shape="institution",
- summary="Graphic design for FLEX, Candrice Jones' play about the Lady Train, a girls' high school basketball team in 1990s Arkansas, in its New York premiere at Lincoln Center Theater.",
+ summary="Team identity and basketball uniforms for FLEX, Candrice Jones' play about the Lady Train, a girls' high school basketball team in 1990s Arkansas, in its New York premiere at Lincoln Center Theater.",
  spec=[["Client","Lincoln Center Theater"],["Director","Lileana Blain-Cruz"]],
  ctx="FLEX ran at Lincoln Center Theater's Mitzi E. Newhouse Theater from June 23 to August 20, 2023, opening July 20. The audience sat courtside around Matt Saunders' gym set.",
  roletext="Costume designer Mika Eubanks hired me and directed the work. I designed the Lady Train team logo, a retro logo and the graphics on the team's basketball uniforms, then took them through to fabrication files.",
+ craft="It started on paper, crossing a locomotive with a basketball. The team logo borrows the slant and stars of 1990s sportswear, the retro Plainnole mark looks like a well-worn gym shirt, and the home and away kits carry both down to the shorts.",
  nohero=False, heroimg="g-stage.jpg", still=False,
- gallery=[["loop.mp4","Social promo, in motion","third"],["cover.jpg","Social promo, title card","third"],["still2.jpg","Social promo, Ball as one","third"],["g-cocktail.jpg","Opening night, The Lady Train cocktail card","half"],["g-designers.jpg","Opening night, the designers' table","half"]],
- outcome=["New York premiere, Lincoln Center Theater, summer 2023","Four-star review, New York Theatre Guide"],
+ gallery=[["g-uniforms.jpg","Home and away uniforms, final design","wide"],["g-sketch-train.jpg","First sketches, train meets basketball","third"],["g-sketch-ball.jpg","Sketch, with notes","third"],["g-sketch-kit.jpg","Uniform sketch","third"],["g-logo.jpg","Lady Train, team logo","third"],["g-lt.jpg","LT, short mark for the shorts","third"],["g-retro.jpg","Plainnole Lady Train, retro logo","third"],["g-promo.mp4","Social promo, in motion","third"],["g-promo-card.jpg","Social promo, title card","third"],["still2.jpg","Social promo, Ball as one","third"],["g-cocktail.jpg","Opening night, The Lady Train cocktail card","half"],["g-designers.jpg","Opening night, the designers' table","half"]],
+ outcome=["New York premiere, Lincoln Center Theater, summer 2023","Uniforms worn on stage by the cast","Four-star review, New York Theatre Guide"],
  credits=[["Playwright","Candrice Jones"],["Director","Lileana Blain-Cruz"],["Costume design","Mika Eubanks"],["Set design","Matt Saunders"],["Graphic design","Joaquín Esteban Jutt"]]),
+"ff-skoll-quilt":dict(shape="institution",
+ summary="A digital quilt of 54 portraits for For Freedoms at the Skoll World Forum in 2024. Each guest finished the thought: freedom to, freedom for, freedom from.",
+ spec=[["Client","For Freedoms"],["Event","Skoll World Forum, 2024"],["Format","54 portrait tiles, one quilt"]],
+ roletext="Graphic designer. I edited and toned the portraits, set each guest's words, name and city, and stitched the tiles into one quilt.",
+ craft="Every portrait works on its own as a post. Together, the colors move from pink to violet, so 54 people read as one piece of cloth.",
+ nohero=False, still=False,
+ gallery=[["g-quilt.jpg","The full quilt, 54 portraits","wide"]],
+ credits=[["Client","For Freedoms"],["Event","Skoll World Forum"],["Graphic design","Joaquín Esteban Jutt"]]),
 "e-bom-sonhar":dict(shape="campaign", ctx="", nohero=True,
  summary="Hand-drawn single art for É Bom Sonhar, by Roberto Menescal with Wesley Amorim, Luiz Simas and Nova, released in 2023.",
  roletext="Illustrator and designer. I drew the band portraits by hand, then laid out the type for the single release.",
@@ -236,9 +246,10 @@ def _fixyr(p): return p[:4]+(_YR.get(p[4],p[4]),)+p[5:]
 BLUR=__import__("json").load(open("/home/claude/site/blur_uris.json"))
 _ORDER=[('mumbi','wide'),('african-giant','small'),('in-your-dreams-kid','small'),('missy','small'),
  ('canopi','large'),('othello','small'),('my-cave-call','wide'),
- ('end-of-eating-everything','large'),('atiim','small'),('seed-people','wide'),
+ ('end-of-eating-everything','large'),('atiim','small'),('seed-people','wide'),('flex','medium'),('ff-skoll-quilt','medium'),
  ('weapons-of-mass-distraction','medium'),('pivot','medium')]
-_MOVE=['mundo-feliz','flex','e-bom-sonhar','act-so','the-franchise','union-of-the-senses','betatron','destiny-manifest','lot-bo','ignabu','praise-this']
+_MOVE=['mundo-feliz','e-bom-sonhar','act-so','the-franchise','union-of-the-senses','betatron','destiny-manifest','lot-bo','ignabu','praise-this']
+if os.environ.get('DRAFT')=='1': exec(open('/home/claude/site/drafts_local.py').read())  # unpublished pages, never committed
 assert set(k for k,_ in _ORDER)|set(_MOVE)==set(k for k in _byslug if not k.startswith('AWARD') and k!='netflix'), set(_byslug)^(set(k for k,_ in _ORDER)|set(_MOVE))
 P=[_fixyr(_sz(_byslug[k],sz)) for k,sz in _ORDER]
 P=[(p[:3]+('Wangechi Mutu · Sundance Film Festival','2013-14')+p[5:]) if p[0]=='end-of-eating-everything' else p for p in P]
@@ -339,7 +350,7 @@ for p in P:
         continue
     tiles+=f'<a class="tile sz-{size}{" fit" if fit else ""}{" lead" if slug in ("mumbi","pivot") else ""} rv" href="#p/{slug}" data-slug="{slug}" data-cat="{cats}"{dl}><div class="media" style="--bi:url({BLUR.get(slug,'')})"><img src="media/{slug}/cover.jpg" alt="{E(title)}, {E(client)}" loading="lazy"{POS.get(slug,"")}><i class="vg"></i>{labh}</div><div class="meta"><span class="num">{n:02d}</span><span class="ttl disp">{E(title)}</span><span class="role">{role} · {E(client)}{(' · '+year) if year else ''}</span></div></a>\n'
     d=dict(slug=slug,title=title,role=html.unescape(role),client=client,year=year,ctx=ctx,loop=loop,still=st,label=lab);d.update(X.get(slug,{}));data.append(d)
-TOP10={"José Parlá: Textures of Memory","For Freedoms Vinyl Installs","Betatron","Netflix","FLEX","Lot Bó","Praise This + Pa'lante","Flight/Risk","US Census 2020 PSA","Future People","ONE: Union of the Senses","The End of Carrying All"}
+TOP10={"José Parlá: Textures of Memory","For Freedoms Vinyl Installs","Betatron","Netflix","Lot Bó","Praise This + Pa'lante","Flight/Risk","US Census 2020 PSA","Future People","ONE: Union of the Senses","The End of Carrying All"}
 assert TOP10<={a[1] for a in A}, TOP10-{a[1] for a in A}
 rows="".join(f'<li{"" if ti in TOP10 else " class=more"}{(" data-img=\"media/thumbs/"+t+".jpg\"") if t else ""}{(" data-page=\""+AP_BY_TITLE[ti]+"\" role=\"button\" tabindex=\"0\"") if ti in AP_BY_TITLE else ""}><span class="yr">{y}</span><span class="ttl disp">{E(ti)}</span><span class="role">{E(r)}{" <em class=\"pg\">View ↗</em>" if ti in AP_BY_TITLE else ""}</span></li>\n' for y,ti,r,t in A)
 for slug,ap in AP.items():
